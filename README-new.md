@@ -32,12 +32,14 @@ BLIS offers several advantages over traditional BLAS libraries:
 
  * **Code re-use.** Auto-generation approaches to achieving the aforementioned goals tend to quickly lead to code bloat due to the multiple dimensions of variation supported: operation (i.e. `gemm`, `herk`, `trmm`, etc.); parameter case (i.e. side, [conjugate-]transposition, upper/lower storage, unit/non-unit diagonal); datatype (i.e. single-/double-precision real/complex); matrix storage (i.e. row-major, column-major, generalized); and algorithm (i.e. partitioning path and kernel shape). These "brute force" approaches often consider and optimize each operation or case combination in isolation, which is less than ideal when the goal is to provide entire libraries. BLIS was designed to be a complete framework for implementing basic linear algebra operations, but supporting this vast amount of functionality in a manageable way required a holistic design that employed careful abstractions, layering, and recycling of generic (highly parameterized) codes, subject to the constraint that high performance remain attainable. 
 
+ * **A foundation for mixed domain and/or mixed precision operations.** BLIS was designed with the hope of one day allowing computation on real and complex operands within the same operation. Similarly, we wanted to allow mixing operands' floating-point precisions, or both domain and precision. Unfortunately, this feature results in a significant amount of additional code, mostly in level-2 and lower operations, thus, it is disabled by default. However, mixing domains in level-3 operations is possible, in theory, with almost no additional effort on the part of the library developer, and such operations would remain capable of high performance. (Please note that this functionality is still highly experimental and should be thought of as a feature that will be more thoroughly implemented at some future date.) 
+
 Discussion
 ----------
 
 You can keep in touch with developers and other users of the project by joining one of the following mailing lists:
 
- * [blis-discuss](http://groups.google.com/group/blis-discuss): Please join and post to this mailing list if you have general questions or feedback regarding BLIS. Application developers (end users) should probably post here.
+ * [blis-discuss](http://groups.google.com/group/blis-discuss): Please join and post to this mailing list if you have general questions or feedback regarding BLIS. Application developers (end users) should probably post here, unless they have bug reports, in which case they should post to [blis-devel](http://groups.google.com/group/blis-devel).
 
  * [blis-devel](http://groups.google.com/group/blis-devel): Please join and post to this mailing list if you are a BLIS developer (i.e., you are trying to use BLIS to create libraries, you want to write kernels for the framework, or you are trying to modify or extend the framework itself). Also, if you would like to submit a bug report, or discuss a possible bug, please use this list.
   * **Note:** Most of the interesting discussions happen here; don't be afraid to join! 
