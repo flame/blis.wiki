@@ -105,6 +105,6 @@ A fourth paper, submitted to ACM TOMS, also exists, which proposes an [analytica
 Funding
 -------
 
-This project and its associated research was partially sponsored by grants from Microsoft, Intel, Texas Instruments, and AMD, as well as grants from the National Science Foundation (Awards CCF-0917167 ACI-1148125/1340293, and CCF-1320112).
+This project and its associated research was partially sponsored by grants from [Microsoft](http://www.microsoft.com/), [Intel](http://www.intel.com/), [Texas Instruments](http://www.ti.com/), and [AMD](http://www.amd.com/), as well as grants from the [National Science Foundation](http://www.nsf.gov/) (Awards CCF-0917167 ACI-1148125/1340293, and CCF-1320112).
 
 _Any opinions, findings and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation (NSF)._
