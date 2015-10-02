@@ -83,7 +83,7 @@ err_t bli_finalize( void );
 
 **Note:** There are **two** exceptions to the rule of needing to call `bli_init()` and `bli_finalize()` explicitly:
   * The first exception is in the case of invoking BLIS via the BLAS compatibility layer. When BLAS interfaces are used to invoke BLIS implementations, initialization happens automatically the first time BLIS functionality is called.
-  * The second exception is in the case of invoking [BLIS info query functions](BLISAPIQuickReference#Query_function_reference.md). BLIS does **not** need to be initialized in order to call any routine beginning with `bli_info_`.
+  * The second exception is in the case of invoking [BLIS info query functions](BLISAPIQuickReference#Query_function_reference). BLIS does **not** need to be initialized in order to call any routine beginning with `bli_info_`.
 
 
 # Computational function reference
@@ -590,7 +590,7 @@ Perform
   y := y + alpha1 * conjx(x) + alpha2 * conjy(y)
 ```
 
-where `x`, `y`, and `z` are vectors of length _m_. The kernel, if optimized, is implemented as a fused pair of calls to [axpyv](BLISAPIQuickReference#axpyv.md).
+where `x`, `y`, and `z` are vectors of length _m_. The kernel, if optimized, is implemented as a fused pair of calls to [axpyv](BLISAPIQuickReference#axpyv).
 
 ---
 
@@ -612,7 +612,7 @@ Perform
   y   := y + alpha * conjx(x)
 ```
 
-where `x`, `y`, and `z` are vectors of length _m_ and `alpha` and `rho` are scalars. The kernel, if optimized, is implemented as a fusion of calls to [dotv](BLISAPIQuickReference#dotv.md) and [axpyv](BLISAPIQuickReference#axpyv.md).
+where `x`, `y`, and `z` are vectors of length _m_ and `alpha` and `rho` are scalars. The kernel, if optimized, is implemented as a fusion of calls to [dotv](BLISAPIQuickReference#dotv) and [axpyv](BLISAPIQuickReference#axpyv).
 
 ---
 
@@ -632,7 +632,7 @@ Perform
   y := y + alpha * conja(A) * conjx(x)
 ```
 
-where `A` is an _m x nf_ matrix, and `y` and `x` are vectors. The kernel, if optimized, is implemented as a fused series of calls to [axpyv](BLISAPIQuickReference#axpyv.md) where _nf_ is less than or equal to an implementation-dependent fusing factor specific to `axpyf`.
+where `A` is an _m x nf_ matrix, and `y` and `x` are vectors. The kernel, if optimized, is implemented as a fused series of calls to [axpyv](BLISAPIQuickReference#axpyv) where _nf_ is less than or equal to an implementation-dependent fusing factor specific to `axpyf`.
 
 ---
 
@@ -653,7 +653,7 @@ Perform
   y := y + alpha * conjat(A^T) * conjx(x)
 ```
 
-where `A` is an _m x nf_ matrix, and `y` and `x` are vectors. The kernel, if optimized, is implemented as a fused series of calls to [dotxv](BLISAPIQuickReference#dotxv.md) where _nf_ is less than or equal to an implementation-dependent fusing factor specific to `dotxf`.
+where `A` is an _m x nf_ matrix, and `y` and `x` are vectors. The kernel, if optimized, is implemented as a fused series of calls to [dotxv](BLISAPIQuickReference#dotxv) where _nf_ is less than or equal to an implementation-dependent fusing factor specific to `dotxf`.
 
 ---
 
@@ -679,7 +679,7 @@ Perform
   z :=        z + alpha * conja(A)    * conjx(x)
 ```
 
-where `A` is an _m x nf_ matrix, `w` and `z` are vectors of length _m_, `x` and `y` are vectors of length `nf`, and `alpha` and `beta` are scalars. The kernel, if optimized, is implemented as a fusion of calls to [dotxf](BLISAPIQuickReference#dotxf.md) and [axpyf](BLISAPIQuickReference#axpyf.md).
+where `A` is an _m x nf_ matrix, `w` and `z` are vectors of length _m_, `x` and `y` are vectors of length `nf`, and `alpha` and `beta` are scalars. The kernel, if optimized, is implemented as a fusion of calls to [dotxf](BLISAPIQuickReference#dotxf) and [axpyf](BLISAPIQuickReference#axpyf).
 
 
 
