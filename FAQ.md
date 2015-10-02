@@ -1,7 +1,7 @@
 ## Introduction
 
 Here we attempt to provide some frequently-asked questions about the BLIS framework
-project, as well as those we think a new user or developer might ask. If you do not see the answer to your question here, please join and post your question to the [blis-discuss](https://groups.google.com/d/forum/blis-discuss) or [blis-devel](https://groups.google.com/d/forum/blis-devel) mailing lists.
+project, as well as those we think a new user or developer might ask. If you do not see the answer to your question here, please join and post your question to one of the [BLIS mailing lists](https://github.com/flame/blis#discussion).
 
 ## Contents
 
