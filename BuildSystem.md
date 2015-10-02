@@ -212,7 +212,7 @@ The above example assumes you will want to include BLIS definitions and function
   * Insert `#include "blis.h"` into your source code files and compile with `-I<PREFIX>/include/blis`. (This is the method assumed in the makefile example above.)
   * Insert `#include "blis/blis.h"` into your source code files and compile with `-I<PREFIX>/include`.
 
-The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please contact us through the BLIS mailing lists, [blis-discuss](http://groups.google.com/group/blis-discuss) and/or [blis-devel](http://groups.google.com/group/blis-devel).
+The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please contact us through the [BLIS mailing lists](https://github.com/flame/blis#discussion).
 
 
 ### Cleaning out build products
