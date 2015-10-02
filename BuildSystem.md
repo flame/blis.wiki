@@ -266,6 +266,6 @@ $ make uninstall-headers
 
 ## Conclusion
 
-If you have feedback, please consider keeping in touch with the project maintainers, contributors, and other users by joining and posting to the [blis-discuss](http://groups.google.com/group/blis-discuss) and/or [blis-devel](http://groups.google.com/group/blis-devel) mailing lists.
+If you have feedback, please consider keeping in touch with the project maintainers, contributors, and other users by joining and posting to the [BLIS mailing lists](https://github.com/flame/blis#discussion).
 
 Thanks for using BLIS!
