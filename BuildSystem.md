@@ -13,7 +13,14 @@ We also require various other shell utilities that are so ubiquitous that they a
 
 ## Obtaining BLIS
 
-Before starting, you must obtain a copy of BLIS. For details, please see the [Source tab](http://code.google.com/p/blis/wiki/SourceCode?tm=4).
+Before starting, you must obtain a copy of BLIS.
+
+If you are an end-user (i.e., not a developer), you can download a tarball or zip file of the latest tagged version by returning to the main [BLIS homepage](https://github.com/flame/blis) and clicking on the [releases](https://github.com/flame/blis/releases) link. **However**, we highly recommend that you instead clone a copy using the command:
+```
+  git clone https://github.com/flame/blis.git
+```
+
+Cloning a repository allows users and developers alike to quickly and easily pull in new commits as they are available, including commits that occur **between** tagged releases.
 
 Once you download the BLIS distribution, the top-level directory should look something like:
 ```
@@ -33,7 +40,7 @@ Generally speaking, a framework configuration (or, "a configuration" for short) 
   * a file containing makefile definitions, such as your choice of compiler and compiler flags: `make_defs.mk`
   * optimized kernels, usually specified via a symbolic link to a subdirectory of the top-level `kernels` directory, though the kernel source may, if desired, exist in an actual subdirectory within the configuration directory. (Exception: the `reference` configuration does not contain a kernels symlink/directory because it uses kernels built into the framework.)
 
-The configuration files live inside a subdirectory of the top-level `config` directory, whereby the subdirectory is named after the configuration. Here are the current (as of this writing contents of the `config` directory:
+The configuration files live inside a subdirectory of the top-level `config` directory, whereby the subdirectory is named after the configuration. Here are the current (as of this writing) contents of the `config` directory:
 
 ```
   $ ls config
@@ -43,7 +50,7 @@ The configuration files live inside a subdirectory of the top-level `config` dir
 
 As we illustrate use of the build system, we will show shell (command line) snippets that assume that you are using the `reference` configuration, which uses a set of built-in, portable kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific (ie: instruction-level) optimizations.
 
-If you are a BLIS developer and wish to create your own configuration, either from scratch or using an existing configuration as a starting point, please read the [BLIS configuration guide](ConfigurationHowTo.md).
+If you are a BLIS developer and wish to create your own configuration, either from scratch or using an existing configuration as a starting point, please read the [BLIS configuration guide](ConfigurationHowTo).
 
 ## Step 2: `make` configuration
 
@@ -51,9 +58,9 @@ This step should be somewhat familiar to many people who use open source softwar
 ```
   $ ./configure <configname>
 ```
-where `<configname>` is the configuration sub-directory name you chose in [Step 1](BuildSystem#Step_1:_Framework_Configuration.md) above. If `<configname>` is not given, a helpful message is printed reminding you to explicit specify a configuration name.
+where `<configname>` is the configuration sub-directory name you chose in [Step 1](BuildSystem#Step_1:_Framework_Configuration) above. If `<configname>` is not given, a helpful message is printed reminding you to explicit specify a configuration name.
 
-Upon running configure, you will get output similar to the following. The exact output will depend on whether you cloned BLIS from a `git` repository or whether you obtained BLIS via a downloadable tarball from the BLIS website.
+Upon running configure, you will get output similar to the following. The exact output will depend on whether you cloned BLIS from a `git` repository or whether you obtained BLIS via a downloadable tarball from the (releases)[https://github.com/flame/blis/releases] page.
 ```
   $ ./configure reference
   configure: checking whether we need to update the version file.
@@ -234,6 +241,27 @@ The `cleanmk` target results in removal of all makefile fragments from the frame
   Removing ./lib.
 ```
 Running the `distclean` target is like saying, "Remove anything ever created by the build system." In addition to invoking `clean` and `cleanmk`, the `distclean` target removes the `config.mk` file as well as the top-level `obj` and `lib` directories.
+
+
+## Uninstalling
+
+Suppose you've been pulling in commits and rebuilding BLIS on a regular basis. You probably have accumulated many old library archives. You can conveniently remove all library archives in `<PREFIX>/lib` that do not match the current (most recent) build by invoking a special make target. Here, we assume 0.1.8-5 is the current installed build on an Intel Haswell system:
+```
+$ make uninstall-old
+Removing libblis-0.1.8-1-haswell.a from /u/field/blis/lib/.
+Removing libblis-0.1.8-2-haswell.a from /u/field/blis/lib/.
+Removing libblis-0.1.8-3-haswell.a from /u/field/blis/lib/.
+Removing libblis-0.1.8-4-haswell.a from /u/field/blis/lib/.
+```
+Similarly, you may remove *all* builds, even the current (most recent) build, via:
+```
+$ make uninstall-libs
+```
+As well as BLIS library symlinks and header files:
+```
+$ make uninstall-lib-symlinks
+$ make uninstall-headers
+```
 
 
 ## Conclusion
