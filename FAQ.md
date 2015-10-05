@@ -21,15 +21,15 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [Does BLIS support multithreading?](https://github.com/flame/blis/wiki/FAQ#does-blis-support-multithreading)
   * [Does BLIS work with GPUs?](https://github.com/flame/blis/wiki/FAQ#does-blis-work-with-gpus)
   * [Have you tested BLIS on modern architectures?](https://github.com/flame/blis/wiki/FAQ#have-you-tested-blis-on-modern-architectures)
-  * [Does BLIS work on (some architecture)?]()
-  * [What about distributed-memory parallelism?]()
-  * [Can I build BLIS on Windows / Mac OS X?]()
-  * [Can I build BLIS as a shared library?]()
-  * [Can I use the mixed domain / mixed precision support in BLIS?]()
-  * [Who is involved in the project?]()
-  * [Who funded the development of BLIS?]()
-  * [I found a bug. How do I report it?]()
-  * [How do I request a new feature?]()
+  * [Does BLIS work on (some architecture)?](https://github.com/flame/blis/wiki/FAQ#does-blis-work-on-some-architecture)
+  * [What about distributed-memory parallelism?](https://github.com/flame/blis/wiki/FAQ#what-about-distributed-memory-parallelism)
+  * [Can I build BLIS on Windows / Mac OS X?](https://github.com/flame/blis/wiki/FAQ#can-i-build-blis-on-windows--mac-os-x)
+  * [Can I build BLIS as a shared library?](https://github.com/flame/blis/wiki/FAQ#can-i-build-blis-as-a-shared-library)
+  * [Can I use the mixed domain / mixed precision support in BLIS?](https://github.com/flame/blis/wiki/FAQ#can-i-use-the-mixed-domain--mixed-precision-support-in-blis)
+  * [Who is involved in the project?](https://github.com/flame/blis/wiki/FAQ#who-is-involved-in-the-project)
+  * [Who funded the development of BLIS?](https://github.com/flame/blis/wiki/FAQ#who-funded-the-development-of-blis)
+  * [I found a bug. How do I report it?](https://github.com/flame/blis/wiki/FAQ#i-found-a-bug-how-do-i-report-it)
+  * [How do I request a new feature?](https://github.com/flame/blis/wiki/FAQ#how-do-i-request-a-new-feature)
   * [Where did you get the photo for the BLIS logo / mascot?]()
 
 
@@ -207,6 +207,6 @@ We request that bug reports be posted to the [blis-devel](http://groups.google.c
 
 Feature requests may also be submitted to the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
 
-### Where did you get the photo for the BLIS logo?
+### Where did you get the photo for the BLIS logo/mascot?
 
 The sleeping ["BLIS cat"](http://www.cs.utexas.edu/users/field/blis_cat.png) photo was taken by Petar Mitchev and is used with his permission.
