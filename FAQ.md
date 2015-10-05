@@ -209,4 +209,4 @@ Feature requests may also be submitted to the [blis-devel](http://groups.google.
 
 ### Where did you get the photo for the BLIS logo / mascot?
 
-The sleeping ["BLIS cat"](http://www.cs.utexas.edu/users/field/blis_cat.png) photo was taken by Petar Mitchev and is used with his permission.
+The sleeping ["BLIS cat"](https://github.com/flame/blis/blob/master/README.md) photo was taken by Petar Mitchev and is used with his permission.
