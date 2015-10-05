@@ -30,7 +30,7 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [Who funded the development of BLIS?](https://github.com/flame/blis/wiki/FAQ#who-funded-the-development-of-blis)
   * [I found a bug. How do I report it?](https://github.com/flame/blis/wiki/FAQ#i-found-a-bug-how-do-i-report-it)
   * [How do I request a new feature?](https://github.com/flame/blis/wiki/FAQ#how-do-i-request-a-new-feature)
-  * [Where did you get the photo for the BLIS logo / mascot?]()
+  * [Where did you get the photo for the BLIS logo / mascot?](https://github.com/flame/blis/wiki/FAQ#where-did-you-get-the-photo-for-the-blis-logo--mascot)
 
 
 
@@ -207,6 +207,6 @@ We request that bug reports be posted to the [blis-devel](http://groups.google.c
 
 Feature requests may also be submitted to the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
 
-### Where did you get the photo for the BLIS logo/mascot?
+### Where did you get the photo for the BLIS logo / mascot?
 
 The sleeping ["BLIS cat"](http://www.cs.utexas.edu/users/field/blis_cat.png) photo was taken by Petar Mitchev and is used with his permission.
