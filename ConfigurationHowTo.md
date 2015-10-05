@@ -54,46 +54,28 @@ We will not walk through each of the three configuration files to discuss its co
 
 ### `bli_config.h`
 
-This file is where you, the library developer, specify various C preprocessor macros that encode general parameters of your BLIS configuration, including (but not limited to) properties of the memory allocator. The file itself contains comments that describe each configurable option. We will describe some of the more important components here.
+This file is where you, the library developer, specify various C preprocessor macros that encode general parameters of your BLIS configuration. Most of these parameters may be left undefined, in which case they will take on default values. If you want to see what the default values are, take a peek at [frame/include/bli_config_macro_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_config_macro_defs.h).
 
 _**BLIS integer properties.**_ BLIS uses signed integers to facilitate better interoperability with Fortran. However, the developer can specify the size of its integers:
 ```
-    #define BLIS_INT_TYPE_SIZE               32
+    #define BLIS_INT_TYPE_SIZE               64
 ```
 Values of 32 and 64 force integers to be 32 or 64 bits in length. Any other value results in use of the C language type `signed long int`. **Note:** This does _not_ affect the size of integers in the BLAS compatibility layer interfaces, which is set by a separate value, `BLIS_BLAS2BLIS_INT_TYPE_SIZE`, which is described later on in this section.
 
-_**BLIS floating-point properties.**_ Most developers want to provide functionality for all four IEEE floating-point types---single-precision real, double-precision real, single-precision complex, and double-precision complex---and thus should leave the following settings unmodified:
-```
-    #define BLIS_NUM_FP_TYPES                4
-    #define BLIS_MAX_TYPE_SIZE               sizeof(dcomplex)
-```
-Even if you wish to only optimize one or two of these four datatypes, you should probably configure for all four types unless you have a really good reason (Hint: I haven't tested BLIS with anything but the above settings.)
-
-Some users may wish to utilize the complex types and arithmetic defined by the C99 support in their preferred compiler. If so, make sure `BLIS_ENABLE_C99_COMPLEX` is uncommented:
+_**BLIS floating-point properties.**_ Some users may wish to utilize the complex types and arithmetic defined by the C99 support in their preferred compiler. If so, make sure `BLIS_ENABLE_C99_COMPLEX` is uncommented:
 ```
      #define BLIS_ENABLE_C99_COMPLEX
 ```
-Otherwise, leaving it commented will cause BLIS to implement its complex arithmetic in terms of real arithmetic on the fields of `struct`s, which are `typedef`'ed to the abstract BLIS complex types `scomplex` and `dcomplex`.
+Otherwise, leaving it commented will cause BLIS to implement its complex arithmetic in terms of real arithmetic on the fields of `struct`s, which are `typedef`'ed to the abstract BLIS complex types `scomplex` and `dcomplex`. (NOTE: This feature is seldom used and *may* result in compile-time brokenness.)
 
-_**Multithreading.**_ BLIS presently only supports internal multithreading via OpenMP. (POSIX threads support is planned for the future.) In order to enable multithreading **within** BLIS, make sure you define the following two macro constants:
+_**Multithreading.**_ BLIS presently only supports internal multithreading via OpenMP. (POSIX threads support is planned for the future.) In order to enable multithreading **within** BLIS, make sure you define the following macro constant:
 ```
-     #define BLIS_ENABLE_MULTITHREADING
      #define BLIS_ENABLE_OPENMP
 ```
-Also, you must set `BLIS_MAX_NUM_THREADS` to the maximum number of threads you will be using. For example:
-```
-     #define BLIS_MAX_NUM_THREADS 16
-```
-This is needed so that the memory allocator is initialized with enough memory for packing buffers.
 If you do **not** want to build BLIS with multithreading enabled, you may still need BLIS to be thread-safe (perhaps because you are implementing threading within your application). If so, please be aware of the following:
-    1. The critical section (marked with comments) should be made into a critical section using your preferred threading environment. For example, if you are using OpenMP, enclose the code with a `#pragma omp critical` block.
-    1. Set `BLIS_MAX_NUM_THREADS` to the maximum number of internal BLIS threads you will be instantiating (if experimenting with multithreading within BLIS) or the maximum number of application-level threads that will be calling BLIS. Also, make sure that `BLIS_NUM_MC_X_KC_BLOCKS`, `BLIS_NUM_KC_X_NC_BLOCKS`, and `BLIS_NUM_MC_X_NC_BLOCKS` (which are described below) are all defined to be `BLIS_MAX_NUM_THREADS`.
-For more information on controlling multithreading within BLIS, please see the multithreading [wiki](Multithreading).
+  * The critical section (marked with comments) should be made into a critical section using your preferred threading environment. For example, if you are using OpenMP, enclose the code with a `#pragma omp critical` block. For more information on controlling multithreading within BLIS, please see the multithreading [wiki](Multithreading).
 
-_**Memory allocator.**_ In BLIS, we go out of our way to ensure that internal
-"packing" buffers are physically contiguous in memory. BLIS now features a
-dynamic memory allocator that generally does not need any configuration.
-(See [the wiki](Multithreading) on multithreading for more info.)
+_**Memory allocator.**_ In BLIS, we go out of our way to ensure that internal "packing" buffers are physically contiguous in memory. BLIS now features a dynamic memory allocator that generally does not need any configuration. (See [the wiki](Multithreading) on multithreading for more info.)
 
 _**Memory alignment.**_ BLIS provides several types of memory alignment, each targeting a specific situation. These alignment values are often bound to properties of the hardware or operating system, which we explicitly define as follows:
 ```
@@ -106,7 +88,7 @@ The values `BLIS_CACHE_LINE_SIZE` and `BLIS_PAGE_SIZE` are the sizes, in bytes, 
     #define BLIS_STACK_BUF_ALIGN_SIZE        BLIS_SIMD_ALIGN_SIZE
     #define BLIS_HEAP_ADDR_ALIGN_SIZE        BLIS_SIMD_ALIGN_SIZE
     #define BLIS_HEAP_STRIDE_ALIGN_SIZE      BLIS_CACHE_LINE_SIZE
-    #define BLIS_CONTIG_ADDR_ALIGN_SIZE      BLIS_PAGE_SIZE
+    #define BLIS_POOL_ADDR_ALIGN_SIZE        BLIS_PAGE_SIZE
 ```
 The value `BLIS_STACK_BUF_ALIGN_SIZE` is used for temporary internal buffers, such as for output matrices to the micro-kernel when computing edge cases. (See [implementation notes](KernelsHowTo#Implementation_Notes_for_gemm) for the `gemm` micro-kernel for details.) This value, strictly speaking, should only require the most basic alignment (such as the 8-byte default system alignment of many modern systems). Aligning to the SIMD value may speed up access for some micro-kernels, if those kernels take advantage of aligned contiguous (row- or column-major) storage of the temporary edge-case buffer.
 
@@ -114,7 +96,7 @@ The value `BLIS_HEAP_ADDR_ALIGN_SIZE` defines the alignment used when allocating
 
 The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called "leading dimensions" (i.e. column strides for column-stored matrices, and row strides for row-stored matrices) when creating BLIS matrices via the object-based API. While setting `BLIS_HEAP_ADDR_ALIGN_SIZE` guarantees alignment for the first column (or row), creating a matrix with certain dimension values (_m_ and _n_) may cause subsequent columns (or rows) to be mis-aligned. Setting this value to the size of a cache line may be desirable. Additional alignment may or may not be beneficial.
 
-The value `BLIS_CONTIG_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks in the contiguous memory allocator. Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice. There is also the separate but related issue of micro-panel alignment, which allows subsequent micro-panels (other than the first) within a block of memory to also begin on aligned addresses. This topic is discussed [below](ConfigurationHowTo#bli_kernel.h).
+The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools (used for packing buffers). Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
 
 _**Mixed datatype support.**_ In theory, BLIS can support operations whose operands are from different domains, or are stored in different precisions. However, this feature is still very experimental! **Do not expect this feature to work. You've been warned.**
 
