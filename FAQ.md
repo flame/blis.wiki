@@ -161,7 +161,7 @@ across 16 cores of the Blue Gene/Q). Please see the latest draft of our second A
 TOMS journal paper, ["The BLIS Framework: Experiments in
 Portability"](https://github.com/flame/blis#citations), for a study on how BLIS ported to numerous conventional, low-power, and many-core architectures.
 
-### Does BLIS work on _<some architecture>_?
+### Does BLIS work on _(some architecture)_?
 
 Please see the [BLIS Hardware Support](HardwareSupport) wiki for a full list of supported architectures. If your favorite hardware is not listed and you have the expertise, please consider developing your own kernels and sharing them with the project! We will, of course, gratefully credit your contribution.
 
