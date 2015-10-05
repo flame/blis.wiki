@@ -106,7 +106,7 @@ _**BLAS compatibility layer.**_ BLIS provides an optional interface that allows 
 ```
 To disable the interface, un-define or comment out the `BLIS_ENABLE_BLAS2BLIS` macro. Also related to the compatibility layer, we define a macro to specify the size of integers in the compatibility interface.
 ```
-    #define BLIS_BLAS2BLIS_INT_TYPE_SIZE     32
+    #define BLIS_BLAS2BLIS_INT_TYPE_SIZE     64
 ```
 Its semantics are similar to that of `BLIS_INT_TYPE_SIZE`, except it only affects the size of integers in the BLAS interface (not internally). If there is a size difference between the two, typecasting is used to translate between the two. Finally, we have a series of Fortran name-mangling macros:
 ```
@@ -309,7 +309,7 @@ As you optimize your kernels, you are welcome to keep them within the configurat
 
 Before running the `configure` script with your new configuration, make sure that the following tasks have been completed:
   * `config/<configname>` exists and is a directory, where `<configname>` is the name of the configuration you wish to use when building a BLIS library.
-  * `config/<configname>/bli_config.h` exists and contains the appropriate definitions.
+  * `config/<configname>/bli_config.h` exists and contains the appropriate definitions (to override defaults).
   * `config/<configname>/bli_kernel.h` exists and contains the appropriate kernel definitions, including cache and register blocksizes.
   * `config/<configname>/make_defs.mk` exists and contains your desired build system definitions, such as your choice of compiler and compiler flags.
   * `config/<configname>/<kernel_dir>` exists and is either a symbolic link to a directory **or** an actual directory of kernels and kernel headers. If you are just compiling a reference implementation of BLIS, this symbolic link is not needed.
