@@ -5,32 +5,32 @@ project, as well as those we think a new user or developer might ask. If you do 
 
 ## Contents
 
-  * [Why did you create BLIS?](FAQ#Why_did_you_create_BLIS?)
-  * [Why should I use BLIS instead of GotoBLAS / OpenBLAS / ATLAS / MKL / ESSL / ACML / Accelerate / OtherBLAS(TM)?](FAQ#Why_should_I_use_BLIS_instead_of_GotoBL)
-  * [How is BLIS related to FLAME / libflame?](FAQ#How_is_BLIS_related_to_FLAME_/_libflame_?)
-  * [Does BLIS automatically detect my hardware?](FAQ#Does_BLIS_automatically_detect_my_hardware?)
-  * [So for now, BLIS is mostly a developer tool?](FAQ#So_for_now,_BLIS_is_mostly_a_developer%27s_tool?)
-  * [Must I use git? Can I download a tarball?](FAQ#Must_I_use_git?_Can_I_download_a_tarball?)
-  * [What is a micro-kernel?](FAQ#What_is_a_micro-kernel?)
-  * [What is a macro-kernel?](FAQ#What_is_a_macro-kernel?)
-  * [I am used to thinking in terms of column-major/row-major storage and leading dimensions. What is a "row stride" / "column stride"?](FAQ#I%27m_used_to_thinking_in_terms_of_column-major/row-major_sto)
-  * [What does it mean when a matrix with general stride is column-tilted or row-tilted?](FAQ#What_does_it_mean_when_a_matrix_with_general_stride_is_column-ti)
-  * [I am not really interested in all of these newfangled features in BLIS. Can I just use BLIS as a BLAS library?](FAQ#I%27m_not_really_interested_in_all_of_these_newfangled_featur)
-  * [What about CBLAS?](FAQ#What_about_CBLAS?)
-  * [Can I call the native BLIS API from Fortran-77/90/95/2000/C++/Python?](FAQ#Can_I_call_the_native_BLIS_API_from_Fortran-77/90/95/2000/C++/Py)
-  * [Does BLIS support multithreading?](FAQ#Does_BLIS_support_multithreading?)
-  * [Does BLIS work with GPUs?](FAQ#Does_BLIS_work_with_GPUs?)
-  * [Have you tested BLIS on modern architectures?](FAQ#Have_you_tested_BLIS_on_modern_architectures?)
-  * [Does BLIS work on <some architecture>?](FAQ#Does_BLIS_work_on_%3Csome_architecture%3E_?)
-  * [What about distributed-memory parallelism?](FAQ#What_about_distributed-memory_parallelism?)
-  * [Can I build BLIS on Windows / Mac OS X?](FAQ#Can_I_build_BLIS_on_Windows_/_Mac_OS_X?)
-  * [Can I build BLIS as a shared library?](FAQ#Can_I_build_BLIS_as_a_shared_library?)
-  * [Can I use the mixed domain / mixed precision support in BLIS?](FAQ#Can_I_use_the_mixed_domain_/_mixed_precision_support_in_BLIS?)
-  * [Who is involved in the project?](FAQ#Who_is_involved_in_the_project?)
-  * [Who funded the development of BLIS?](FAQ#Who_funded_BLIS%27s_development?)
-  * [I found a bug. How do I report it?](FAQ#I_found_a_bug._How_do_I_report_it?)
-  * [How do I request a new feature?](FAQ#How_do_I_request_a_new_feature?)
-  * [Where did you get the photo for the BLIS logo / mascot?](FAQ#Where_did_you_get_the_photo_for_the_BLIS_logo?)
+  * [Why did you create BLIS?](https://github.com/flame/blis/wiki/FAQ#why-did-you-create-blis)
+  * [Why should I use BLIS instead of GotoBLAS / OpenBLAS / ATLAS / MKL / ESSL / ACML / Accelerate / OtherBLAS(TM)?]()
+  * [How is BLIS related to FLAME / libflame?]()
+  * [Does BLIS automatically detect my hardware?]()
+  * [So for now, BLIS is mostly a developer tool?]()
+  * [Must I use git? Can I download a tarball?]()
+  * [What is a micro-kernel?](FAQ#what-is-a-micro-kernel)
+  * [What is a macro-kernel?](FAQ#what-is-a-macro-kernel)
+  * [I am used to thinking in terms of column-major/row-major storage and leading dimensions. What is a "row stride" / "column stride"?]()
+  * [What does it mean when a matrix with general stride is column-tilted or row-tilted?]()
+  * [I am not really interested in all of these newfangled features in BLIS. Can I just use BLIS as a BLAS library?]()
+  * [What about CBLAS?]()
+  * [Can I call the native BLIS API from Fortran-77/90/95/2000/C++/Python?]()
+  * [Does BLIS support multithreading?]()
+  * [Does BLIS work with GPUs?]()
+  * [Have you tested BLIS on modern architectures?]()
+  * [Does BLIS work on <some architecture>?]()
+  * [What about distributed-memory parallelism?]()
+  * [Can I build BLIS on Windows / Mac OS X?]()
+  * [Can I build BLIS as a shared library?]()
+  * [Can I use the mixed domain / mixed precision support in BLIS?]()
+  * [Who is involved in the project?]()
+  * [Who funded the development of BLIS?]()
+  * [I found a bug. How do I report it?]()
+  * [How do I request a new feature?]()
+  * [Where did you get the photo for the BLIS logo / mascot?]()
 
 
 
@@ -40,7 +40,7 @@ Initially, BLIS was conceived as simply "BLAS with a more flexible interface". T
 
 Over time, we wanted more than just a more flexible interface; we wanted an entire framework from which we could build operations in the BLAS as well as those not present within the BLAS. After this new BLIS framework was implemented, it turned out that the interface improvements were much less interesting (and consequential) than the fact that BLIS allowed developers to rapidly instantiate new BLAS libraries by optimizing only a small amount of code.
 
-### Why should I use BLIS instead of GotoBLAS / OpenBLAS / ATLAS / MKL / ESSL / ACML / Accelerate / OtherBLAS(TM)?
+### Why should I use BLIS instead of GotoBLAS / OpenBLAS / ATLAS / MKL / ESSL / ACML / Accelerate?
 
 BLIS has numerous advantages to existing BLAS implementations. Many of these
 advantages are summarized on the [BLIS
@@ -70,9 +70,17 @@ research group](http://shpc.ices.utexas.edu/people.html) and its
 
 ### Does BLIS automatically detect my hardware?
 
-Not yet. For now, BLIS requires the user/developer to [manually specify](BuildSystem#Step_1:_Choose_a_framework_configuration) an existing configuration that corresponds to the hardware for which to build a BLIS library.
+On certain architectures, yes, but only at configure-time. In order to use
+auto-detectioin, you must specify `auto` as your configuration when running
+`configure`.
+(Please see the [Build System wiki](BuildSystem) for more info.)
+A runtime detection option is planned for the future.
 
-### So for now, BLIS is mostly a tool for developers?
+If automatic hardware detection is requested at configure-time and the build
+process does not recognize your architecture, the `reference` configuration is
+selected.
+
+### I understand that BLIS is mostly a tool for developers?
 
 Yes. In order to achieve high performance, BLIS requires that hand-coded kernels and micro-kernels be written and referenced in a valid [BLIS configuration](ConfigurationHowTo). These components are usually written by developers and then included within BLIS for use by others.
 
@@ -80,23 +88,32 @@ If high performance is not important, then you can always build the reference im
 
 ### Must I use git? Can I download a tarball?
 
-We **strongly encourage** you to obtain the BLIS source code by cloning a `git` repository (via the [git clone](http://code.google.com/p/blis/wiki/GitHowTo#clone) command). The reason for this is that it will allow you to easily update your local copy of BLIS by executing [git pull](http://code.google.com/p/blis/wiki/GitHowTo#pull).
+We **strongly encourage** you to obtain the BLIS source code by cloning a `git`
+repository (via the [git
+clone](https://github.com/flame/blis/wiki/BuildSystem#obtaining-blis) command). The
+reason for this is that it will allow you to easily update your local copy of BLIS
+by executing `git pull`.
 
-An alternative way of downloading BLIS is by clicking on the ["Source"](http://code.google.com/p/blis/source/checkout/) tab, and then ["Browse"](http://code.google.com/p/blis/source/browse/), and then clicking on the link labeled "Download zip". This link allows you to download a `.zip` archive of the master branch. However, this is **not recommended** for the aforementioned reasons, and also because it confuses the BLIS `configure` script, which was written to obtain version information via `git` and then use this version info to name the build products.
+Tarballs and zip files may be obtained from the
+[releases](https://github.com/flame/blis/releases) page.
 
 ### What is a micro-kernel?
 
 The micro-kernel (usually short for "`gemm` micro-kernel") is the basic unit of level-3 (matrix-matrix) computation within BLIS. It consists of one loop, where each iteration performs a very small outer product to update a very small matrix. The micro-kernel is typically the only piece of code that must be carefully optimized (via vector intrinsics or assembly code) to enable high performance in most of the level-3 operations such as `gemm`, `hemm`, `herk`, and `trmm`.
 
-For a more thorough explanation of the micro-kernel and its role in the overall level-3 computations, please read our [ACM TOMS papers](http://code.google.com/p/blis/#Citations). For API and technical reference, please see the [gemm micro-kernel section](KernelsHowTo#gemm_micro-kernel) of the [BLIS Kernels guide](KernelsHowTo).
+For a more thorough explanation of the micro-kernel and its role in the overall
+level-3 computations, please read our [ACM TOMS
+papers](https://github.com/flame/blis#citations). For API and technical reference, please see the [gemm micro-kernel section](KernelsHowTo#gemm-micro-kernel) of the [BLIS Kernels guide](KernelsHowTo).
 
 ### What is a macro-kernel?
 
 The macro-kernels are portable codes within the BLIS framework that implement relatively small subproblems within an overall level-3 operation. The overall problem (say, general matrix-matrix multiplication, or `gemm`) is partitioned down, according to cache blocksizes, such that its operands are (1) a suitable size and (2) stored in a special packed format. At that time, the macro-kernel is called. The macro-kernel is implemented as two loops around the micro-kernel.
 
-The macro-kernels in BLIS correspond to the so-called "inner kernels" that formed the fundamental unit of computation in Kazushige Goto's GotoBLAS (and now in the successor library, OpenBLAS).
+The macro-kernels in BLIS correspond to the so-called "inner kernels" (or simply
+"kernels") that formed the fundamental unit of computation in Kazushige Goto's GotoBLAS (and now in the successor library, OpenBLAS).
 
-For more information on macro-kernels, please read our [ACM TOMS papers](http://code.google.com/p/blis/#Citations).
+For more information on macro-kernels, please read our [ACM TOMS
+papers](https://github.com/flame/blis#citations).
 
 ### I'm used to thinking in terms of column-major/row-major storage and leading dimensions. What is a "row stride" / "column stride"?
 
@@ -112,7 +129,7 @@ When a matrix is stored with general stride, both the row stride and column stri
 
 ### I'm not really interested in all of these newfangled features in BLIS. Can I just use BLIS as a BLAS library?
 
-Absolutely. Just link your application to BLIS the same way you would link to a BLAS library. For a simple linking example, see the [Linking to BLIS](BuildSystem#Linking_to_BLIS) section of the [BLIS Build System guide](BuildSystem).
+Absolutely. Just link your application to BLIS the same way you would link to a BLAS library. For a simple linking example, see the [Linking to BLIS](BuildSystem#linking-to-blis) section of the [BLIS Build System wiki](BuildSystem).
 
 ### What about CBLAS?
 
@@ -126,7 +143,7 @@ As for bindings to other languages, please contact the [blis-devel](http://group
 
 ### Does BLIS support multithreading?
 
-Yes! BLIS supports multithreading via OpenMP for all of its level-3 operations. (POSIX threads support is planned for the future.) For more information on enabling and controlling multithreading, please see the wiki on [Multithreading](Multithreading).
+Yes! BLIS supports multithreading (via OpenMP or POSIX threads) for all of its level-3 operations. For more information on enabling and controlling multithreading, please see the wiki on [Multithreading](Multithreading).
 
 BLIS can also very easily be made thread-safe so that you can call BLIS from threads within a multithreaded library or application. For more information on making BLIS thread-safe, see the "Multithreading" subsection of the [bli\_config.h](ConfigurationHowTo#bli_config.h) header file section in the [BLIS Configuration guide](ConfigurationHowTo).
 
@@ -136,7 +153,13 @@ BLIS does not currently support graphical processing units (GPUs).
 
 ### Have you tested BLIS on modern architectures?
 
-Yes. For example, a high performance BLIS implementation of `dgemm()` has been developed for both the Intel Xeon Phi and IBM Blue Gene/Q, and experimental multicore implementations on both architectures exhibit impressive scalability (utilizing 240 hardware threads across 60 cores of the Xeon Phi, and 64 threads across 16 cores of the Blue Gene/Q). Please see the latest draft of our second ACM TOMS journal paper, ["The BLIS Framework: Experiments in Portability"](http://code.google.com/p/blis/#Citations), for a study on how BLIS ported to numerous conventional, low-power, and many-core architectures.
+Yes. For example, a high performance BLIS implementation of `dgemm()` has been
+developed for both the Intel Xeon Phi and IBM Blue Gene/Q, and experimental
+multicore implementations on both architectures exhibit impressive scalability
+(utilizing 240 hardware threads across 60 cores of the Xeon Phi, and 64 threads
+across 16 cores of the Blue Gene/Q). Please see the latest draft of our second ACM
+TOMS journal paper, ["The BLIS Framework: Experiments in
+Portability"](https://github.com/flame/blis#citations), for a study on how BLIS ported to numerous conventional, low-power, and many-core architectures.
 
 ### Does BLIS work on _<some architecture>_?
 
@@ -144,13 +167,16 @@ Please see the [BLIS Hardware Support](HardwareSupport) wiki for a full list of 
 
 ### What about distributed-memory parallelism?
 
-No. BLIS is a framework for sequential and shared-memory/multicore implementations of BLAS-like operations. If you need distributed-memory dense linear algebra implementations, we recommend the [Elemental library](https://code.google.com/p/elemental/).
+No. BLIS is a framework for sequential and shared-memory/multicore implementations
+of BLAS-like operations. If you need distributed-memory dense linear algebra
+implementations, we recommend the [Elemental](http://libelemental.org/)
+library.
 
 ### Can I build BLIS on Windows / Mac OS X?
 
 BLIS was designed for use in a GNU/Linux environment, however, it should work on other UNIX-like systems as well, such as OS X. System software requirements for UNIX-like systems are discussed in the [BLIS build system guide](BuildSystem).
 
-Support for building in Windows is also a goal of ours. The Windows build system exists as a separate entity within the top-level `windows` directory. However, this feature is still experimental and should not (yet) be expected to work reliably. Please contact the developers on the [blis-devel](http://groups.google.com/group/blis-devel) mailing list for the latest on the Windows build system.
+Support for building in Windows is also a long-term goal of ours. The Windows build system exists as a separate entity within the top-level `windows` directory. However, this feature is still experimental and should not (yet) be expected to work reliably. Please contact the developers on the [blis-devel](http://groups.google.com/group/blis-devel) mailing list for the latest on the Windows build system.
 
 ### Can I build BLIS as a shared library?
 
@@ -162,11 +188,14 @@ While BLIS was designed to eventually support mixed-domain (or even mixed-precis
 
 ### Who is involved in the project?
 
-Lots of people! For a full list of those involved, see the [CREDITS](https://code.google.com/p/blis/source/browse/CREDITS) file within the BLIS framework source distribution.
+Lots of people! For a full list of those involved, see the
+[CREDITS](https://github.com/flame/blis/blob/master/CREDITS) file within the BLIS framework source distribution.
 
 ### Who funded the development of BLIS?
 
-BLIS was primarily funded by the [National Science Foundation](http://www.nsf.gov/) (Awards CCF-0917167 and ACI-1148125).
+BLIS was primarily funded by grants from [Microsoft](http://www.microsoft.com/),
+[Intel](http://www.intel.com/), [Texas
+Instruments](http://www.ti.com/), and [AMD](http://www.amd.com/), as well as grants from the [National Science Foundation](http://www.nsf.gov/) (Awards CCF-0917167 ACI-1148125/1340293, and CCF-1320112).
 
 Reminder: _Any opinions, findings and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation (NSF)._
 
@@ -180,4 +209,4 @@ Feature requests may also be submitted to the [blis-devel](http://groups.google.
 
 ### Where did you get the photo for the BLIS logo?
 
-The "BLIS cat" photo was taken by Petar Mitchev and is used with his permission.
+The sleeping ["BLIS cat"](http://www.cs.utexas.edu/users/field/blis_cat.png) photo was taken by Petar Mitchev and is used with his permission.
