@@ -13,7 +13,7 @@ A few remarks / reminders:
   * Optimizing only the [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel) will result in optimal performance for all [level-3 operations](BLISAPIQuickReference#level-3-operations) except `trsm` (which will typically achieve 60 - 80% of attainable peak performance).
   * The [trsm](BLISAPIQuickReference#trsm) operation needs the [gemmtrsm micro-kernel(s)](KernelsHowTo#gemmtrsm-micro-kernels), in addition to the aforementioned [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel), in order reach optimal performance.
   * The [trsm](BLISAPIQuickReference#trsm) operation can be accelerated (though not optimized) by instead providing an optimized [trsm micro-kernel](KernelsHowTo#trsm-micro-kernels) in addition to the [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel).
-  * Induced complex implementations are employed in all situations where the real domain `gemm` micro-kernel of the corresponding precision is available.
+  * Induced complex implementations are employed in all situations where the real domain [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel) of the corresponding precision is available.
 
 | Vendor | Architecture             | BLIS configuration | `gemm` | `trsm` | `gemmtrsm` | Author/maintainer(s) | Status |
 |:-------|:-------------------------|:------------------|:-------|:-------|:-----------|:---------------------|:----------------|
