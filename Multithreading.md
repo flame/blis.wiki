@@ -38,9 +38,9 @@ In general, the way to choose how to set these environment variables is as follo
 The amount of parallelism from the M and N dimensions should be roughly the same.
 Thus `BLIS_IR_NT * BLIS_IC_NT` should be roughly equal to `BLIS_JR_NT * BLIS_JC_NT`.
 
-Next, which combinations of loops to parallelize depends on which caches are shared.
-Think about parallelizing the `JC` loop if threads have their own sockets or L3 caches.
-Think about parallelizing the `IC` loop if threads each have their own L2 cache.
-Think about parallelizing the `JR` and `IR` loops if threads share an L2 cache.
+Next, which combinations of loops to parallelize depends on which caches are shared. Here are some of the more common scenarios:
+ * When compute resources have private L3 caches (example: multi-socket systems), try parallelizing  the `JC` loop. This means threads (or thread groups) will pack separate (disjoint) row panels from matrix B.
+ * For compute resources that have private L2 caches but that share an L3 cache (example: cores on a socket), try parallelizing the `IC` loop. In this situation, threads will share the same packed row panel from matrix B, but pack separate (disjoint) blocks of matrix A.
+ * If compute resources share an L2 cache but have private L1 caches (example: pairs of cores), try parallelizing the `JR` loop. Here, threads share the same packed block of matrix A but read packed micro-panels of B into their private L1 caches. In some situations, parallelizing the `IR` loop may also be effective.
 
 ![The primary algorithm for level-3 operations in BLIS](http://www.cs.utexas.edu/users/field/mm_algorithm.png)
