@@ -18,6 +18,7 @@ A few remarks / reminders:
 | Vendor | Architecture             | BLIS configuration | `gemm` | `trsm` | `gemmtrsm` | Author/maintainer(s) | Status |
 |:-------|:-------------------------|:------------------|:-------|:-------|:-----------|:---------------------|:----------------|
 | AMD    | Piledriver (AVX/FMA3)    | `piledriver`      | `sdcz` |        |            | Field Van Zee        | Stable          |
+| AMD    | Excavator (AVX/FMA3)     | `carrizo`         | `sdcz` |        |            | Field Van Zee        | Stable          |
 | ARM    | Cortex-A9/A15 (NEON int) | `cortex-a9,-a15`  | `sd`   |        |            | Francisco Igual      | Testing         |
 | IBM    | Blue Gene/Q (QPX int)    | `bgq`             |  `d`   |        |            | Tyler Smith          | Testing         |
 | IBM    | Power7 (QPX int)         | `power7`          |  `d`   |        |            | Mike Kistler         | Testing         |
