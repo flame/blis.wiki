@@ -26,11 +26,11 @@ Note: Parallelization of the 4th loop is not currently enabled because each iter
 
 | Loop around micro-kernel | Environment variable | Direction | Notes       |
 |:-------------------------|:---------------------|:----------|:------------|
-| 5th loop                 | `BLIS_JC_NT`         | n         |             |
-| 4th loop                 | _N/A_                | k         | Not enabled |
-| 3rd loop                 | `BLIS_IC_NT`         | m         |             |
-| 2nd loop                 | `BLIS_JR_NT`         | n         |             |
-| 1st loop                 | `BLIS_IR_NT`         | m         |             |
+| 5th loop                 | `BLIS_JC_NT`         | `n`       |             |
+| 4th loop                 | _N/A_                | `k`       | Not enabled |
+| 3rd loop                 | `BLIS_IC_NT`         | `m`       |             |
+| 2nd loop                 | `BLIS_JR_NT`         | `n`       |             |
+| 1st loop                 | `BLIS_IR_NT`         | `m`       |             |
 
 Parallelization in BLIS is hierarchical. So if we parallelize multiple loops, the total number of threads will be the product of the amount of parallelism for each loop. Thus the total number of threads used is `BLIS_IR_NT * BLIS_JR_NT * BLIS_IC_NT * BLIS_JC_NT`.
 
