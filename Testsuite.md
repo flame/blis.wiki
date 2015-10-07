@@ -136,6 +136,7 @@ _**Changing parameter combinations tested.**_ The parameter combinations tested 
   * `??`   ...All combinations of the `transa` and `conjx` parameters are tested: `nn, nc, tn, tc, cn, cc, hn, hc`.
   * `?n`   ...`conjx` is fixed to "no conjugate" but `transa` is allowed to vary: `nn, tn, cn, hn`.
   * `hc`   ...Only the case where `transa` is "Hermitian-transpose" and `conjx` is "conjugate" is tested.
+
 Here is a full list of the parameter types used by the various BLIS operations along with their possible character encodings:
   * `side`: `l` = left,  `r` = right
   * `uplo`: `l` = lower-stored, `u` = upper-stored
