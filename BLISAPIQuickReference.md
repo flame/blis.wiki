@@ -1407,21 +1407,17 @@ char* bli_info_get_version_str( void );
 
 ## General configuration
 
-The following routines return the corresponding constants set in [bli\_config.h](ConfigurationHowTo#bli_configh).
+The following routines return various general-purpose constants that affect the entire framework. All of these settings default to sane values, which can then be overridden by the configuration in [bli\_config.h](ConfigurationHowTo#bli_configh). If they are absent from a particular configuration's `bli_config.h` header file, then the default value is used, as specified in [frame/include/bli_config_macro_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_config_macro_defs.h).
 
 ```c
 gint_t bli_info_get_int_type_size( void );
 gint_t bli_info_get_num_fp_types( void );
 gint_t bli_info_get_max_type_size( void );
-gint_t bli_info_get_num_mc_x_kc_blocks( void );
-gint_t bli_info_get_num_kc_x_nc_blocks( void );
-gint_t bli_info_get_num_mc_x_nc_blocks( void );
-gint_t bli_info_get_max_preload_byte_offset( void );
 gint_t bli_info_get_simd_align_size( void );
 gint_t bli_info_get_stack_buf_align_size( void );
 gint_t bli_info_get_heap_addr_align_size( void );
 gint_t bli_info_get_heap_stride_align_size( void );
-gint_t bli_info_get_contig_addr_align_size( void );
+gint_t bli_info_get_pool_addr_align_size( void );
 gint_t bli_info_get_enable_stay_auto_init( void );
 gint_t bli_info_get_enable_blas2blis( void );
 gint_t bli_info_get_blas2blis_int_type_size( void );
