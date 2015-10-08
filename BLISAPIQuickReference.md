@@ -1556,6 +1556,15 @@ char* bli_info_get_trsm_l_ukr_impl_string( ind_t method, num_t dt )
 char* bli_info_get_trsm_u_ukr_impl_string( ind_t method, num_t dt )
 ```
 
+Possible induced method types are:
+ * `BLIS_3MH`: Implementation based on the 3m method applied at the highest level, outside the 5th loop around the micro-kernel.
+ * `BLIS_3M3`: Implementation based on the 3m method applied within the 3rd loop around the micro-kernel.
+ * `BLIS_3M2`: Implementation based on the 3m method applied within the 2nd loop around the micro-kernel.
+ * `BLIS_3M1`: Implementation based on the 3m method applied within the 1st loop around the micro-kernel.
+ * `BLIS_4MH`: Implementation based on the 4m method applied at the highest level, outside the 5th loop around the micro-kernel.
+ * `BLIS_4M1B`: Implementation based on the 4m method applied within the 1st loop around the micro-kernel. Computation is ordered such 
+ * `BLIS_4M1A`: Implementation based on the 4m method applied within the 1st loop around the micro-kernel. Computation is ordered such that real and imaginary components of the current micro-panels are completely used before proceeding to the next virtual micro-kernel invocation.
+
 Possible micro-kernel types are:
  * `BLIS_REFERENCE_UKERNEL` (`"refrnce"`): This value is returned when the queried micro-kernel is provided by the reference implementation.
  * `BLIS_VIRTUAL_UKERNEL` (`"virtual"`): This value is returned when the queried micro-kernel is driven by a the "virtual" micro-kernel provided by an induced method. This happens for any `method` value that is not `BLIS_NAT` (ie: native), but only applies to the complex domain.
