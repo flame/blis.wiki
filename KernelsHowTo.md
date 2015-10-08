@@ -5,17 +5,17 @@ This wiki describes the computational kernels used by the BLIS framework.
 One of the primary features of BLIS is that it provides a large set of dense linear algebra functionality while simultaneously minimizing the amount of kernel code that must be optimized for a given architecture. BLIS does this by isolating a handful of kernels which, when implemented, facilitate functionality and performance of several of the higher-level operations.
 
 Presently, BLIS supports several groups of operations:
-  * **[Level-1v](BLISAPIQuickReference#Level-1v_operations)**: Operations on vectors:
+  * **[Level-1v](BLISAPIQuickReference#level-1v-operations)**: Operations on vectors:
     * [addv](BLISAPIQuickReference#addv), [axpyv](BLISAPIQuickReference#axpyv), [copyv](BLISAPIQuickReference#copyv), [dotv](BLISAPIQuickReference#dotv), [dotxv](BLISAPIQuickReference#dotxv), [fnormv](BLISAPIQuickReference#fnormv), [invertv](BLISAPIQuickReference#invertv), [scal2v](BLISAPIQuickReference#scal2v), [scalv](BLISAPIQuickReference#scalv), [setv](BLISAPIQuickReference#setv), [subv](BLISAPIQuickReference#subv), [swapv](BLISAPIQuickReference#swapv)
-  * **[Level-1m](BLISAPIQuickReference#Level-1m_operations)**: Element-wise operations on matrices:
+  * **[Level-1m](BLISAPIQuickReference#level-1m-operations)**: Element-wise operations on matrices:
     * [addm](BLISAPIQuickReference#addm), [axpym](BLISAPIQuickReference#axpym), [copym](BLISAPIQuickReference#copym), [fnormm](BLISAPIQuickReference#fnormm), [scal2m](BLISAPIQuickReference#scal2m), [scalm](BLISAPIQuickReference#scalm), [setm](BLISAPIQuickReference#setm), [subm](BLISAPIQuickReference#subm)
-  * **[Level-1d](BLISAPIQuickReference#Level-1d_operations)**: Element-wise operations on matrix diagonals:
+  * **[Level-1d](BLISAPIQuickReference#level-1d-operations)**: Element-wise operations on matrix diagonals:
     * [addd](BLISAPIQuickReference#addd), [axpyd](BLISAPIQuickReference#axpyd), [copyd](BLISAPIQuickReference#copyd), [invertd](BLISAPIQuickReference#invertd), [scal2d](BLISAPIQuickReference#scal2d), [scald](BLISAPIQuickReference#scald), [setd](BLISAPIQuickReference#setd), [subd](BLISAPIQuickReference#subd)
-  * **[Level-2](BLISAPIQuickReference#Level-2_operations)**: Operations with at least one matrix and one vector operand:
+  * **[Level-2](BLISAPIQuickReference#level-2-operations)**: Operations with at least one matrix and one vector operand:
     * [gemv](BLISAPIQuickReference#gemv), [ger](BLISAPIQuickReference#ger), [hemv](BLISAPIQuickReference#hemv), [her](BLISAPIQuickReference#her), [her2](BLISAPIQuickReference#her2), [symv](BLISAPIQuickReference#symv), [syr](BLISAPIQuickReference#syr), [syr2](BLISAPIQuickReference#syr2), [trmv](BLISAPIQuickReference#trmv), [trsv](BLISAPIQuickReference#trsv)
-  * **[Level-3](BLISAPIQuickReference#Level-3_operations)**: Operations with matrices that are multiplication-like:
+  * **[Level-3](BLISAPIQuickReference#level-3-operations)**: Operations with matrices that are multiplication-like:
     * [gemm](BLISAPIQuickReference#gemm), [hemm](BLISAPIQuickReference#hemm), [herk](BLISAPIQuickReference#herk), [her2k](BLISAPIQuickReference#her2k), [symm](BLISAPIQuickReference#symm), [syrk](BLISAPIQuickReference#syrk), [syr2k](BLISAPIQuickReference#syr2k), [trmm](BLISAPIQuickReference#trmm), [trsm](BLISAPIQuickReference#trsm)
-  * **[Utility](BLISAPIQuickReference#Utility_operations)**: Miscellaneous operations:
+  * **[Utility](BLISAPIQuickReference#Utility-operations)**: Miscellaneous operations:
     * [abmaxv](BLISAPIQuickReference#abmaxv), [absumv](BLISAPIQuickReference#absumv), [absumm](BLISAPIQuickReference#absumm), [mkherm](BLISAPIQuickReference#mkherm), [mksymm](BLISAPIQuickReference#mksymm), [mktrim](BLISAPIQuickReference#mktrim), [fprintv](BLISAPIQuickReference#fprintv), [fprintm](BLISAPIQuickReference#fprintm),[printv](BLISAPIQuickReference#printv), [printm](BLISAPIQuickReference#printm), [randv](BLISAPIQuickReference#randv), [randm](BLISAPIQuickReference#randm), [sumsqv](BLISAPIQuickReference#sumsqv)
 
 Most of the interest with BLAS libraries centers around level-3 operations because they exhibit favorable ratios of floating-point operations (flops) to memory operations (memops), which allows high performance. Some applications also require level-2 computation; however, these operations are at an inherent disadvantage on modern architectures due to their less favorable flop-to-memop ratio. The BLIS framework allows developers to quickly and easily build high performance level-3 operations, as well as relatively well-performing level-2 operations, simply by optimizing a small set of kernels. These kernels, and their relationship to the other higher-level operations supported by BLIS, are the subject of this wiki.
@@ -85,17 +85,17 @@ Kernels marked with a "1" for a given level-2 operation are preferred for optimi
 ## BLIS kernels reference
 
 This section seeks to provide developers with a complete reference for each of the following BLIS kernels, including function prototypes, parameter descriptions, implementation notes, and diagrams:
-  * [Level-3 micro-kernels](KernelsHowTo#Level-3_micro-kernels)
-    * [gemm](KernelsHowTo#gemm_micro-kernel)
-    * [trsm](KernelsHowTo#trsm_micro-kernels)
-    * [gemmtrsm](KernelsHowTo#gemmtrsm_micro-kernels)
-  * [Level-1f kernels](KernelsHowTo#Level-1f_kernels)
+  * [Level-3 micro-kernels](KernelsHowTo#level-3-micro-kernels)
+    * [gemm](KernelsHowTo#gemm-micro-kernel)
+    * [trsm](KernelsHowTo#trsm-micro-kernels)
+    * [gemmtrsm](KernelsHowTo#gemmtrsm-micro-kernels)
+  * [Level-1f kernels](KernelsHowTo#level-1f-kernels)
     * axpy2v
     * dotaxpyv
     * axpyf
     * dotxf
     * dotxaxpyf
-  * [Level-1v kernels](KernelsHowTo#Level-1v_kernels)
+  * [Level-1v kernels](KernelsHowTo#level-1v-kernels)
     * axpyv
     * dotv
     * dotxv
@@ -111,7 +111,7 @@ The function prototypes in this section follow the same guidelines as those list
 ### Level-3 micro-kernels
 
 This section describes in detail the various level-3 micro-kernels supported by BLIS:
-  * [gemm](KernelsHowTo#gemm_micro-kernel)
+  * [gemm](KernelsHowTo#gemm-micro-kernel)
   * [trsm](KernelsHowTo#trsm_micro-kernels)
   * [gemmtrsm](KernelsHowTo#gemmtrsm_micro-kernels)
 
@@ -195,7 +195,7 @@ The diagram below shows the packed micro-panel operands and how elements of each
 
 #### Using the auxinfo\_t object
 
-Each micro-kernel ([gemm](KernelsHowTo#gemm_micro-kernel), [trsm](KernelsHowTo#trsm_micro-kernels), and [gemmtrsm](KernelsHowTo#gemmtrsm_micro-kernels)) takes as its last argument a pointer of type `auxinfo_t`. This BLIS-defined type is defined as a `struct` whose fields contain auxiliary values that may be useful to some micro-kernel authors, particularly when implementing certain optimization techniques. BLIS provides kernel authors access to the fields of the `auxinfo_t` object via the following function-like preprocessor macros. Each macro takes a single argument, the `auxinfo_t` pointer, and returns one of the values stored within the object.
+Each micro-kernel ([gemm](KernelsHowTo#gemm-micro-kernel), [trsm](KernelsHowTo#trsm_micro-kernels), and [gemmtrsm](KernelsHowTo#gemmtrsm_micro-kernels)) takes as its last argument a pointer of type `auxinfo_t`. This BLIS-defined type is defined as a `struct` whose fields contain auxiliary values that may be useful to some micro-kernel authors, particularly when implementing certain optimization techniques. BLIS provides kernel authors access to the fields of the `auxinfo_t` object via the following function-like preprocessor macros. Each macro takes a single argument, the `auxinfo_t` pointer, and returns one of the values stored within the object.
 
   * `bli_auxinfo_next_a()`. Returns the address (`void*`) of the micro-panel of `A` that will be used the next time the micro-kernel will be called.
   * `bli_auxinfo_next_b()`. Returns the address (`void*`) of the micro-panel of `B` that will be used the next time the micro-kernel will be called.
@@ -270,7 +270,7 @@ Parameters:
 
 #### Diagrams for trsm
 
-Please see the diagram for [gemmtrsm\_l](KernelsHowTo#Diagram_for_gemmtrsm_l) and [gemmtrsm\_u](KernelsHowTo#Diagram_for_gemmtrsm_u) to see depictions of the `trsm_l` and `trsm_u` micro-kernel operations and where they fit in with their preceding `gemm` subproblems.
+Please see the diagram for [gemmtrsm\_l](KernelsHowTo#diagram-for-gemmtrsm-l) and [gemmtrsm\_u](KernelsHowTo#diagram-for-gemmtrsm-u) to see depictions of the `trsm_l` and `trsm_u` micro-kernel operations and where they fit in with their preceding `gemm` subproblems.
 
 #### Implementation Notes for trsm
 
@@ -434,8 +434,8 @@ The diagram below shows the packed micro-panel operands for `trsm_u` and how ele
   * **Diagonal elements of `A11`.** See [Implementation Notes for trsm](KernelsHowTo#implementation-notes-for-trsm).
   * **Zero elements of `A11`.** See [Implementation Notes for trsm](KernelsHowTo#implementation-notes-for-trsm).
   * **Output.** See [Implementation Notes for trsm](KernelsHowTo#implementation-notes-for-trsm).
-  * **Optimization.** Let's assume that the [gemm micro-kernel](KernelsHowTo#gemm_micro-kernel) has already been optimized. You have two options with regard to optimizing the fused `gemmtrsm` micro-kernels:
-    1. Optimize only the [trsm micro-kernels](KernelsHowTo#trsm_micro-kernels). This will result in the `gemm` and `trsm_l` micro-kernels being called in sequence. (Likewise for `gemm` and `trsm_u`.)
+  * **Optimization.** Let's assume that the [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel) has already been optimized. You have two options with regard to optimizing the fused `gemmtrsm` micro-kernels:
+    1. Optimize only the [trsm micro-kernels](KernelsHowTo#trsm-micro-kernels). This will result in the `gemm` and `trsm_l` micro-kernels being called in sequence. (Likewise for `gemm` and `trsm_u`.)
     1. Fuse the implementation of the `gemm` micro-kernel with that of the `trsm` micro-kernels by inlining both into the `gemmtrsm_l` and `gemmtrsm_u` micro-kernel definitions. This option is more labor-intensive, but also more likely to yield higher performance because it avoids redundant memory operations on the packed _MR x NR_ submatrix `B11`.
 
 
