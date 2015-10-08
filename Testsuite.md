@@ -87,6 +87,14 @@ sdcz    # Datatype(s) to test:
 100     # Problem size: first to test
 300     # Problem size: maximum to test
 100     # Problem size: increment between experiments
+        # Complex level-3 implementations to test
+1       #   3mh  ('1' = enable; '0' = disable)
+1       #   3m3  ('1' = enable; '0' = disable)
+1       #   3m2  ('1' = enable; '0' = disable)
+1       #   3m1  ('1' = enable; '0' = disable)
+1       #   4mh  ('1' = enable; '0' = disable)
+1       #   4m1b ('1' = enable; '0' = disable)
+1       #   4m1a ('1' = enable; '0' = disable)
 1       # Error-checking level:
         #   '0' = disable error checking; '1' = full error checking
 i       # Reaction to test failure:
@@ -109,6 +117,8 @@ _**General stride spacing.**_ This value determines the simulated "inner" stride
 _**Datatype(s) to test.**_ This string determines which floating-point datatypes are tested. There are four valid values: `'s'` for single-precision real, `'d'` for double-precision real, `'c'` for single-precision complex, and `'z'` for double-precision complex. You may choose one datatype, or combine more than one. The order of the datatype characters determines the order in which they are tested.
 
 _**Problem size.**_ These values determine the first problem size to test, the maximum problem size to test, and the increment between problem sizes. Note that the maximum problem size only bounds the range of problem sizes; it is not guaranteed to be tested. Example: If the initial problem size is 128, the maximum is 1000, and the increment is 64, then the last problem size to be tested will be 960.
+
+_**Complex level-3 implementations to test.**_ These switches control whether experimental complex domain implementations are tested (when applicable). These implementations employ induced methods complex matrix multiplication and apply to some (though not all) of the level-3 operations. If you don't know what these are, you can ignore them, and/or disable these tests. Note that these tests are automatically disabled if the `c` and `z` datatypes are disabled, and that these switches never affect whether the so-called "native" complex implementations are tested.
 
 _**Error-checking level.**_ BLIS supports various "levels" of error checking prior to executing most operations. For now, only two error-checking levels are implemented: fully disabled (`'0'`) and fully enabled (`'1'`). Disabling error-checking may improve performance on some systems for small problem sizes, but generally speaking the cost is negligible.
 
