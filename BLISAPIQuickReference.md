@@ -1413,7 +1413,6 @@ The following routines return the corresponding constants set in [bli\_config.h]
 gint_t bli_info_get_int_type_size( void );
 gint_t bli_info_get_num_fp_types( void );
 gint_t bli_info_get_max_type_size( void );
-gint_t bli_info_get_max_num_threads( void );
 gint_t bli_info_get_num_mc_x_kc_blocks( void );
 gint_t bli_info_get_num_kc_x_nc_blocks( void );
 gint_t bli_info_get_num_mc_x_nc_blocks( void );
@@ -1431,6 +1430,8 @@ gint_t bli_info_get_blas2blis_int_type_size( void );
 ## Kernel configuration
 
 The following routines return the corresponding constants set in [bli\_kernel.h](ConfigurationHowTo#bli_kernelh).
+
+### Blocksize query
 
 ```c
 // Default cache blocksizes
@@ -1546,6 +1547,8 @@ gint_t bli_info_get_dotxaxpyf_fuse_fac_c( void );
 gint_t bli_info_get_dotxaxpyf_fuse_fac_z( void );
 ```
 
+### Micro-kernel implementation type query
+
 The following routines allow the caller to obtain a string that describes the type of each micro-kernel. 
 
 ```c
@@ -1573,9 +1576,9 @@ Possible micro-kernel types are:
  * `BLIS_NOTAPPLIC_UKERNEL` (`"notappl"`): This value is returned usually when performing a `gemmtrsm` or `trsm` micro-kernel type query for any `method` value that is not `BLIS_NAT` (ie: native). That is, induced methods cannot be (purely) used on `trsm`-based micro-kernels because these micro-kernels perform more a triangular inversion, which is not matrix multiplication.
 
 
-## Implementation types
+### Operation implementation type query
 
-The following routines allow the caller to obtain a string that describes the implementation used by each level-3 operation. Possible implementation types are: native, 4m, 4mh, 3m, 3mh.
+The following routines allow the caller to obtain a string that identifies the implementation (`ind_t`) used by each level-3 operation. Possible implementation types are listed in the section above covering [micro-kernel implemenation query](BLISAPIQuickReference#micro-kernel-implementation-type-query).
 ```c
 char* bli_info_get_gemm_impl_string( num_t dt );
 char* bli_info_get_hemm_impl_string( num_t dt );
