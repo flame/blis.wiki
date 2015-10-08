@@ -1546,15 +1546,21 @@ gint_t bli_info_get_dotxaxpyf_fuse_fac_c( void );
 gint_t bli_info_get_dotxaxpyf_fuse_fac_z( void );
 ```
 
-The following routines allow the caller to obtain a string that describes the type of each micro-kernel. Possible micro-kernel types are: reference, virtual-4m, virtual-3m, optimized.
+The following routines allow the caller to obtain a string that describes the type of each micro-kernel. 
 
 ```c
-char* bli_info_get_gemm_ukr_type_string( num_t dt );
-char* bli_info_get_gemmtrsm_l_ukr_type_string( num_t dt );
-char* bli_info_get_gemmtrsm_u_ukr_type_string( num_t dt );
-char* bli_info_get_trsm_l_ukr_type_string( num_t dt );
-char* bli_info_get_trsm_u_ukr_type_string( num_t dt );
+char* bli_info_get_gemm_ukr_impl_string( ind_t method, num_t dt )
+char* bli_info_get_gemmtrsm_l_ukr_impl_string( ind_t method, num_t dt )
+char* bli_info_get_gemmtrsm_u_ukr_impl_string( ind_t method, num_t dt )
+char* bli_info_get_trsm_l_ukr_impl_string( ind_t method, num_t dt )
+char* bli_info_get_trsm_u_ukr_impl_string( ind_t method, num_t dt )
 ```
+
+Possible micro-kernel types are:
+ * "refrnce" (BLIS_REFERENCE_UKERNEL): 
+ * "virtual" (BLIS_VIRTUAL_UKERNEL):
+ * "optimzd" (BLIS_OPTIMIZED_UKERNEL):
+ * "notappl" (BLIS_NOTAPPLIC_UKERNEL): This value is returned usually when performing a `gemmtrsm` or `trsm` micro-kernel type query for any `method` value that is not `BLIS_NAT` (ie: native). That is, induced methods cannot be (purely) used on `trsm`-based micro-kernels because these micro-kernels perform more a triangular inversion, which is not matrix multiplication.
 
 
 ## Implementation types
