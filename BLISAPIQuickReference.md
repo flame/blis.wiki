@@ -1549,7 +1549,7 @@ gint_t bli_info_get_dotxaxpyf_fuse_fac_z( void );
 
 ### Micro-kernel implementation type query
 
-The following routines allow the caller to obtain a string that describes the type of each micro-kernel. 
+The following routines allow the caller to obtain a string that identifies the implementation type of each micro-kernel. 
 
 ```c
 char* bli_info_get_gemm_ukr_impl_string( ind_t method, num_t dt )
@@ -1559,7 +1559,7 @@ char* bli_info_get_trsm_l_ukr_impl_string( ind_t method, num_t dt )
 char* bli_info_get_trsm_u_ukr_impl_string( ind_t method, num_t dt )
 ```
 
-Possible induced method types are:
+Possible implementation (ie: the `ind_t method` argument) types are:
  * `BLIS_3MH`: Implementation based on the 3m method applied at the highest level, outside the 5th loop around the micro-kernel.
  * `BLIS_3M3`: Implementation based on the 3m method applied within the 3rd loop around the micro-kernel.
  * `BLIS_3M2`: Implementation based on the 3m method applied within the 2nd loop around the micro-kernel.
@@ -1569,7 +1569,7 @@ Possible induced method types are:
  * `BLIS_4M1A`: Implementation based on the 4m method applied within the 1st loop around the micro-kernel. Computation is ordered such that real and imaginary components of the current micro-panels are completely used before proceeding to the next virtual micro-kernel invocation.
  * `BLIS_NAT`: Implementation based on "native" execution (ie: NOT an induced method).
 
-Possible micro-kernel types are:
+Possible micro-kernel types (ie: the return values for `bli_info_get_*_ukr_impl_string()`) are:
  * `BLIS_REFERENCE_UKERNEL` (`"refrnce"`): This value is returned when the queried micro-kernel is provided by the reference implementation.
  * `BLIS_VIRTUAL_UKERNEL` (`"virtual"`): This value is returned when the queried micro-kernel is driven by a the "virtual" micro-kernel provided by an induced method. This happens for any `method` value that is not `BLIS_NAT` (ie: native), but only applies to the complex domain.
  * `BLIS_OPTIMIZED_UKERNEL` (`"optimzd"`): This value is returned when the queried micro-kernel is provided by an implementation that is neither reference nor virtual, and thus we assume the kernel author would deem it to be "optimized". Such a micro-kernel may not be optimal in the literal sense of the word, but nonetheless is _intended_ to be optimized, at least relative to the reference micro-kernels. 
@@ -1578,7 +1578,7 @@ Possible micro-kernel types are:
 
 ### Operation implementation type query
 
-The following routines allow the caller to obtain a string that identifies the implementation (`ind_t`) used by each level-3 operation. Possible implementation types are listed in the section above covering [micro-kernel implemenation query](BLISAPIQuickReference#micro-kernel-implementation-type-query).
+The following routines allow the caller to obtain a string that identifies the implementation (`ind_t`) that is currently active (ie: implemented and enabled) for each level-3 operation. Possible implementation types are listed in the section above covering [micro-kernel implemenation query](BLISAPIQuickReference#micro-kernel-implementation-type-query).
 ```c
 char* bli_info_get_gemm_impl_string( num_t dt );
 char* bli_info_get_hemm_impl_string( num_t dt );
