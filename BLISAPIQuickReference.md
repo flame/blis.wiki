@@ -83,7 +83,7 @@ err_t bli_finalize( void );
 
 **Note:** There are **two** exceptions to the rule of needing to call `bli_init()` and `bli_finalize()` explicitly:
   * The first exception is in the case of invoking BLIS via the BLAS compatibility layer. When BLAS interfaces are used to invoke BLIS implementations, initialization happens automatically the first time BLIS functionality is called.
-  * The second exception is in the case of invoking [BLIS info query functions](BLISAPIQuickReference#Query_function_reference). BLIS does **not** need to be initialized in order to call any routine beginning with `bli_info_`.
+  * The second exception is in the case of invoking [BLIS info query functions](BLISAPIQuickReference#query-function-reference). BLIS does **not** need to be initialized in order to call any routine beginning with `bli_info_`.
 
 
 # Computational function reference
@@ -1407,7 +1407,7 @@ char* bli_info_get_version_str( void );
 
 ## General configuration
 
-The following routines return the corresponding constants set in [bli\_config.h](ConfigurationHowTo#bli_config.h.md).
+The following routines return the corresponding constants set in [bli\_config.h](ConfigurationHowTo#bli_configh).
 
 ```c
 gint_t bli_info_get_int_type_size( void );
@@ -1430,7 +1430,7 @@ gint_t bli_info_get_blas2blis_int_type_size( void );
 
 ## Kernel configuration
 
-The following routines return the corresponding constants set in [bli\_kernel.h](ConfigurationHowTo#bli_kernel.h.md).
+The following routines return the corresponding constants set in [bli\_kernel.h](ConfigurationHowTo#bli_kernelh).
 
 ```c
 // Default cache blocksizes
@@ -1554,17 +1554,6 @@ char* bli_info_get_gemmtrsm_l_ukr_type_string( num_t dt );
 char* bli_info_get_gemmtrsm_u_ukr_type_string( num_t dt );
 char* bli_info_get_trsm_l_ukr_type_string( num_t dt );
 char* bli_info_get_trsm_u_ukr_type_string( num_t dt );
-```
-
-
-## Static memory pools
-
-The size of the static memory pools are determined by constants set in [bli\_config.h](ConfigurationHowTo#bli_config.h.md) (see "Memory allocator"). The following routines will allow the caller to query the sizes of those pools.
-
-```c
-gint_t bli_info_get_mk_pool_size( void );
-gint_t bli_info_get_kn_pool_size( void );
-gint_t bli_info_get_mn_pool_size( void );
 ```
 
 
