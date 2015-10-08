@@ -113,7 +113,7 @@ The function prototypes in this section follow the same guidelines as those list
 This section describes in detail the various level-3 micro-kernels supported by BLIS:
   * [gemm](KernelsHowTo#gemm-micro-kernel)
   * [trsm](KernelsHowTo#trsm_micro-kernels)
-  * [gemmtrsm](KernelsHowTo#gemmtrsm_micro-kernels)
+  * [gemmtrsm](KernelsHowTo#gemmtrsm-micro-kernels)
 
 
 #### gemm micro-kernel
@@ -195,7 +195,7 @@ The diagram below shows the packed micro-panel operands and how elements of each
 
 #### Using the auxinfo\_t object
 
-Each micro-kernel ([gemm](KernelsHowTo#gemm-micro-kernel), [trsm](KernelsHowTo#trsm_micro-kernels), and [gemmtrsm](KernelsHowTo#gemmtrsm_micro-kernels)) takes as its last argument a pointer of type `auxinfo_t`. This BLIS-defined type is defined as a `struct` whose fields contain auxiliary values that may be useful to some micro-kernel authors, particularly when implementing certain optimization techniques. BLIS provides kernel authors access to the fields of the `auxinfo_t` object via the following function-like preprocessor macros. Each macro takes a single argument, the `auxinfo_t` pointer, and returns one of the values stored within the object.
+Each micro-kernel ([gemm](KernelsHowTo#gemm-micro-kernel), [trsm](KernelsHowTo#trsm_micro-kernels), and [gemmtrsm](KernelsHowTo#gemmtrsm-micro-kernels)) takes as its last argument a pointer of type `auxinfo_t`. This BLIS-defined type is defined as a `struct` whose fields contain auxiliary values that may be useful to some micro-kernel authors, particularly when implementing certain optimization techniques. BLIS provides kernel authors access to the fields of the `auxinfo_t` object via the following function-like preprocessor macros. Each macro takes a single argument, the `auxinfo_t` pointer, and returns one of the values stored within the object.
 
   * `bli_auxinfo_next_a()`. Returns the address (`void*`) of the micro-panel of `A` that will be used the next time the micro-kernel will be called.
   * `bli_auxinfo_next_b()`. Returns the address (`void*`) of the micro-panel of `B` that will be used the next time the micro-kernel will be called.
