@@ -68,14 +68,15 @@ _**BLIS floating-point properties.**_ Some users may wish to utilize the complex
 ```
 Otherwise, leaving it commented will cause BLIS to implement its complex arithmetic in terms of real arithmetic on the fields of `struct`s, which are `typedef`'ed to the abstract BLIS complex types `scomplex` and `dcomplex`. (NOTE: This feature is seldom used and *may* result in compile-time brokenness.)
 
-_**Multithreading.**_ BLIS presently only supports internal multithreading via OpenMP. (POSIX threads support is planned for the future.) In order to enable multithreading **within** BLIS, make sure you define the following macro constant:
+_**Multithreading.**_ BLIS presently supports internal multithreading via OpenMP or POSIX thread. In order to enable multithreading, specify ONE of the following macro constants within `bli_config.h`:
 ```
      #define BLIS_ENABLE_OPENMP
+     #define BLIS_ENABLE_PTHREADS
 ```
-If you do **not** want to build BLIS with multithreading enabled, you may still need BLIS to be thread-safe (perhaps because you are implementing threading within your application). If so, please be aware of the following:
-  * The critical section (marked with comments) should be made into a critical section using your preferred threading environment. For example, if you are using OpenMP, enclose the code with a `#pragma omp critical` block. For more information on controlling multithreading within BLIS, please see the multithreading [wiki](Multithreading).
+Even if you do **not** want to obtain parallelism from **within** BLIS, you may still want BLIS to be thread-safe (perhaps because you are implementing threading within your application). If so, you still need to enable either support for either OpenMP or POSIX threads, even if you invoke BLIS operations sequentially (ie: no parallelism within BLIS).
+For more information on controlling multithreading within BLIS, please see the multithreading [wiki](Multithreading).
 
-_**Memory allocator.**_ In BLIS, we go out of our way to ensure that internal "packing" buffers are physically contiguous in memory. BLIS now features a dynamic memory allocator that generally does not need any configuration. (See [the wiki](Multithreading) on multithreading for more info.)
+_**Memory allocator.**_ In BLIS, we go out of our way to ensure that internal "packing" buffers are physically contiguous in memory. BLIS now features a dynamic memory allocator that generally does not need any configuration.
 
 _**Memory alignment.**_ BLIS provides several types of memory alignment, each targeting a specific situation. These alignment values are often bound to properties of the hardware or operating system, which we explicitly define as follows:
 ```
@@ -90,11 +91,11 @@ The values `BLIS_CACHE_LINE_SIZE` and `BLIS_PAGE_SIZE` are the sizes, in bytes, 
     #define BLIS_HEAP_STRIDE_ALIGN_SIZE      BLIS_CACHE_LINE_SIZE
     #define BLIS_POOL_ADDR_ALIGN_SIZE        BLIS_PAGE_SIZE
 ```
-The value `BLIS_STACK_BUF_ALIGN_SIZE` is used for temporary internal buffers, such as for output matrices to the micro-kernel when computing edge cases. (See [implementation notes](KernelsHowTo#Implementation_Notes_for_gemm) for the `gemm` micro-kernel for details.) This value, strictly speaking, should only require the most basic alignment (such as the 8-byte default system alignment of many modern systems). Aligning to the SIMD value may speed up access for some micro-kernels, if those kernels take advantage of aligned contiguous (row- or column-major) storage of the temporary edge-case buffer.
+The value `BLIS_STACK_BUF_ALIGN_SIZE` is used for temporary internal buffers, such as for output matrices to the micro-kernel when computing edge cases. (See [implementation notes](KernelsHowTo#implementation-notes-for-gemm) for the `gemm` micro-kernel for details.) This value, strictly speaking, should only require the most basic alignment (such as the 8-byte default system alignment of many modern systems). Aligning to the SIMD value may speed up access for some micro-kernels, if those kernels take advantage of aligned contiguous (row- or column-major) storage of the temporary edge-case buffer.
 
 The value `BLIS_HEAP_ADDR_ALIGN_SIZE` defines the alignment used when allocating memory on the heap, usually via `posix_memalign()`. Setting this value to the SIMD alignment size may speed up certain level-1v and -1f kernels. Setting this value to `1` will disable use of `posix_memalign()`, in which case `malloc()` is used instead.
 
-The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called "leading dimensions" (i.e. column strides for column-stored matrices, and row strides for row-stored matrices) when creating BLIS matrices via the object-based API. While setting `BLIS_HEAP_ADDR_ALIGN_SIZE` guarantees alignment for the first column (or row), creating a matrix with certain dimension values (_m_ and _n_) may cause subsequent columns (or rows) to be mis-aligned. Setting this value to the size of a cache line may be desirable. Additional alignment may or may not be beneficial.
+The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called "leading dimensions" (i.e. column strides for column-stored matrices, and row strides for row-stored matrices) when creating BLIS matrices via the object-based API. While setting `BLIS_HEAP_ADDR_ALIGN_SIZE` guarantees alignment for the first column (or row), creating a matrix with certain dimension values (_m_ and _n_) may cause subsequent columns (or rows) to be misaligned. Setting this value to the size of a cache line may be desirable. Additional alignment may or may not be beneficial.
 
 The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools (used for packing buffers). Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
 
@@ -186,7 +187,7 @@ _**Level-2 cache blocksizes.**_ Similar to the level-3 cache blocksizes, BLIS al
 These values induce matrix and vector blocking for level-2 operations when the problem size exceeds the specified certain value(s).
 
 
-_**Level-1f fusing factors.**_ [Several level-2 operations](KernelsHowTo#Level-1v/-1f_Dependencies_for_Level-2_operations) may be implemented in terms of level-1f (fused) operations. These fused operations are characterized by sequences of level-1v operations that are fused at the register-level to avoid certain redundant memory operations. For three of the level-1f kernels--`axpyf`, `dotxf`, and `dotxaxpyf`--the number of level-1v operations fused together is implementation-dependent, and called the _fusing factor_. The fusing factors are usually directly related to the number of registers available, and specified on a per datatype basis.
+_**Level-1f fusing factors.**_ [Several level-2 operations](KernelsHowTo#level-1v-1f-dependencies-for-level-2-operations) may be implemented in terms of level-1f (fused) operations. These fused operations are characterized by sequences of level-1v operations that are fused at the register-level to avoid certain redundant memory operations. For three of the level-1f kernels--`axpyf`, `dotxf`, and `dotxaxpyf`--the number of level-1v operations fused together is implementation-dependent, and called the _fusing factor_. The fusing factors are usually directly related to the number of registers available, and specified on a per datatype basis.
 ```
     #define BLIS_L1F_FUSE_FAC_D             4
     #define BLIS_DAXPYF_FUSE_FAC_D          BLIS_L1F_FUSE_FAC_D
@@ -253,7 +254,7 @@ _**Level-1v kernel definitions.**_ While they are often not utilized, BLIS also 
     #define BLIS_DDOTXV_KERNEL         bli_ddotxv_opt
     ...
 ```
-Most developers leave these definitions undefined; the only exception would perhaps be `axpyv` and `dotv`/`dotxv`, since they are used in [some level-2 operations](KernelsHowTo#Level-1v/-1f_Dependencies_for_Level-2_operations) and thus their optimization may be desirable to some (though definitely not all) users.
+Most developers leave these definitions undefined; the only exception would perhaps be `axpyv` and `dotv`/`dotxv`, since they are used in [some level-2 operations](KernelsHowTo#level-1v-1f-dependencies-for-level-2-operations) and thus their optimization may be desirable to some (though definitely not all) users.
 
 
 ### `make_defs.h`
@@ -299,7 +300,7 @@ If you use the standalone test drivers in the top-level `test` directory, some o
 
 ### `kernels` (directory)
 
-As mentioned in the [Introduction](ConfigurationHowTo#Introduction), any configuration that uses a non-reference kernel must include either (1) a symbolic link to a directory in which the kernels are located, or (2) an actual directory containing the kernels. The only kind of configuration that does not need to specify kernels is the `reference` configuration, or a configuration based on the `reference` configuration.
+As mentioned in the [Introduction](ConfigurationHowTo#introduction), any configuration that uses a non-reference kernel must include either (1) a symbolic link to a directory in which the kernels are located, or (2) an actual directory containing the kernels. The only kind of configuration that does not need to specify kernels is the `reference` configuration, or a configuration based on the `reference` configuration.
 
 As you optimize your kernels, you are welcome to keep them within the configuration directory. However, at some point, we encourage you to move your kernels to an appropriately named subdirectory of the top-level `kernels` directory and use a symbolic link to point to those kernels. (Almost all optimized configurations abide by this convention.) This gives you the option of creating additional (perhaps slightly modified or experimental) configurations that use the same kernel set.
 
@@ -314,7 +315,7 @@ Before running the `configure` script with your new configuration, make sure tha
   * `config/<configname>/make_defs.mk` exists and contains your desired build system definitions, such as your choice of compiler and compiler flags.
   * `config/<configname>/<kernel_dir>` exists and is either a symbolic link to a directory **or** an actual directory of kernels and kernel headers. If you are just compiling a reference implementation of BLIS, this symbolic link is not needed.
 
-Once the configuration sub-directory exists and is complete, you are ready to run the `configure` script, as described in [Step 2 of the BLIS build system wiki](http://code.google.com/p/blis/wiki/BuildSystem#Step_2:_make_configuration).
+Once the configuration sub-directory exists and is complete, you are ready to run the `configure` script, as described in [Step 2 of the BLIS build system wiki](BuildSystem#step-2-make-configuration).
 
 
 ## Further Development Topics
@@ -330,7 +331,7 @@ The BLIS build system was designed to allow a developer to work with multiple fr
 
 This will tell you the current configuration, which is stored in the `config.mk` file.
 
-Another benefit to configuration switching is that a previous configuration's object files are saved from the previous build. For example, suppose you configure a configuration named `debug`. You run 'make' followed by `make install`. You use that debug-enabled library for a while and then you create a configuration named `opt`, which is the same configuration in optimized form. You compile, install, and test that library. But then you want to return to developing with the `debug` configuration. Simply run `./configure debug` again to switch to the `debug` configuration. If you haven't run any of the `clean` targets in the interim, the previously created object files for the `debug` configuration will still be there (inside `./obj/debug`). If you change a `.c` source file (not a header file; see [header dependencies](ConfigurationHowTo#Header_dependencies) section below), you won't have to recompile the whole library. Rather, only the source files that changed since the previous configuration and compilation will need to be recompiled.
+Another benefit to configuration switching is that a previous configuration's object files are saved from the previous build. For example, suppose you configure a configuration named `debug`. You run 'make' followed by `make install`. You use that debug-enabled library for a while and then you create a configuration named `opt`, which is the same configuration in optimized form. You compile, install, and test that library. But then you want to return to developing with the `debug` configuration. Simply run `./configure debug` again to switch to the `debug` configuration. If you haven't run any of the `clean` targets in the interim, the previously created object files for the `debug` configuration will still be there (inside `./obj/debug`). If you change a `.c` source file (not a header file; see [header dependencies](ConfigurationHowTo#header-dependencies) section below), you won't have to recompile the whole library. Rather, only the source files that changed since the previous configuration and compilation will need to be recompiled.
 
 ### Header dependencies
 
