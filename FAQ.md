@@ -58,7 +58,7 @@ or upper-stored.
 
 ### How is BLIS related to FLAME / `libflame`?
 
-As explained [above](FAQ#Why_did_you_create_BLIS?), BLIS was initially a layer
+As explained [above](FAQ#why-did-you-create-blis?), BLIS was initially a layer
 within `libflame` that allowed more convenient interfacing to the BLAS. So in some
 ways, BLIS is a spin-off project. Prior to developing BLIS, [its
 author](http://www.cs.utexas.edu/users/field/) worked as the primary maintainer of
@@ -71,7 +71,7 @@ research group](http://shpc.ices.utexas.edu/people.html) and its
 ### Does BLIS automatically detect my hardware?
 
 On certain architectures, yes, but only at configure-time. In order to use
-auto-detectioin, you must specify `auto` as your configuration when running
+auto-detection, you must specify `auto` as your configuration when running
 `configure`.
 (Please see the [Build System wiki](BuildSystem) for more info.)
 A runtime detection option is planned for the future.
@@ -137,7 +137,7 @@ BLIS also contains an optional CBLAS compatibility layer, which leverages the BL
 
 ### Can I call the native BLIS API from Fortran-77/90/95/2000/C++/Python?
 
-In principle, BLIS's [native BLAS-like API](BLISAPIQuickReference) can be called from Fortran. However, you must ensure that the size of the integer in BLIS is equal to the size of integer used by your Fortran program/compiler/environment. The size of BLIS integers is set in `bli_config.h`. Please see the [bli\_config.h](ConfigurationHowTo#bli_config.h) section of the [BLIS Configuration guide](ConfigurationHowTo) for more details.
+In principle, BLIS's [native BLAS-like API](BLISAPIQuickReference) can be called from Fortran. However, you must ensure that the size of the integer in BLIS is equal to the size of integer used by your Fortran program/compiler/environment. The size of BLIS integers is set in `bli_config.h`. Please see the [bli\_config.h](ConfigurationHowTo#bli_configh) section of the [BLIS Configuration guide](ConfigurationHowTo) for more details.
 
 As for bindings to other languages, please contact the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
 
@@ -145,7 +145,7 @@ As for bindings to other languages, please contact the [blis-devel](http://group
 
 Yes! BLIS supports multithreading (via OpenMP or POSIX threads) for all of its level-3 operations. For more information on enabling and controlling multithreading, please see the wiki on [Multithreading](Multithreading).
 
-BLIS can also very easily be made thread-safe so that you can call BLIS from threads within a multithreaded library or application. For more information on making BLIS thread-safe, see the "Multithreading" subsection of the [bli\_config.h](ConfigurationHowTo#bli_config.h) header file section in the [BLIS Configuration guide](ConfigurationHowTo).
+BLIS can also very easily be made thread-safe so that you can call BLIS from threads within a multithreaded library or application. For more information on making BLIS thread-safe, see the "Multithreading" subsection of the [bli\_config.h](ConfigurationHowTo#bli_configh) header file section in the [BLIS Configuration guide](ConfigurationHowTo).
 
 ### Does BLIS work with GPUs?
 
@@ -180,7 +180,7 @@ Support for building in Windows is also a long-term goal of ours. The Windows bu
 
 ### Can I build BLIS as a shared library?
 
-Yes. By default, most configurations output only a static library archive (e.g. `.a` file). However, you can also request a shared object (e.g. `.so` file), sometimes also called a "dynamically-linked" library. For information on enabling shared library output, please see the [BLIS Configuration guide](ConfigurationHowTo#make_defs.h).
+Yes. By default, most configurations output only a static library archive (e.g. `.a` file). However, you can also request a shared object (e.g. `.so` file), sometimes also called a "dynamically-linked" library. For information on enabling shared library output, please see the [BLIS Configuration guide](ConfigurationHowTo#make_defsh).
 
 ### Can I use the mixed domain / mixed precision support in BLIS?
 
