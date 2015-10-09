@@ -442,8 +442,8 @@ The diagram below shows the packed micro-panel operands for `trsm_u` and how ele
 #### Example code for gemmtrsm
 
 Example implementations of the `gemmtrsm` micro-kernels may be found in the `template` configuration directory in:
-  * [config/template/kernels/3/bli\_gemmtrsm\_l\_opt\_mxn.c](bcom/flame/blis/tree/master/config/template/kernels/3/bli_gemmtrsm_l_opt_mxn.c)
-  * [config/template/kernels/3/bli\_gemmtrsm\_u\_opt\_mxn.c](https://github.com/flame/blis/tree/master/config/template/kernels/3/bli_gemmtrsm_u_opt_mxn.c)
+  * [config/template/kernels/3/bli\_gemmtrsm\_l\_opt\_mxn.c](config/template/kernels/3/bli_gemmtrsm_l_opt_mxn.c)
+  * [config/template/kernels/3/bli\_gemmtrsm\_u\_opt\_mxn.c](config/template/kernels/3/bli_gemmtrsm_u_opt_mxn.c)
 
 Note that these implementations are coded in C99 and lack several kinds of optimization that are typical of real-world optimized micro-kernels, such as vector instructions (or intrinsics) and loop unrolling in _MR_ or _NR_. They are meant to serve only as a starting point for a micro-kernel developer.
 
