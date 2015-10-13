@@ -10,6 +10,7 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [How is BLIS related to FLAME / libflame?](FAQ#how-is-blis-related-to-flame--libflame)
   * [Does BLIS automatically detect my hardware?](FAQ#does-blis-automatically-detect-my-hardware)
   * [I understand that BLIS is mostly a too for developers?](FAQ#i-understand-that-blis-is-mostly-a-tool-for-developers)
+  * [How do I link against BLIS?](FAQ#how-do-i-link-against-blis)
   * [Must I use git? Can I download a tarball?](FAQ#must-i-use-git-can-i-download-a-tarball)
   * [What is a micro-kernel?](FAQ#what-is-a-micro-kernel)
   * [What is a macro-kernel?](FAQ#what-is-a-macro-kernel)
@@ -85,6 +86,10 @@ selected.
 Yes. In order to achieve high performance, BLIS requires that hand-coded kernels and micro-kernels be written and referenced in a valid [BLIS configuration](ConfigurationHowTo). These components are usually written by developers and then included within BLIS for use by others.
 
 If high performance is not important, then you can always build the reference implementation on any hardware platform. The reference implementation does not contain any machine-specific code and thus should be very portable.
+
+### How do I link against BLIS?
+
+Linking against BLIS is easy! Most people can link to it as if it were a generic BLAS library. Please see the [Linking against BLIS](BuildSystem#linking-against-blis) section of the [build system wiki](BuildSystem).
 
 ### Must I use git? Can I download a tarball?
 
