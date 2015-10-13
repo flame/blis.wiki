@@ -192,7 +192,7 @@ Note that BLIS header files are _always_ installed to `<PREFIX>/include/blis/` a
 
 
 
-## Linking to BLIS
+## Linking against BLIS
 
 Once you have instantiated (configured, compiled, and installed) a BLIS library, you can link to it in your application's makefile as you would any other library. The following is an abbreviated makefile for a small hypothetical application that has just two external dependencies: BLIS and the standard C math library.
 ```make
