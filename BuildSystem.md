@@ -58,7 +58,7 @@ This step should be somewhat familiar to many people who use open source softwar
 ```
   $ ./configure <configname>
 ```
-where `<configname>` is the configuration sub-directory name you chose in [Step 1](BuildSystem#Step_1:_Framework_Configuration) above. If `<configname>` is not given, a helpful message is printed reminding you to explicit specify a configuration name.
+where `<configname>` is the configuration sub-directory name you chose in [Step 1](BuildSystem#step-framework-configuration) above. If `<configname>` is not given, a helpful message is printed reminding you to explicit specify a configuration name.
 
 Upon running configure, you will get output similar to the following. The exact output will depend on whether you cloned BLIS from a `git` repository or whether you obtained BLIS via a downloadable tarball from the [releases](https://github.com/flame/blis/releases) page.
 ```
