@@ -15,17 +15,17 @@ A few remarks / reminders:
   * The [trsm](BLISAPIQuickReference#trsm) operation can be accelerated (though not optimized) by instead providing an optimized [trsm micro-kernel](KernelsHowTo#trsm-micro-kernels) in addition to the [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel).
   * Induced complex implementations are employed in all situations where the real domain [gemm micro-kernel](KernelsHowTo#gemm-micro-kernel) of the corresponding precision is available.
 
-| Vendor | Architecture             | BLIS configuration | `gemm` | `trsm` | `gemmtrsm` | Author/maintainer(s) | Status |
-|:-------|:-------------------------|:------------------|:-------|:-------|:-----------|:---------------------|:----------------|
-| AMD    | Piledriver (AVX/FMA3)    | `piledriver`      | `sdcz` |        |            | Field Van Zee        | Stable          |
-| AMD    | Excavator (AVX/FMA3)     | `carrizo`         | `sdcz` |        |            | Field Van Zee        | Stable          |
-| ARM    | Cortex-A9/A15 (NEON int) | `cortex-a9,-a15`  | `sd`   |        |            | Francisco Igual      | Testing         |
-| IBM    | Blue Gene/Q (QPX int)    | `bgq`             |  `d`   |        |            | Tyler Smith          | Testing         |
-| IBM    | Power7 (QPX int)         | `power7`          |  `d`   |        |            | Mike Kistler         | Testing         |
-| Intel  | Dunnington (SSE3)        | `dunnington`      | `sd`   |  `d`   |  `d`       | Field Van Zee        | Stable          |
-| Intel  | MIC (AVX/FMA3)           | `mic`             |  `d`   |        |            | Tyler Smith          | Testing         |
-| Intel  | Sandy Bridge (AVX asm)   | `sandybridge`     | `sdcz` |        |            | Field Van Zee        | Stable          |
-| Intel  | Haswell (AVX asm)        | `haswell`         | `sd`   |        |            | Field Van Zee        | Stable          |
-| MIPS   | Loongson 3A              | `loongon3a`       |  `d`   |        |            | Xianyi Zhang         | Testing         |
-|        | reference (C99)          | `reference`       | `sdcz` | `sdcz` | `sdcz`     | Field Van Zee        | Stable          |
-|        | template (C99)           | `template`        | `sdcz` | `sdcz` | `sdcz`     | Field Van Zee        | Stable          |
+| Vendor/Architecture          | BLIS configuration | `gemm` | `trsm` | `gemmtrsm` | Maintainer(s)        | Status    |
+|:-----------------------------|:-------------------|:-------|:-------|:-----------|:---------------------|:----------|
+| AMD Piledriver (AVX/FMA3)    | `piledriver`       | `sdcz` |        |            | Field Van Zee        | Stable    |
+| AMD Excavator (AVX/FMA3)     | `carrizo`          | `sdcz` |        |            | Field Van Zee        | Stable    |
+| ARM Cortex-A9/A15 (NEON int) | `cortex-a9,-a15`   | `sd`   |        |            | Francisco Igual      | Testing   |
+| IBM Blue Gene/Q (QPX int)    | `bgq`              |  `d`   |        |            | Tyler Smith          | Testing   |
+| IBM Power7 (QPX int)         | `power7`           |  `d`   |        |            | Mike Kistler         | Testing   |
+| Intel Dunnington (SSE3)      | `dunnington`       | `sd`   |  `d`   |  `d`       | Field Van Zee        | Stable    |
+| Intel MIC (AVX/FMA3)         | `mic`              |  `d`   |        |            | Tyler Smith          | Testing   |
+| Intel Sandy Bridge, Ivy Bridge (AVX asm) | `sandybridge`      | `sdcz` |        |            | Field Van Zee        | Stable    |
+| Intel Haswell, Broadwell (AVX asm)      | `haswell`          | `sd`   |        |            | Field Van Zee        | Stable    |
+| Intel Loongson 3A            | `loongon3a`        |  `d`   |        |            | Xianyi Zhang         | Testing   |
+| reference (C99)              | `reference`        | `sdcz` | `sdcz` | `sdcz`     | Field Van Zee        | Stable    |
+| template (C99)               | `template`         | `sdcz` | `sdcz` | `sdcz`     | Field Van Zee        | Stable    |
