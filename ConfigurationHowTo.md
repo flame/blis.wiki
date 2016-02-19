@@ -21,11 +21,13 @@ Different configurations were authored by different developers. To look up who c
 
 ## Creating a framework configuration
 
+For the remainder of this document, we will assume you are creating a new configuration, which will allow us the opportunity to explain all aspects of the configuration. However, you also find this document useful even if you are using or modifying an existing configuration.
+
 Creating a basic BLIS configuration is easy: simply make a copy of an existing configuration. Which directory you make a copy of depends on what kind of configuration you want to create:
   * If you want to tweak or experiment with an existing optimized configuration (for example, the `sandybridge` configuration), start with a copy of that configuration.
   * If you want to create a new configuration, we recommend starting with a copy of the `template` configuration.
 
-For the remainder of this document, we will assume you are creating a new configuration, which will allow us the opportunity to explain all aspects of the configuration:
+Let's begin by creating a new configuration named `mynewconfig`:
 
 ```
   $ cp -r template mynewconfig
