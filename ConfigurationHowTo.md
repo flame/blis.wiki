@@ -85,7 +85,7 @@ _**SIMD register file.**_ BLIS allows you to specify the number of SIMD register
   #define BLIS_SIMD_NUM_REGISTERS            64
   #define BLIS_SIMD_SIZE                     32
 ```
-Currently, the only use of these values is to compute the maximum amount of temporary storage (typically allocated statically, on the function stack) that will be needed to hold a single micro-tile of any datatype (and for any induced method). These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is *very important* that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten.
+Currently, the only use of these values is to compute the maximum amount of temporary storage (typically allocated statically, on the function stack) that will be needed to hold a single micro-tile of any datatype (and for any induced method). These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is **very important** that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten.
 
 _**Memory alignment.**_ BLIS provides several types of memory alignment, each targeting a specific situation. These alignment values are often bound to properties of the hardware or operating system, which we explicitly define as follows:
 ```
