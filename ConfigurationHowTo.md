@@ -80,6 +80,17 @@ For more information on controlling multithreading within BLIS, please see the m
 
 _**Memory allocator.**_ In BLIS, we go out of our way to ensure that internal "packing" buffers are physically contiguous in memory. BLIS now features a dynamic memory allocator that generally does not need any configuration.
 
+_**SIMD register file.**_ BLIS allows you to specify the number of SIMD registers available for use by your kernels, as well as the size (in bytes) of those registers:
+
+  #define BLIS_SIMD_NUM_REGISTERS            64
+  #define BLIS_SIMD_SIZE                     32
+
+Currently, the only use of these values is to compute the maximum amount of temporary storage (typically allocated on the function stack) that will be needed to hold a single micro-tile. These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and in the virtual kernels of various implementations of induced methods for complex matrix multiplication. You can also set the maximum stack space value directly:
+
+  #define BLIS_STACK_BUF_MAX_SIZE          ( 2* BLIS_SIMD_NUM_REGISTERS * BLIS_SIMD_SIZE )
+
+However, we recommend always setting it indirectly, via `BLIS_SIMD_NUM_REGISTERS` and `BLIS_SIMD_SIZE`.
+
 _**Memory alignment.**_ BLIS provides several types of memory alignment, each targeting a specific situation. These alignment values are often bound to properties of the hardware or operating system, which we explicitly define as follows:
 ```
     #define BLIS_CACHE_LINE_SIZE             64
@@ -101,7 +112,7 @@ The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called
 
 The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools (used for packing buffers). Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
 
-_**Mixed datatype support.**_ In theory, BLIS can support operations whose operands are from different domains, or are stored in different precisions. However, this feature is still very experimental! **Do not expect this feature to work. You've been warned.**
+Finally, we have 
 
 _**BLAS compatibility layer.**_ BLIS provides an optional interface that allows legacy codes to use BLIS via calls to traditional BLAS routines.
 ```
