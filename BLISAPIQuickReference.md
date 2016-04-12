@@ -57,6 +57,9 @@ The following tables list various types used throughout the BLIS API.
 | `BLIS_NONUNIT_DIAG` | has a non-unit diagonal that should be explicitly read from. |
 | `BLIS_UNIT_DIAG`    | has a unit diagonal that should be implicitly assumed (and not read from). |
 
+### Context type
+
+Virtually all of the computational functions in BLIS take as their last parameter a pointer to a "context" data structure, or `cntx_t`. Unless you know what you are doing, you can ignore this parameter and simply pass in `NULL`, and BLIS will internally build a suitable context for you automatically.
 
 
 ## BLIS header file
