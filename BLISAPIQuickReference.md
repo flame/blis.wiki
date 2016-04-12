@@ -14,9 +14,9 @@ The following tables list various types used throughout the BLIS API.
 | BLIS type    | Definition   | Used to represent...             |
 |:-------------|:-------------|:---------------------------------|
 | `gint_t`     | `int32_t` or `int64_t` | general-purpose signed integer; used to define signed integer types. |
-| `dim_t`      | `gint_t`     | ...matrix and vector dimensions. |
-| `inc_t`      | `gint_t`     | ...matrix row/column strides and vector increments. |
-| `doff_t`     | `gint_t`     | ...matrix diagonal offset: if _k_ < 0, diagonal begins at element (-_k_,0); otherwise diagonal begins at element (0,_k_). |
+| `dim_t`      | `gint_t`     | matrix and vector dimensions. |
+| `inc_t`      | `gint_t`     | matrix row/column strides and vector increments. |
+| `doff_t`     | `gint_t`     | matrix diagonal offset: if _k_ < 0, diagonal begins at element (-_k_,0); otherwise diagonal begins at element (0,_k_). |
 
 ### Floating-point types
 
