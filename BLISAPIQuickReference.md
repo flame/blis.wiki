@@ -119,10 +119,14 @@ Level-1v operations perform various level-1 BLAS-like operations on vectors (hen
 
 #### addv
 ```c
-void bli_?addv( conj_t conjx,
-                dim_t  m,
-                ctype* x, inc_t incx,
-                ctype* y, inc_t incy );
+void bli_?addv
+     (
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -135,11 +139,15 @@ where `y` and `x` are vectors of length _m_.
 
 #### axpyv
 ```c
-void bli_?axpyv( conj_t conjx,
-                 dim_t  m,
-                 ctype* alpha,
-                 ctype* x, inc_t incx,
-                 ctype* y, inc_t incy );
+void bli_?axpyv
+     (
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -152,10 +160,14 @@ where `y` and `x` are vectors of length _m_.
 
 #### copyv
 ```c
-void bli_?copyv( conj_t conjx,
-                 dim_t  m,
-                 ctype* x, inc_t incx,
-                 ctype* y, inc_t incy );
+void bli_?copyv
+     (
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -168,12 +180,16 @@ where `y` and `x` are vectors of length _m_.
 
 #### dotv
 ```c
-void bli_?dotv( conj_t conjx,
-                conj_t conjy,
-                dim_t  m,
-                ctype* x, inc_t incx,
-                ctype* y, inc_t incy,
-                ctype* rho );
+void bli_?dotv
+     (
+       conj_t  conjx,
+       conj_t  conjy,
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  rho,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -186,14 +202,18 @@ where `y` and `x` are vectors of length _m_ and `rho` is a scalar.
 
 #### dotxv
 ```c
-void bli_?dotxv( conj_t conjx,
-                 conj_t conjy,
-                 dim_t  m,
-                 ctype* alpha,
-                 ctype* x, inc_t incx,
-                 ctype* y, inc_t incy,
-                 ctype* beta,
-                 ctype* rho );
+void bli_?dotxv
+     (
+       conj_t  conjx,
+       conj_t  conjy,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  beta,
+       ctype*  rho,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -206,8 +226,12 @@ where `y` and `x` are vectors of length _m_ and `rho` is a scalar.
 
 #### invertv
 ```c
-void bli_?invertv( dim_t  m,
-                   ctype* x, inc_t incx );
+void bli_?invertv
+     (
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       cntx_t* cntx
+     );
 ```
 Invert all elements of an _m_-length vector `x`.
 
@@ -215,9 +239,13 @@ Invert all elements of an _m_-length vector `x`.
 
 #### fnormv
 ```c
-void bli_?fnormv( dim_t  m,
-                  ctype* x, inc_t incx,
-                  rtype* norm );
+void bli_?fnormv
+     (
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       rtype*  norm,
+       cntx_t* cntx
+     );
 ```
 Compute the Frobenius norm of an _m_-length vector `x` and store the result in a scalar `norm`.
 
@@ -227,10 +255,14 @@ Compute the Frobenius norm of an _m_-length vector `x` and store the result in a
 
 #### scalv
 ```c
-void bli_?scalv( conj_t conjalpha,
-                 dim_t  m,
-                 ctype* alpha,
-                 ctype* x, inc_t incx );
+void bli_?scalv
+     (
+       conj_t  conjalpha,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -243,11 +275,15 @@ where `x` is a vector of length _m_.
 
 #### scal2v
 ```c
-void bli_?scal2v( conj_t conjx,
-                  dim_t  m,
-                  ctype* alpha,
-                  ctype* x, inc_t incx,
-                  ctype* y, inc_t incy );
+void bli_?scal2v
+     (
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -260,20 +296,29 @@ where `y` and `x` are vectors of length _m_.
 
 #### setv
 ```c
-void bli_?setv( dim_t  m,
-                ctype* alpha,
-                ctype* x, inc_t incx );
+void bli_?setv
+     (
+       conj_t  conjalpha,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       cntx_t* cntx
+     );
 ```
-Set all elements of an _m_-length vector `x` to `alpha`.
+Set all elements of an _m_-length vector `x` to `conjalpha(alpha)`.
 
 ---
 
 #### subv
 ```c
-void bli_?subv( conj_t conjx,
-                dim_t  m,
-                ctype* x, inc_t incx,
-                ctype* y, inc_t incy );
+void bli_?subv
+     (
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -286,9 +331,13 @@ where `y` and `x` are vectors of length _m_.
 
 #### swapv
 ```c
-void bli_?swapv( dim_t  m,
-                 ctype* x, inc_t incx,
-                 ctype* y, inc_t incy );
+void bli_?swapv
+     (
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Swap corresponding elements of two _m_-length vectors `x` and `y`.
 
@@ -308,100 +357,149 @@ These operations are similar to their level-1m counterparts, except they only re
 
 #### addd
 ```c
-void bli_?addd( doff_t  diagoffa,
-                diag_t  diaga,
-                trans_t transa,
-                dim_t   m,
-                dim_t   n,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb );
+void bli_?addd
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 
 ---
 
 #### axpyd
 ```c
-void bli_?axpyd( doff_t  diagoffa,
-                 diag_t  diaga,
-                 trans_t transa,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb );
+void bli_?axpyd
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 
 ---
 
 #### copyd
 ```c
-void bli_?copyd( doff_t  diagoffa,
-                 diag_t  diaga,
-                 trans_t transa,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb );
+void bli_?copyd
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 
 ---
 
 #### invertd
 ```c
-void bli_?invertd( doff_t  diagoffa,
-                   dim_t   m,
-                   dim_t   n,
-                   ctype*  a, inc_t rsa, inc_t csa );
+void bli_?invertd
+     (
+       doff_t  diagoffa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 
 ---
 
 #### scald
 ```c
-void bli_?scald( conj_t  conjalpha,
-                 doff_t  diagoffa,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa );
+void bli_?scald
+     (
+       conj_t  conjalpha,
+       doff_t  diagoffa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 
 ---
 
 #### scal2d
 ```c
-void bli_?scal2d( doff_t  diagoffa,
-                  diag_t  diaga,
-                  trans_t transa,
-                  dim_t   m,
-                  dim_t   n,
-                  ctype*  alpha,
-                  ctype*  a, inc_t rsa, inc_t csa,
-                  ctype*  b, inc_t rsb, inc_t csb );
+void bli_?scal2d
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 
 ---
 
 #### setd
 ```c
-void bli_?setd( doff_t  diagoffa,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa );
+void bli_?setd
+     (
+       conj_t  conjalpha,
+       doff_t  diagoffa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
+
+---
+
+#### setid
+```c
+void bli_?setid
+     (
+       doff_t  diagoffa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
+```
+Set the imaginary components of a matrix diagonal.
 
 ---
 
 #### subd
 ```c
-void bli_?subd( doff_t  diagoffa,
-                diag_t  diaga,
-                trans_t transa,
-                dim_t   m,
-                dim_t   n,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb );
+void bli_?subd
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 
 ---
@@ -416,14 +514,18 @@ Level-1m operations perform various level-1 BLAS-like operations on matrices (he
 
 #### addm
 ```c
-void bli_?addm( doff_t  diagoffa,
-                diag_t  diaga,
-                uplo_t  uploa,
-                trans_t transa,
-                dim_t   m,
-                dim_t   n,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb );
+void bli_?addm
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -436,15 +538,19 @@ where `B` is an _m x n_ matrix, `A` is stored as a dense matrix, or lower- or up
 
 #### axpym
 ```c
-void bli_?axpym( doff_t  diagoffa,
-                 diag_t  diaga,
-                 uplo_t  uploa,
-                 trans_t transa,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb );
+void bli_?axpym
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -457,14 +563,18 @@ where `B` is an _m x n_ matrix, `A` is stored as a dense matrix, or lower- or up
 
 #### copym
 ```c
-void bli_?copym( doff_t  diagoffa,
-                 diag_t  diaga,
-                 uplo_t  uploa,
-                 trans_t transa,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb );
+void bli_?copym
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -477,13 +587,17 @@ where `B` is an _m x n_ matrix, `A` is stored as a dense matrix, or lower- or up
 
 #### fnormm
 ```c
-void bli_?fnormm( doff_t  diagoffa,
-                  diag_t  diaga,
-                  uplo_t  uploa,
-                  dim_t   m,
-                  dim_t   n,
-                  ctype*  a, inc_t rsa, inc_t csa,
-                  rtype*  norm );
+void bli_?fnormm
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       rtype*  norm,
+       cntx_t* cntx
+     );
 ```
 Compute the Frobenius norm of an _m x n_ matrix `A` and store the result in a scalar `norm`. `A` is stored as a dense matrix, or lower- or upper-triangular/trapezoidal matrix, as specified by `uploa`, with the diagonal offset of `A` specified by `diagoffa` and unit/non-unit nature of the diagonal specified by `diaga`. If `uploa` indicates lower or upper storage, only that part of matrix `A` will be referenced and used to compute `norm`.
 
@@ -491,13 +605,17 @@ Compute the Frobenius norm of an _m x n_ matrix `A` and store the result in a sc
 
 #### scalm
 ```c
-void bli_?scalm( conj_t  conjalpha,
-                 doff_t  diagoffa,
-                 uplo_t  uploa,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa );
+void bli_?scalm
+     (
+       conj_t  conjalpha,
+       doff_t  diagoffa,
+       uplo_t  uploa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -510,15 +628,19 @@ where `A` is an _m x n_ matrix stored as a dense matrix, or lower- or upper-tria
 
 #### scal2m
 ```c
-void bli_?scal2m( doff_t  diagoffa,
-                  diag_t  diaga,
-                  uplo_t  uploa,
-                  trans_t transa,
-                  dim_t   m,
-                  dim_t   n,
-                  ctype*  alpha,
-                  ctype*  a, inc_t rsa, inc_t csa,
-                  ctype*  b, inc_t rsb, inc_t csb );
+void bli_?scal2m
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -531,28 +653,37 @@ where `B` is an _m x n_ matrix, `A` is stored as a dense matrix, or lower- or up
 
 #### setm
 ```c
-void bli_?setm( doff_t  diagoffa,
-                diag_t  diaga,
-                uplo_t  uploa,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa );
+void bli_?setm
+     (
+       conj_t  conjalpha,
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
-Set all elements of an _m x n_ matrix `A` to `alpha`, where `A` is stored as a dense matrix, or lower- or upper- triangular/trapezoidal matrix, as specified by `uploa`, with the diagonal offset of `A` specified by `diagoffa` and unit/non-unit nature of the diagonal specified by `diaga`. If `uploa` indicates lower or upper storage, only that part of matrix `A` will be updated.
+Set all elements of an _m x n_ matrix `A` to `conjalpha(alpha)`, where `A` is stored as a dense matrix, or lower- or upper- triangular/trapezoidal matrix, as specified by `uploa`, with the diagonal offset of `A` specified by `diagoffa` and unit/non-unit nature of the diagonal specified by `diaga`. If `uploa` indicates lower or upper storage, only that part of matrix `A` will be updated.
 
 ---
 
 #### subm
 ```c
-void bli_?subm( doff_t  diagoffa,
-                diag_t  diaga,
-                uplo_t  uploa,
-                trans_t transa,
-                dim_t   m,
-                dim_t   n,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb );
+void bli_?subm
+     (
+       doff_t  diagoffa,
+       diag_t  diaga,
+       uplo_t  uploa,
+       trans_t transa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -576,14 +707,18 @@ Level-1f kernels implement various fused combinations of level-1 operations (hen
 
 #### axpy2v
 ```c
-void bli_?axpy2v( conj_t  conjx,
-                  conj_t  conjy,
-                  dim_t   m,
-                  ctype*  alpha1,
-                  ctype*  alpha2,
-                  ctype*  x, inc_t incx,
-                  ctype*  y, inc_t incy,
-                  ctype*  z, inc_t incz );
+void bli_?axpy2v
+     (
+       conj_t  conjx,
+       conj_t  conjy,
+       dim_t   m,
+       ctype*  alpha1,
+       ctype*  alpha2,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  z, inc_t incz,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -596,15 +731,19 @@ where `x`, `y`, and `z` are vectors of length _m_. The kernel, if optimized, is 
 
 #### dotaxpyv
 ```c
-void bli_?dotaxpyv( conj_t  conjxt,
-                    conj_t  conjx,
-                    conj_t  conjy,
-                    dim_t   m,
-                    ctype*  alpha,
-                    ctype*  x, inc_t incx,
-                    ctype*  y, inc_t incy,
-                    ctype*  rho,
-                    ctype*  z, inc_t incz );
+void bli_?dotaxpyv
+     (
+       conj_t  conjxt,
+       conj_t  conjx,
+       conj_t  conjy,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  rho,
+       ctype*  z, inc_t incz,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -618,14 +757,18 @@ where `x`, `y`, and `z` are vectors of length _m_ and `alpha` and `rho` are scal
 
 #### axpyf
 ```c
-void bli_?axpyf( conj_t  conja,
-                 conj_t  conjx,
-                 dim_t   m,
-                 dim_t   nf,
-                 ctype*  alpha,
-                 ctype*  a, inc_t inca, inc_t lda,
-                 ctype*  x, inc_t incx,
-                 ctype*  y, inc_t incy );
+void bli_?axpyf
+     (
+       conj_t  conja,
+       conj_t  conjx,
+       dim_t   m,
+       dim_t   nf,
+       ctype*  alpha,
+       ctype*  a, inc_t inca, inc_t lda,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -638,15 +781,19 @@ where `A` is an _m x nf_ matrix, and `y` and `x` are vectors. The kernel, if opt
 
 #### dotxf
 ```c
-void bli_?dotxf( conj_t  conjat,
-                 conj_t  conjx,
-                 dim_t   m,
-                 dim_t   nf,
-                 ctype*  alpha,
-                 ctype*  a, inc_t inca, inc_t lda,
-                 ctype*  x, inc_t incx,
-                 ctype*  beta,
-                 ctype*  y, inc_t incy );
+void bli_?dotxf
+     (
+       conj_t  conjat,
+       conj_t  conjx,
+       dim_t   m,
+       dim_t   nf,
+       ctype*  alpha,
+       ctype*  a, inc_t inca, inc_t lda,
+       ctype*  x, inc_t incx,
+       ctype*  beta,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -659,19 +806,23 @@ where `A` is an _m x nf_ matrix, and `y` and `x` are vectors. The kernel, if opt
 
 #### dotxaxpyf
 ```c
-void bli_?dotxaxpyf( conj_t  conjat,
-                     conj_t  conja,
-                     conj_t  conjw,
-                     conj_t  conjx,
-                     dim_t   m,
-                     dim_t   nf,
-                     ctype*  alpha,
-                     ctype*  a, inc_t inca, inc_t lda,
-                     ctype*  w, inc_t incw,
-                     ctype*  x, inc_t incx,
-                     ctype*  beta,
-                     ctype*  y, inc_t incy,
-                     ctype*  z, inc_t incz );
+void bli_?dotxaxpyf
+     (
+       conj_t  conjat,
+       conj_t  conja,
+       conj_t  conjw,
+       conj_t  conjx,
+       dim_t   m,
+       dim_t   nf,
+       ctype*  alpha,
+       ctype*  a, inc_t inca, inc_t lda,
+       ctype*  w, inc_t incw,
+       ctype*  x, inc_t incx,
+       ctype*  beta,
+       ctype*  y, inc_t incy,
+       ctype*  z, inc_t incz,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -692,15 +843,19 @@ Level-2 operations perform various level-2 BLAS-like operations.
 
 #### gemv
 ```c
-void bli_?gemv( trans_t transa,
-                conj_t  conjx,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  x, inc_t incx,
-                ctype*  beta,
-                ctype*  y, inc_t incy );
+void bli_?gemv
+     (
+       trans_t transa,
+       conj_t  conjx,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  x, inc_t incx,
+       ctype*  beta,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -713,14 +868,18 @@ where `transa(A)` is an _m x n_ matrix, and `y` and `x` are vectors.
 
 #### ger
 ```c
-void bli_?ger( conj_t  conjx,
-               conj_t  conjy,
-               dim_t   m,
-               dim_t   n,
-               ctype*  alpha,
-               ctype*  x, inc_t incx,
-               ctype*  y, inc_t incy,
-               ctype*  a, inc_t rsa, inc_t csa );
+void bli_?ger
+     (
+       conj_t  conjx,
+       conj_t  conjy,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -733,15 +892,19 @@ where `A` is an _m x n_ matrix, and `x` and `y` are vectors of length _m_ and _n
 
 #### hemv
 ```c
-void bli_?hemv( uplo_t  uploa,
-                conj_t  conja,
-                conj_t  conjx,
-                dim_t   m,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  x, inc_t incx,
-                ctype*  beta,
-                ctype*  y, inc_t incy );
+void bli_?hemv
+     (
+       uplo_t  uploa,
+       conj_t  conja,
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  x, inc_t incx,
+       ctype*  beta,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -754,12 +917,16 @@ where `A` is an _m x m_ Hermitian matrix stored in the lower or upper triangle a
 
 #### her
 ```c
-void bli_?her( uplo_t  uploa,
-               conj_t  conjx,
-               dim_t   m,
-               rtype*  alpha,
-               ctype*  x, inc_t incx,
-               ctype*  a, inc_t rsa, inc_t csa );
+void bli_?her
+     (
+       uplo_t  uploa,
+       conj_t  conjx,
+       dim_t   m,
+       rtype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -774,13 +941,17 @@ where `A` is an _m x m_ Hermitian matrix stored in the lower or upper triangle a
 
 #### her2
 ```c
-void bli_?her2( uplo_t  uploa,
-                conj_t  conjx,
-                dim_t   m,
-                ctype*  alpha,
-                ctype*  x, inc_t incx,
-                ctype*  y, inc_t incy,
-                ctype*  a, inc_t rsa, inc_t csa );
+void bli_?her2
+     (
+       uplo_t  uploa,
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -793,15 +964,19 @@ where `A` is an _m x m_ Hermitian matrix stored in the lower or upper triangle a
 
 #### symv
 ```c
-void bli_?symv( uplo_t  uploa,
-                conj_t  conja,
-                conj_t  conjx,
-                dim_t   m,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  x, inc_t incx,
-                ctype*  beta,
-                ctype*  y, inc_t incy );
+void bli_?symv
+     (
+       uplo_t  uploa,
+       conj_t  conja,
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  x, inc_t incx,
+       ctype*  beta,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -814,12 +989,16 @@ where `A` is an _m x m_ symmetric matrix stored in the lower or upper triangle a
 
 #### syr
 ```c
-void bli_?syr( uplo_t  uploa,
-               conj_t  conjx,
-               dim_t   m,
-               ctype*  alpha,
-               ctype*  x, inc_t incx,
-               ctype*  a, inc_t rsa, inc_t csa );
+void bli_?syr
+     (
+       uplo_t  uploa,
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -832,13 +1011,17 @@ where `A` is an _m x m_ symmetric matrix stored in the lower or upper triangle a
 
 #### syr2
 ```c
-void bli_?syr2( uplo_t  uploa,
-                conj_t  conjx,
-                dim_t   m,
-                ctype*  alpha,
-                ctype*  x, inc_t incx,
-                ctype*  y, inc_t incy,
-                ctype*  a, inc_t rsa, inc_t csa );
+void bli_?syr2
+     (
+       uplo_t  uploa,
+       conj_t  conjx,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  x, inc_t incx,
+       ctype*  y, inc_t incy,
+       ctype*  a, inc_t rsa, inc_t csa,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -851,13 +1034,17 @@ where `A` is an _m x m_ symmetric matrix stored in the lower or upper triangle a
 
 #### trmv
 ```c
-void bli_?trmv( uplo_t  uploa,
-                trans_t transa,
-                diag_t  diaga,
-                dim_t   m,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  x, inc_t incx );
+void bli_?trmv
+     (
+       uplo_t  uploa,
+       trans_t transa,
+       diag_t  diaga,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  x, inc_t incx,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -870,13 +1057,17 @@ where `A` is an _m x m_ triangular matrix stored in the lower or upper triangle 
 
 #### trsv
 ```c
-void bli_?trsv( uplo_t  uploa,
-                trans_t transa,
-                diag_t  diaga,
-                dim_t   m,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  y, inc_t incy );
+void bli_?trsv
+     (
+       uplo_t  uploa,
+       trans_t transa,
+       diag_t  diaga,
+       dim_t   m,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  y, inc_t incy,
+       cntx_t* cntx
+     );
 ```
 Solve the linear system
 ```
@@ -898,16 +1089,20 @@ Level-3 operations perform various level-3 BLAS-like operations.
 
 #### gemm
 ```c
-void bli_?gemm( trans_t transa,
-                trans_t transb,
-                dim_t   m,
-                dim_t   n,
-                dim_t   k,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb,
-                ctype*  beta,
-                ctype*  c, inc_t rsc, inc_t csc );
+void bli_?gemm
+     (
+       trans_t transa,
+       trans_t transb,
+       dim_t   m,
+       dim_t   n,
+       dim_t   k,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       ctype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -920,17 +1115,21 @@ where C is an _m x n_ matrix, `transa(A)` is an _m x k_ matrix, and `transb(B)` 
 
 #### hemm
 ```c
-void bli_?hemm( side_t  sidea,
-                uplo_t  uploa,
-                conj_t  conja,
-                trans_t transb,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb,
-                ctype*  beta,
-                ctype*  c, inc_t rsc, inc_t csc );
+void bli_?hemm
+     (
+       side_t  sidea,
+       uplo_t  uploa,
+       conj_t  conja,
+       trans_t transb,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       ctype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -946,14 +1145,18 @@ if `sidea` is `BLIS_RIGHT`, where `C` and `B` are _m x n_ matrices and `A` is a 
 
 #### herk
 ```c
-void bli_?herk( uplo_t  uploc,
-                trans_t transa,
-                dim_t   m,
-                dim_t   k,
-                rtype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                rtype*  beta,
-                ctype*  c, inc_t rsc, inc_t csc );
+void bli_?herk
+     (
+       uplo_t  uploc,
+       trans_t transa,
+       dim_t   m,
+       dim_t   k,
+       rtype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       rtype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -968,15 +1171,19 @@ where C is an _m x m_ Hermitian matrix stored in the lower or upper triangle as 
 
 #### her2k
 ```c
-void bli_?her2k( uplo_t  uploc,
-                 trans_t transa,
-                 dim_t   m,
-                 dim_t   k,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb,
-                 rtype*  beta,
-                 ctype*  c, inc_t rsc, inc_t csc );
+void bli_?her2k
+     (
+       uplo_t  uploc,
+       trans_t transa,
+       dim_t   m,
+       dim_t   k,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       rtype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -991,17 +1198,21 @@ where C is an _m x m_ Hermitian matrix stored in the lower or upper triangle as 
 
 #### symm
 ```c
-void bli_?symm( side_t  sidea,
-                uplo_t  uploa,
-                conj_t  conja,
-                trans_t transb,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb,
-                ctype*  beta,
-                ctype*  c, inc_t rsc, inc_t csc );
+void bli_?symm
+     (
+       side_t  sidea,
+       uplo_t  uploa,
+       conj_t  conja,
+       trans_t transb,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       ctype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -1017,14 +1228,18 @@ if `sidea` is `BLIS_RIGHT`, where `C` and `B` are _m x n_ matrices and `A` is a 
 
 #### syrk
 ```c
-void bli_?syrk( uplo_t  uploc,
-                trans_t transa,
-                dim_t   m,
-                dim_t   k,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  beta,
-                ctype*  c, inc_t rsc, inc_t csc );
+void bli_?syrk
+     (
+       uplo_t  uploc,
+       trans_t transa,
+       dim_t   m,
+       dim_t   k,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -1037,15 +1252,19 @@ where C is an _m x m_ symmetric matrix stored in the lower or upper triangle as 
 
 #### syr2k
 ```c
-void bli_?syr2k( uplo_t  uploc,
-                 trans_t transa,
-                 dim_t   m,
-                 dim_t   k,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb,
-                 ctype*  beta,
-                 ctype*  c, inc_t rsc, inc_t csc );
+void bli_?syr2k
+     (
+       uplo_t  uploc,
+       trans_t transa,
+       dim_t   m,
+       dim_t   k,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       ctype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -1058,15 +1277,19 @@ where C is an _m x m_ symmetric matrix stored in the lower or upper triangle as 
 
 #### trmm
 ```c
-void bli_?trmm( side_t  sidea,
-                uplo_t  uploa,
-                trans_t transa,
-                diag_t  diaga,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb );
+void bli_?trmm
+     (
+       side_t  sidea,
+       uplo_t  uploa,
+       trans_t transa,
+       diag_t  diaga,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -1082,18 +1305,22 @@ if `sidea` is `BLIS_RIGHT`, where `B` is an _m x n_ matrix and `A` is a triangul
 
 #### trmm3
 ```c
-void bli_?trmm3( side_t  sidea,
-                 uplo_t  uploa,
-                 trans_t transa,
-                 diag_t  diaga,
-                 trans_t transb,
-                 dim_t   m,
-                 dim_t   n,
-                 ctype*  alpha,
-                 ctype*  a, inc_t rsa, inc_t csa,
-                 ctype*  b, inc_t rsb, inc_t csb,
-                 ctype*  beta,
-                 ctype*  c, inc_t rsc, inc_t csc );
+void bli_?trmm3
+     (
+       side_t  sidea,
+       uplo_t  uploa,
+       trans_t transa,
+       diag_t  diaga,
+       trans_t transb,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       ctype*  beta,
+       ctype*  c, inc_t rsc, inc_t csc,
+       cntx_t* cntx
+     );
 ```
 Perform
 ```
@@ -1109,15 +1336,19 @@ if `sidea` is `BLIS_RIGHT`, where `C` and `transb(B)` are _m x n_ matrices and `
 
 #### trsm
 ```c
-void bli_?trsm( side_t  sidea,
-                uplo_t  uploa,
-                trans_t transa,
-                diag_t  diaga,
-                dim_t   m,
-                dim_t   n,
-                ctype*  alpha,
-                ctype*  a, inc_t rsa, inc_t csa,
-                ctype*  b, inc_t rsb, inc_t csb );
+void bli_?trsm
+     (
+       side_t  sidea,
+       uplo_t  uploa,
+       trans_t transa,
+       diag_t  diaga,
+       dim_t   m,
+       dim_t   n,
+       ctype*  alpha,
+       ctype*  a, inc_t rsa, inc_t csa,
+       ctype*  b, inc_t rsb, inc_t csb,
+       cntx_t* cntx
+     );
 ```
 Solve the linear system with multiple right-hand sides
 ```
@@ -1136,44 +1367,84 @@ if `sidea` is `BLIS_RIGHT`, where `X` and `B` are an _m x n_ matrices and `A` is
 
 ---
 
-#### abmaxv
+#### amaxv
 ```c
-void bli_?abmaxv( dim_t   n,
-                  ctype*  x, inc_t incx,
-                  itype*  index );
+void bli_?amaxv
+     (
+       dim_t   n,
+       ctype*  x, inc_t incx,
+       itype*  index,
+       cntx_t* cntx
+     );
 ```
 Find the element of vector `x` which contains the maximum absolute value. The index of the element found is stored to `index`.
+(This function mimics the netlib LAPACK routines `i?amax()`.)
+
+**Note:** This function attempts to mimic the algorithm for computing the maximum absolute value in the netlib BLAS routines `i?amax()`.
 
 ---
 
-#### absumm
+#### asumv
 ```c
-void bli_?absumm( doff_t  diagoffa,
-                  uplo_t  uploa,
-                  dim_t   m,
-                  dim_t   n,
-                  ctype*  a, inc_t rs_a, inc_t cs_a,
-                  rtype*  absum );
+void bli_?asumv
+     (
+       dim_t   n,
+       ctype*  x, inc_t incx,
+       rtype*  asum,
+       cntx_t* cntx
+     );
 ```
-Compute the sum of the absolute values of the elements in an _m x n_ matrix `A`. If `uploa` is `BLIS_LOWER` or `BLIS_UPPER` then `A` is assumed to be lower or upper triangular, respectively, with the main diagonal located at offset `diagoffa`. The resulting sum is stored to `absum`.
+Compute the su of the absolute values of the fundamental elements of vector `x`. The resulting sum is stored to `asum`.
+
+**Note:** This function attempts to mimic the algorithm for computing the absolute vector sum in the netlib BLAS routines `*asum()`.
 
 ---
 
-#### absumv
+#### norm1m
+#### normfm
+#### normim
 ```c
-void bli_?absumv( dim_t   n,
-                  ctype*  x, inc_t incx,
-                  rtype*  absum );
+void bli_?norm[1fi]m
+     (
+       doff_t  diagoffa,
+       doff_t  diaga,
+       uplo_t  uploa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       rtype*  norm,
+       cntx_t* cntx
+     );
 ```
-Compute the sum of the absolute values of the elements in a vector `x` of length _n_. The resulting sum is stored to `absum`.
+Compute the one-norm (`norm1m`), Frobenius norm (`normfm`), or infinity norm (`normim`) of the elements in an _m x n_ matrix `A`. If `uploa` is `BLIS_LOWER` or `BLIS_UPPER` then `A` is assumed to be lower or upper triangular, respectively, with the main diagonal located at offset `diagoffa`. The resulting norm is stored to `norm`.
+
+---
+
+#### norm1v
+#### normfv
+#### normiv
+```c
+void bli_?norm[1fi]v
+     (
+       dim_t   n,
+       ctype*  x, inc_t incx,
+       rtype*  norm,
+       cntx_t* cntx
+     );
+```
+Compute the one-norm (`norm1v`), Frobenius norm (`normfv`), or infinity norm (`normiv`) of the elements in a vector `x` of length _n_. The resulting norm is stored to `norm`.
 
 ---
 
 #### mkherm
 ```c
-void bli_?mkherm( uplo_t  uploa,
-                  dim_t   m,
-                  ctype*  a, inc_t rs_a, inc_t cs_a );
+void bli_?mkherm
+     (
+       uplo_t  uploa,
+       dim_t   m,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       cntx_t* cntx
+     );
 ```
 Make an _m x m_ matrix `A` explicitly Hermitian by copying the conjugate of the triangle specified by `uploa` to the opposite triangle. Imaginary components of diagonal elements are explicitly set to zero. It is assumed that the diagonal offset of `A` is zero.
 
@@ -1181,9 +1452,13 @@ Make an _m x m_ matrix `A` explicitly Hermitian by copying the conjugate of the 
 
 #### mksymm
 ```c
-void bli_?mksymm( uplo_t  uploa,
-                  dim_t   m,
-                  ctype*  a, inc_t rs_a, inc_t cs_a );
+void bli_?mksymm
+     (
+       uplo_t  uploa,
+       dim_t   m,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       cntx_t* cntx
+     );
 ```
 Make an _m x m_ matrix `A` explicitly symmetric by copying the triangle specified by `uploa` to the opposite triangle. It is assumed that the diagonal offset of `A` is zero.
 
@@ -1191,9 +1466,13 @@ Make an _m x m_ matrix `A` explicitly symmetric by copying the triangle specifie
 
 #### mktrim
 ```c
-void bli_?mktrim( uplo_t  uploa,
-                  dim_t   m,
-                  ctype*  a, inc_t rs_a, inc_t cs_a );
+void bli_?mktrim
+     (
+       uplo_t  uploa,
+       dim_t   m,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       cntx_t* cntx
+     );
 ```
 Make an _m x m_ matrix `A` explicitly triangular by preserving the triangle specified by `uploa` and zeroing the elements in the opposite triangle. It is assumed that the diagonal offset of `A` is zero.
 
@@ -1201,12 +1480,15 @@ Make an _m x m_ matrix `A` explicitly triangular by preserving the triangle spec
 
 #### fprintv
 ```c
-void bli_?fprintv( FILE*   file,
-                   char*   s1,
-                   dim_t   m,
-                   ctype*  x, inc_t incx,
-                   char*   format,
-                   char*   s2 );
+void bli_?fprintv
+     (
+       FILE*   file,
+       char*   s1,
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       char*   format,
+       char*   s2
+     );
 ```
 Print a vector `x` of length _m_ to file stream `file`, where `file` is a file pointer returned by the standard C library function `fopen()`. The caller may also pass in a global file pointer such as `stdout` or `stderr`. The strings `s1` and `s2` are printed immediately before and after the output (respectively), and the format specifier `format` is used to format the individual elements. For valid format specifiers, please see documentation for the standard C library function `printf()`.
 
@@ -1216,13 +1498,16 @@ Print a vector `x` of length _m_ to file stream `file`, where `file` is a file p
 
 #### fprintm
 ```c
-void bli_?fprintm( FILE*   file,
-                   char*   s1,
-                   dim_t   m,
-                   dim_t   n,
-                   ctype*  a, inc_t rs_a, inc_t cs_a,
-                   char*   format,
-                   char*   s2 );
+void bli_?fprintm
+     (
+       FILE*   file,
+       char*   s1,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       char*   format,
+       char*   s2
+     );
 ```
 Print an _m x n_ matrix `A` to file stream `file`, where `file` is a file pointer returned by the standard C library function `fopen()`. The caller may also pass in a global file pointer such as `stdout` or `stderr`. The strings `s1` and `s2` are printed immediately before and after the output (respectively), and the format specifier `format` is used to format the individual elements. For valid format specifiers, please see documentation for the standard C library function `printf()`.
 
@@ -1232,11 +1517,15 @@ Print an _m x n_ matrix `A` to file stream `file`, where `file` is a file pointe
 
 #### printv
 ```c
-void bli_?printv( char*   s1,
-                  dim_t   m,
-                  ctype*  x, inc_t incx,
-                  char*   format,
-                  char*   s2 );
+void bli_?printv
+     (
+       char*   s1,
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       char*   format,
+       char*   s2,
+       cntx_t* cntx
+     );
 ```
 Print a vector `x` of length _m_ to standard output. This function call is equivalent to calling `bli_?fprintv()` with `stdout` as the file pointer.
 
@@ -1244,12 +1533,15 @@ Print a vector `x` of length _m_ to standard output. This function call is equiv
 
 #### printm
 ```c
-void bli_?printm( char*   s1,
-                  dim_t   m,
-                  dim_t   n,
-                  ctype*  a, inc_t rs_a, inc_t cs_a,
-                  char*   format,
-                  char*   s2 );
+void bli_?printm
+     (
+       char*   s1,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       char*   format,
+       char*   s2
+     );
 ```
 Print an _m x n_ matrix `a` to standard output. This function call is equivalent to calling `bli_?fprintm()` with `stdout` as the file pointer.
 
@@ -1257,8 +1549,12 @@ Print an _m x n_ matrix `a` to standard output. This function call is equivalent
 
 #### randv
 ```c
-void bli_?randv( dim_t   m,
-                 ctype*  x, inc_t incx );
+void bli_?randv
+     (
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       cntx_t* cntx
+     );
 ```
 Set the elements of a vector `x` of length _m_ to random values on the interval `[-1,1)`.
 
@@ -1268,11 +1564,15 @@ Set the elements of a vector `x` of length _m_ to random values on the interval 
 
 #### randm
 ```c
-void bli_?randm( diagoff_t diagoffa,
-                 uplo_t    uploa,
-                 dim_t     m,
-                 dim_t     n,
-                 ctype*    a, inc_t rs_a, inc_t cs_a );
+void bli_?randm
+     (
+       doff_t  diagoffa,
+       uplo_t  uploa,
+       dim_t   m,
+       dim_t   n,
+       ctype*  a, inc_t rs_a, inc_t cs_a,
+       cntx_t* cntx
+     );
 ```
 Set the elements of an _m x n_ matrix `A` to random values on the interval `[-1,1)`. If `uploa` is `BLIS_LOWER` or `BLIS_UPPER`, then additional scaling occurs so that the resulting matrix is diagonally dominant. Specifically, the diagonal elements (identified by diagonal offset `diagoffa`) are shifted so that they lie on the interval `[1,2)` and the off-diagonal elements (in the triangle specified by `uploa`) are scaled by `1.0/max(m,n)`.
 
@@ -1282,10 +1582,14 @@ Set the elements of an _m x n_ matrix `A` to random values on the interval `[-1,
 
 #### sumsqv
 ```c
-void bli_?sumsqv( dim_t   m,
-                  ctype*  x, inc_t incx,
-                  rtype*  scale,
-                  rtype*  sumsq );
+void bli_?sumsqv
+     (
+       dim_t   m,
+       ctype*  x, inc_t incx,
+       rtype*  scale,
+       rtype*  sumsq,
+       cntx_t* cntx
+     );
 ```
 Compute the sum of the squares of the elements in a vector `x` of length _m_. The result is computed in scaled form, and in such a way that it may be used repeatedly to accumulate the sum of the squares of several vectors.
 
@@ -1296,8 +1600,7 @@ The function computes scale\_new and sumsq\_new such that
 
 where, on entry, `scale` and `sumsq` contain `scale_old` and `sumsq_old`, respectively, and on exit, `scale` and `sumsq` contain `scale_new` and `sumsq_new`, respectively.
 
-**Note:** This function mimics the approach taken by the algorithm for computing
-the Frobenius norm in the netlib LAPACK routine `?lassq()`.
+**Note:** This function attempts to mimic the algorithm for computing the Frobenius norm in the netlib LAPACK routine `?lassq()`.
 
 ---
 
@@ -1310,13 +1613,17 @@ the Frobenius norm in the netlib LAPACK routine `?lassq()`.
 
 #### gemm micro-kernel
 ```c
-void bli_?gemm_*(  dim_t           k,
-                   ctype* restrict alpha,
-                   ctype* restrict a1,
-                   ctype* restrict b1,
-                   ctype* restrict beta,
-                   ctype* restrict c11, inc_t rsc, inc_t csc,
-                   auxinfo_t*      data );
+void bli_?gemm_*
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a1,
+       ctype*     restrict b1,
+       ctype*     restrict beta,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 Perform
 ```
@@ -1331,15 +1638,23 @@ Please see the [BLIS Kernel wiki](KernelsHowTo.md) for more information on the `
 
 #### trsm micro-kernels
 ```c
-void bli_?trsm_l_*( ctype* restrict a11,
-                    ctype* restrict b11,
-                    ctype* restrict c11, inc_t rsc, inc_t csc
-                    auxinfo_t*      data );
+void bli_?trsm_l_*
+     (
+       ctype*     restrict a11,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 
-void bli_?trsm_u_*( ctype* restrict a11,
-                    ctype* restrict b11,
-                    ctype* restrict c11, inc_t rsc, inc_t csc
-                    auxinfo_t*      data );
+void bli_?trsm_u_*
+     (
+       ctype*     restrict a11,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 Perform
 ```
@@ -1354,23 +1669,31 @@ Please see the [BLIS Kernel wiki](KernelsHowTo.md) for more information on the `
 
 #### gemmtrsm micro-kernels
 ```c
-void bli_?gemmtrsm_l_*( dim_t           k,
-                        ctype* restrict alpha,
-                        ctype* restrict a10,
-                        ctype* restrict a11,
-                        ctype* restrict b01,
-                        ctype* restrict b11,
-                        ctype* restrict c11, inc_t rs_c, inc_t cs_c,
-                        auxinfo_t*      data );
+void bli_?gemmtrsm_l_*
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a10,
+       ctype*     restrict a11,
+       ctype*     restrict b01,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rs_c, inc_t cs_c,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 
-void bli_?gemmtrsm_u_*( dim_t           k,
-                        ctype* restrict alpha,
-                        ctype* restrict a12,
-                        ctype* restrict a11,
-                        ctype* restrict b21,
-                        ctype* restrict b11,
-                        ctype* restrict c11, inc_t rs_c, inc_t cs_c,
-                        auxinfo_t*      data );
+void bli_?gemmtrsm_u_*
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a12,
+       ctype*     restrict a11,
+       ctype*     restrict b21,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rs_c, inc_t cs_c,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 Perform
 ```
@@ -1387,6 +1710,9 @@ if `A11` is lower triangular, or
 if `A11` is upper triangular.
 
 Please see the [BLIS Kernel wiki](KernelsHowTo.md) for more information on the `gemmtrsm` micro-kernel.
+
+
+
 
 
 
