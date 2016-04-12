@@ -1742,7 +1742,11 @@ The following routines return various general-purpose constants that affect the 
 gint_t bli_info_get_int_type_size( void );
 gint_t bli_info_get_num_fp_types( void );
 gint_t bli_info_get_max_type_size( void );
+gint_t bli_info_get_page_size( void );
+gint_t bli_info_get_simd_num_registers( void );
+gint_t bli_info_get_simd_size( void );
 gint_t bli_info_get_simd_align_size( void );
+gint_t bli_info_get_stack_buf_max_size( void );
 gint_t bli_info_get_stack_buf_align_size( void );
 gint_t bli_info_get_heap_addr_align_size( void );
 gint_t bli_info_get_heap_stride_align_size( void );
@@ -1752,125 +1756,7 @@ gint_t bli_info_get_enable_blas2blis( void );
 gint_t bli_info_get_blas2blis_int_type_size( void );
 ```
 
-## Kernel configuration
-
-The following routines return the corresponding constants set in [bli\_kernel.h](ConfigurationHowTo#bli_kernelh).
-
-### Blocksize query
-
-```c
-// Default cache blocksizes
-
-gint_t bli_info_get_default_mc( num_t dt );
-gint_t bli_info_get_default_mc_s( void );
-gint_t bli_info_get_default_mc_d( void );
-gint_t bli_info_get_default_mc_c( void );
-gint_t bli_info_get_default_mc_z( void );
-
-gint_t bli_info_get_default_kc( num_t dt );
-gint_t bli_info_get_default_kc_s( void );
-gint_t bli_info_get_default_kc_d( void );
-gint_t bli_info_get_default_kc_c( void );
-gint_t bli_info_get_default_kc_z( void );
-
-gint_t bli_info_get_default_nc( num_t dt );
-gint_t bli_info_get_default_nc_s( void );
-gint_t bli_info_get_default_nc_d( void );
-gint_t bli_info_get_default_nc_c( void );
-gint_t bli_info_get_default_nc_z( void );
-
-// Maximum cache blocksizes
-
-gint_t bli_info_get_maximum_mc( num_t dt );
-gint_t bli_info_get_maximum_mc_s( void );
-gint_t bli_info_get_maximum_mc_d( void );
-gint_t bli_info_get_maximum_mc_c( void );
-gint_t bli_info_get_maximum_mc_z( void );
-
-gint_t bli_info_get_maximum_kc( num_t dt );
-gint_t bli_info_get_maximum_kc_s( void );
-gint_t bli_info_get_maximum_kc_d( void );
-gint_t bli_info_get_maximum_kc_c( void );
-gint_t bli_info_get_maximum_kc_z( void );
-
-gint_t bli_info_get_maximum_nc( num_t dt );
-gint_t bli_info_get_maximum_nc_s( void );
-gint_t bli_info_get_maximum_nc_d( void );
-gint_t bli_info_get_maximum_nc_c( void );
-gint_t bli_info_get_maximum_nc_z( void );
-
-// Default register blocksizes
-
-gint_t bli_info_get_default_mr( num_t dt );
-gint_t bli_info_get_default_mr_s( void );
-gint_t bli_info_get_default_mr_d( void );
-gint_t bli_info_get_default_mr_c( void );
-gint_t bli_info_get_default_mr_z( void );
-
-gint_t bli_info_get_default_kr( num_t dt );
-gint_t bli_info_get_default_kr_s( void );
-gint_t bli_info_get_default_kr_d( void );
-gint_t bli_info_get_default_kr_c( void );
-gint_t bli_info_get_default_kr_z( void );
-
-gint_t bli_info_get_default_nr( num_t dt );
-gint_t bli_info_get_default_nr_s( void );
-gint_t bli_info_get_default_nr_d( void );
-gint_t bli_info_get_default_nr_c( void );
-gint_t bli_info_get_default_nr_z( void );
-
-// Packing register blocksizes
-
-gint_t bli_info_get_packdim_mr( num_t dt );
-gint_t bli_info_get_packdim_mr_s( void );
-gint_t bli_info_get_packdim_mr_d( void );
-gint_t bli_info_get_packdim_mr_c( void );
-gint_t bli_info_get_packdim_mr_z( void );
-
-gint_t bli_info_get_packdim_nr( num_t dt );
-gint_t bli_info_get_packdim_nr_s( void );
-gint_t bli_info_get_packdim_nr_d( void );
-gint_t bli_info_get_packdim_nr_c( void );
-gint_t bli_info_get_packdim_nr_z( void );
-
-// Level-2 cache blocksizes
-
-gint_t bli_info_get_default_l2_mc_s( void );
-gint_t bli_info_get_default_l2_mc_d( void );
-gint_t bli_info_get_default_l2_mc_c( void );
-gint_t bli_info_get_default_l2_mc_z( void );
-
-gint_t bli_info_get_default_l2_nc_s( void );
-gint_t bli_info_get_default_l2_nc_d( void );
-gint_t bli_info_get_default_l2_nc_c( void );
-gint_t bli_info_get_default_l2_nc_z( void );
-
-// Level-1f fusing factors
-
-gint_t bli_info_get_default_l1f_fuse_fac( num_t dt );
-gint_t bli_info_get_default_l1f_fuse_fac_s( void );
-gint_t bli_info_get_default_l1f_fuse_fac_d( void );
-gint_t bli_info_get_default_l1f_fuse_fac_c( void );
-gint_t bli_info_get_default_l1f_fuse_fac_z( void );
-
-gint_t bli_info_get_axpyf_fuse_fac( num_t dt );
-gint_t bli_info_get_axpyf_fuse_fac_s( void );
-gint_t bli_info_get_axpyf_fuse_fac_d( void );
-gint_t bli_info_get_axpyf_fuse_fac_c( void );
-gint_t bli_info_get_axpyf_fuse_fac_z( void );
-
-gint_t bli_info_get_dotxf_fuse_fac( num_t dt );
-gint_t bli_info_get_dotxf_fuse_fac_s( void );
-gint_t bli_info_get_dotxf_fuse_fac_d( void );
-gint_t bli_info_get_dotxf_fuse_fac_c( void );
-gint_t bli_info_get_dotxf_fuse_fac_z( void );
-
-gint_t bli_info_get_dotxaxpyf_fuse_fac( num_t dt );
-gint_t bli_info_get_dotxaxpyf_fuse_fac_s( void );
-gint_t bli_info_get_dotxaxpyf_fuse_fac_d( void );
-gint_t bli_info_get_dotxaxpyf_fuse_fac_c( void );
-gint_t bli_info_get_dotxaxpyf_fuse_fac_z( void );
-```
+## Kernel information
 
 ### Micro-kernel implementation type query
 
