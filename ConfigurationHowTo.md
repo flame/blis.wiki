@@ -279,44 +279,44 @@ The format of the file is mostly self-explanatory. However, we will expound on s
 
 _**Development tools definitions.**_ Below is an example of the development tool definitions for the `haswell` configuration:
 ```
-# --- Determine the C compiler and related flags ---
-ifeq ($(CC),)
-CC             := gcc
-CC_VENDOR      := gcc
-endif
-
-# Enable IEEE Standard 1003.1-2004 (POSIX.1d). 
-# NOTE: This is needed to enable posix_memalign().
-CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L
-CMISCFLAGS     := -std=c99 -m64
-CPICFLAGS      := -fPIC
-CWARNFLAGS     := -Wall
-
-ifneq ($(DEBUG_TYPE),off)
-CDBGFLAGS      := -g
-endif
-
-ifeq ($(DEBUG_TYPE),noopt)
-COPTFLAGS      := -O0
-else
-COPTFLAGS      := -O3
-endif
-
-CKOPTFLAGS     := $(COPTFLAGS)
-
-ifeq ($(CC_VENDOR),gcc)
-CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
-else
-ifeq ($(CC_VENDOR),icc)
-CVECFLAGS      := -xCORE-AVX2
-else
-ifeq ($(CC_VENDOR),clang)
-CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
-else
-$(error gcc, icc, or clang is required for this configuration.)
-endif
-endif
-endif
+    # --- Determine the C compiler and related flags ---
+    ifeq ($(CC),)
+    CC             := gcc
+    CC_VENDOR      := gcc
+    endif
+ 
+    # Enable IEEE Standard 1003.1-2004 (POSIX.1d).
+    # NOTE: This is needed to enable posix_memalign().
+    CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L
+    CMISCFLAGS     := -std=c99 -m64
+    CPICFLAGS      := -fPIC
+    CWARNFLAGS     := -Wall
+ 
+    ifneq ($(DEBUG_TYPE),off)
+    CDBGFLAGS      := -g
+    endif
+ 
+    ifeq ($(DEBUG_TYPE),noopt)
+    COPTFLAGS      := -O0
+    else
+    COPTFLAGS      := -O3
+    endif
+ 
+    CKOPTFLAGS     := $(COPTFLAGS)
+ 
+    ifeq ($(CC_VENDOR),gcc)
+    CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
+    else
+    ifeq ($(CC_VENDOR),icc)
+    CVECFLAGS      := -xCORE-AVX2
+    else
+    ifeq ($(CC_VENDOR),clang)
+    CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
+    else
+    $(error gcc, icc, or clang is required for this configuration.)  
+    endif
+    endif
+    endif
 ```
 The first option above allows the developer to request that the build system output the full compiler command lines as they are executed, rather than abbreviated output that includes only the name of the file being compiled. This option is useful to verify that certain compiler flags are (or aren't) being passed to the compiler. The second and third options specify whether to build a static and/or dynamic (shared) library.
 
