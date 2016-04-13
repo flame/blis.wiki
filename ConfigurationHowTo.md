@@ -271,53 +271,62 @@ _**Level-1v kernel definitions.**_ While they are often not utilized, BLIS also 
 Most developers leave these definitions undefined; the only exception would perhaps be `axpyv` and `dotv`/`dotxv`, since they are used in [some level-2 operations](KernelsHowTo#level-1v-1f-dependencies-for-level-2-operations) and thus their optimization may be desirable to some (though definitely not all) users.
 
 
-### `make_defs.h`
+### `make_defs.mk`
 
 This file contains general `make` definitions. To specify things such as your C compiler and which compiler options it should use when compiling BLIS, edit this file.
 
-The format of the file is mostly self-explanatory. However, we will expound on some of the contents here.
+The format of the file is mostly self-explanatory. However, we will expound on some of the contents here, using the `make_defs.mk` file for the `haswell` configuration as an example:
+```
+# --- Determine the C compiler and related flags --- 
+ifeq ($(CC),)
+CC             := gcc 
+CC_VENDOR      := gcc 
+endif
+ 
+# Enable IEEE Standard 1003.1-2004 (POSIX.1d). 
+# NOTE: This is needed to enable posix_memalign().
+CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L
+CMISCFLAGS     := -std=c99 -m64
+CPICFLAGS      := -fPIC
+CWARNFLAGS     := -Wall
+ 
+ifneq ($(DEBUG_TYPE),off)
+CDBGFLAGS      := -g
+endif
+ 
+ifeq ($(DEBUG_TYPE),noopt)
+COPTFLAGS      := -O0 
+else
+COPTFLAGS      := -O3 
+endif
+ 
+CKOPTFLAGS     := $(COPTFLAGS)
+ 
+ifeq ($(CC_VENDOR),gcc)
+CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
+else
+ifeq ($(CC_VENDOR),icc)
+CVECFLAGS      := -xCORE-AVX2
+else
+ifeq ($(CC_VENDOR),clang)
+CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
+else
+$(error gcc, icc, or clang is required for this configuration.)
+endif
+endif
+endif
+```
+_**Compiler definitions.**_ `CC` defines the name (or path) of the actual compiler to use, while `CC_VENDOR` should identify the compiler family, such as `gcc`, `icc`, or `clang`. This allows the same `make_defs.mk` file to choose different sets of compiler flags depending on the family to which the compiler belongs.
 
-_**Development tools definitions.**_ Below is an example of the development tool definitions for the `haswell` configuration:
-```
-    # --- Determine the C compiler and related flags ---
-    ifeq ($(CC),)
-    CC             := gcc
-    CC_VENDOR      := gcc
-    endif
- 
-    # Enable IEEE Standard 1003.1-2004 (POSIX.1d).
-    # NOTE: This is needed to enable posix_memalign().
-    CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L
-    CMISCFLAGS     := -std=c99 -m64
-    CPICFLAGS      := -fPIC
-    CWARNFLAGS     := -Wall
- 
-    ifneq ($(DEBUG_TYPE),off)
-    CDBGFLAGS      := -g
-    endif
- 
-    ifeq ($(DEBUG_TYPE),noopt)
-    COPTFLAGS      := -O0
-    else
-    COPTFLAGS      := -O3
-    endif
- 
-    CKOPTFLAGS     := $(COPTFLAGS)
- 
-    ifeq ($(CC_VENDOR),gcc)
-    CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
-    else
-    ifeq ($(CC_VENDOR),icc)
-    CVECFLAGS      := -xCORE-AVX2
-    else
-    ifeq ($(CC_VENDOR),clang)
-    CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
-    else
-    $(error gcc, icc, or clang is required for this configuration.)  
-    endif
-    endif
-    endif
-```
+_**Basic compiler flags.**_ The variables `CPPROCFLAGS` and `CWARNFLAGS` should be assigned to C preprocessor flags and compiler warning flags, respectively, while `CPICFLAGS` should be assigned flags to enable position independent code (shared library) flags. Finally, `CMISCFLAGS` may be assigned any miscellaneous flags that do not neatly fit into any other category, such as language flags (BLIS requires at least partial compliance with C99) and 32-/64-bit flags.
+
+_**Debugging flags.**_ `CDBGFLAGS` should be assigned flags needed to insert debugging symbols into the object code emitted by the compiler. Typically, this amounts to no more than the `-g` flag, but some compilers or situations may call for different (or additional) flags.
+
+_**Optimization flags.**_
+
+
+
+
 The first option above allows the developer to request that the build system output the full compiler command lines as they are executed, rather than abbreviated output that includes only the name of the file being compiled. This option is useful to verify that certain compiler flags are (or aren't) being passed to the compiler. The second and third options specify whether to build a static and/or dynamic (shared) library.
 
 _**Utility program definitions.**_ This section defines some ordinary shell utilities, such as `mkdir` and `find`, that may be used by the build system. In most environments, these definitions should not be changed.
