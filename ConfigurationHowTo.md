@@ -320,30 +320,11 @@ _**Compiler definitions.**_ `CC` defines the name (or path) of the actual compil
 
 _**Basic compiler flags.**_ The variables `CPPROCFLAGS` and `CWARNFLAGS` should be assigned to C preprocessor flags and compiler warning flags, respectively, while `CPICFLAGS` should be assigned flags to enable position independent code (shared library) flags. Finally, `CMISCFLAGS` may be assigned any miscellaneous flags that do not neatly fit into any other category, such as language flags (BLIS requires at least partial compliance with C99) and 32-/64-bit flags.
 
-_**Debugging flags.**_ `CDBGFLAGS` should be assigned flags needed to insert debugging symbols into the object code emitted by the compiler. Typically, this amounts to no more than the `-g` flag, but some compilers or situations may call for different (or additional) flags.
+_**Debugging flags.**_ The `CDBGFLAGS` variable should be assigned flags needed to insert debugging symbols into the object code emitted by the compiler. Typically, this amounts to no more than the `-g` flag, but some compilers or situations may call for different (or additional) flags.
 
-_**Optimization flags.**_
+_**Optimization flags.**_ The `COPTFLAGS` variable should be assigned any flags relating to compiler optimization. Usually this takes the form of `-O2` or `-O3`, but more specific optimization flags may be included as well, such as `-fomit-frame-pointer`. A separate `CKOPTFLAGS` variable tracks optimizations flags used when compiling kernels (more specifically, any source code files contained within any directories named `kernels`).
 
-
-
-
-The first option above allows the developer to request that the build system output the full compiler command lines as they are executed, rather than abbreviated output that includes only the name of the file being compiled. This option is useful to verify that certain compiler flags are (or aren't) being passed to the compiler. The second and third options specify whether to build a static and/or dynamic (shared) library.
-
-_**Utility program definitions.**_ This section defines some ordinary shell utilities, such as `mkdir` and `find`, that may be used by the build system. In most environments, these definitions should not be changed.
-
-_**Development tools definitions.**_ This section defines the C compiler as well as its compiler flags. It also defines the static library archiver (usually `ar`) and the linker to be used by the test drivers and test suite.
-```
-    CC             := gcc
-    CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L   # This is often needed to enable posix_memalign().
-    CMISCFLAGS     := -std=c99                    # Enable C99 language.
-    CPICFLAGS      := -fPIC
-    CDBGFLAGS      := -g
-    CWARNFLAGS     := -Wall
-    COPTFLAGS      := -O2
-    CKOPTFLAGS     := $(COPTFLAGS)
-    CVECFLAGS      :=
-```
-The `make` variables above allow the developer the opportunity to specify C preprocessor flags, miscellaneous flags, debugging flags, warning flags, general optimization flags, kernel optimization flags, and SIMD/vector flags. Here, we show that the kernel optimization flags are the same as the general optimization flags, though they could be set differently.
+**NOTE**: This section under construction. Please check back soon.
 
 The values above are used to construct full sets of compiler flags for three different types of source code files: general framework, kernel, and optimization-sensitive:
 ```
