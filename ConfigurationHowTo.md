@@ -190,20 +190,20 @@ The maximum cache blocksizes are a convenient and portable way of smoothing perf
 
 _**Level-2 cache blocksizes.**_ Similar to the level-3 cache blocksizes, BLIS also allows the developer to specify cache blocksizes for level-2 operations. For example, the cache blocksizes for double-precision real computation may be defined as:
 ```
-    #define BLIS_DEFAULT_L2_MC_D           1000
-    #define BLIS_DEFAULT_L2_NC_D           1000
+    #define BLIS_DEFAULT_M2_D           1000
+    #define BLIS_DEFAULT_N2_D           1000
 ```
 These values induce matrix and vector blocking for level-2 operations when the problem size exceeds the specified certain value(s).
+
+**NOTE**: Cache blocking is temporarily disabled in BLIS. If you really need this feature for level-2 operations, please contact us on the [blis-devel](https://groups.google.com/d/forum/blis-devel) mailing list and tell us about your application.
 
 
 _**Level-1f fusing factors.**_ [Several level-2 operations](KernelsHowTo#level-1v-1f-dependencies-for-level-2-operations) may be implemented in terms of level-1f (fused) operations. These fused operations are characterized by sequences of level-1v operations that are fused at the register-level to avoid certain redundant memory operations. For three of the level-1f kernels--`axpyf`, `dotxf`, and `dotxaxpyf`--the number of level-1v operations fused together is implementation-dependent, and called the _fusing factor_. The fusing factors are usually directly related to the number of registers available, and specified on a per datatype basis.
 ```
-    #define BLIS_L1F_FUSE_FAC_D             4
-    #define BLIS_DAXPYF_FUSE_FAC_D          BLIS_L1F_FUSE_FAC_D
-    #define BLIS_DDOTXF_FUSE_FAC_D          BLIS_L1F_FUSE_FAC_D
-    #define BLIS_DDOTXAXPYF_FUSE_FAC_D      BLIS_L1F_FUSE_FAC_D
+    #define BLIS_DEFAULT_AF_D          4   // axpyf fusing factor
+    #define BLIS_DEFAULT_DF_D          4   // dotxf fusing factor
+    #define BLIS_DEFAULT_XF_D          2   // dotxaxpyf fusing factor
 ```
-As shown above, we usually define a value `BLIS_L1F_FUSE_FAC_?`, which we then use to define the fusing factors for the individual double-precision real level-1f kernels.
 
 
 _**Level-3 micro-kernel definitions.**_ There are five sets of function names for the level-3 micro-kernels, one for each type of kernel. Here, we show the double-precision real flavor of each kernel being set to optimized function names.
@@ -261,7 +261,12 @@ _**Level-1v kernel definitions.**_ While they are often not utilized, BLIS also 
     #define BLIS_DCOPYV_KERNEL         bli_dcopyv_opt
     #define BLIS_DDOTV_KERNEL          bli_ddotv_opt
     #define BLIS_DDOTXV_KERNEL         bli_ddotxv_opt
-    ...
+    #define BLIS_DINVERTV_KERNEL       bli_dinvertv_opt
+    #define BLIS_DSCALV_KERNEL         bli_dscalv_opt
+    #define BLIS_DSCAL2V_KERNEL        bli_dscal2v_opt
+    #define BLIS_DSETV_KERNEL          bli_dsetv_opt
+    #define BLIS_DSUBV_KERNEL          bli_dsubv_opt
+    #define BLIS_DSWAPV_KERNEL         bli_dswapv_opt
 ```
 Most developers leave these definitions undefined; the only exception would perhaps be `axpyv` and `dotv`/`dotxv`, since they are used in [some level-2 operations](KernelsHowTo#level-1v-1f-dependencies-for-level-2-operations) and thus their optimization may be desirable to some (though definitely not all) users.
 
