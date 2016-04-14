@@ -119,25 +119,33 @@ This section describes in detail the various level-3 micro-kernels supported by 
 #### gemm micro-kernel
 
 ```
-void bli_?gemm_<suffix>(  dim_t           k,
-                          ctype* restrict alpha,
-                          ctype* restrict a1,
-                          ctype* restrict b1,
-                          ctype* restrict beta,
-                          ctype* restrict c11, inc_t rsc, inc_t csc,
-                          auxinfo_t*      data );
+void bli_?gemm_<suffix>
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a1,
+       ctype*     restrict b1,
+       ctype*     restrict beta,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 
 where `<suffix>` is implementation-dependent. The following (more portable) wrapper is also defined:
 
 ```
-void bli_?gemm_ukernel_void(  dim_t      k,
-                              void*      alpha,
-                              void*      a1,
-                              void*      b1,
-                              void*      beta,
-                              void*      c11, inc_t rsc, inc_t csc,
-                              auxinfo_t* data );
+void bli_?gemm_ukernel
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a1,
+       ctype*     restrict b1,
+       ctype*     restrict beta,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 
 The `gemm` micro-kernel, sometimes simply referred to as "the BLIS micro-kernel" or "the micro-kernel", performs the following operation:
@@ -224,29 +232,45 @@ Note that this implementation is coded in C99 and lacks several kinds of optimiz
 #### trsm micro-kernels
 
 ```
-void bli_?trsm_l_<suffix>( ctype* restrict a11,
-                           ctype* restrict b11,
-                           ctype* restrict c11, inc_t rsc, inc_t csc,
-                           auxinfo_t*      data );
+void bli_?trsm_l_<suffix>
+     (
+       ctype*     restrict a11,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 
-void bli_?trsm_u_<suffix>( ctype* restrict a11,
-                           ctype* restrict b11,
-                           ctype* restrict c11, inc_t rsc, inc_t csc,
-                           auxinfo_t*      data );
+void bli_?trsm_u_<suffix>
+     (
+       ctype*     restrict a11,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 
 where `<suffix>` is implementation-dependent. The following (more portable) wrappers are also defined:
 
 ```
-void bli_?trsm_l_ukernel_void( void*      a11,
-                               void*      b11,
-                               void*      c11, inc_t rsc, inc_t csc,
-                               auxinfo_t* data );
+void bli_?trsm_l_ukernel
+     (
+       ctype*     restrict a11,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 
-void bli_?trsm_u_ukernel_void( void*      a11,
-                               void*      b11,
-                               void*      c11, inc_t rsc, inc_t csc,
-                               auxinfo_t* data );
+void bli_?trsm_u_ukernel
+     (
+       ctype*     restrict a11,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 
 The `trsm_l` and `trsm_u` micro-kernels perform the following operation:
@@ -299,45 +323,61 @@ Note that these implementations are coded in C99 and lack several kinds of optim
 #### gemmtrsm micro-kernels
 
 ```
-void bli_?gemmtrsm_l_<suffix>( dim_t           k,
-                               ctype* restrict alpha,
-                               ctype* restrict a10,
-                               ctype* restrict a11,
-                               ctype* restrict b01,
-                               ctype* restrict b11,
-                               ctype* restrict c11, inc_t rsc, inc_t csc,
-                               auxinfo_t*      data );
+void bli_?gemmtrsm_l_<suffix>
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a10,
+       ctype*     restrict a11,
+       ctype*     restrict b01,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 
-void bli_?gemmtrsm_u_<suffix>( dim_t           k,
-                               ctype* restrict alpha,
-                               ctype* restrict a12,
-                               ctype* restrict a11,
-                               ctype* restrict b21,
-                               ctype* restrict b11,
-                               ctype* restrict c11, inc_t rsc, inc_t csc,
-                               auxinfo_t*      data );
+void bli_?gemmtrsm_u_<suffix>
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a12,
+       ctype*     restrict a11,
+       ctype*     restrict b21,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 
 where `<suffix>` is implementation-dependent. The following (more portable) wrappers are also defined:
 
 ```
-void bli_?gemmtrsm_l_ukernel_void( dim_t      k,
-                                   void*      alpha,
-                                   void*      a10,
-                                   void*      a11,
-                                   void*      b01,
-                                   void*      b11,
-                                   void*      c11, inc_t rsc, inc_t csc,
-                                   auxinfo_t* data );
+void bli_?gemmtrsm_l_ukernel
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a10,
+       ctype*     restrict a11,
+       ctype*     restrict b01,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 
-void bli_?gemmtrsm_u_ukernel_void( dim_t      k,
-                                   void*      alpha,
-                                   void*      a12,
-                                   void*      a11,
-                                   void*      b21,
-                                   void*      b11,
-                                   void*      c11, inc_t rsc, inc_t csc,
-                                   auxinfo_t* data );
+void bli_?gemmtrsm_u_ukernel
+     (
+       dim_t               k,
+       ctype*     restrict alpha,
+       ctype*     restrict a12,
+       ctype*     restrict a11,
+       ctype*     restrict b21,
+       ctype*     restrict b11,
+       ctype*     restrict c11, inc_t rsc, inc_t csc,
+       auxinfo_t* restrict data,
+       cntx_t*    restrict cntx
+     );
 ```
 
 The `gemmtrsm_l` micro-kernel performs the following compound operation:
