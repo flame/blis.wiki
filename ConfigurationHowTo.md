@@ -326,19 +326,7 @@ _**Optimization flags.**_ The `COPTFLAGS` variable should be assigned any flags 
 
 _**Vectorization flags.**_ The `CVECFLAGS` variable should be assigned any flags that must be given to the compiler in order to enable use of vector instruction set needed or assumed by the kernel source code. Also, if you wish to enable automatic use of certain instruction sets (e.g. `-mfpmath=sse` for many Intel architectures), this is where you should set those flags. Also note that `CVECFLAGS` should be set conditionally, based on the compiler family indicated by `$(CC_VENDOR)`.
 
-
-
-**NOTE**: This section under construction. Please check back soon.
-
-The values above are used to construct full sets of compiler flags for three different types of source code files: general framework, kernel, and optimization-sensitive:
-```
-    CFLAGS_NOOPT   := $(CDBGFLAGS) $(CWARNFLAGS) $(CPICFLAGS) $(CMISCFLAGS) $(CPPROCFLAGS)
-    CFLAGS         := $(COPTFLAGS)  $(CVECFLAGS) $(CFLAGS_NOOPT)
-    CFLAGS_KERNELS := $(CKOPTFLAGS) $(CVECFLAGS) $(CFLAGS_NOOPT)
-```
-As you can see above, the kernel optimization flags are used instead of the general optimization flags when setting the value of `CFLAGS_KERNELS`. This feature is useful on some systems where you wish to use certain optimization settings on the kernels, but not the rest of the framework. Similarly, `CFLAGS_NOOPT` should contain no optimization flags; this set of flags is used to compile C translations to the `slamch()` and `dlamch()` routines in [LAPACK](http://www.netlib.org/lapack/). These routines allow computational codes to query machine constants such as epsilon (machine precision), but since they determine their values empirically, we must use no optimization to ensure proper execution.
-
-If you use the standalone test drivers in the top-level `test` directory, some of the definitions defined in `make_defs.mk` (i.e., those used for compiling the BLIS library) will also be used when building the test drivers. If you want to use a different compiler and/or flags, simply edit `test/Makefile` so that the desired definitions are used. The universal test suite, located in the top-level `testsuite` directory, similarly includes definitions from the current configuration's `make_defs.mk` file, which may be similarly overridden in `testsuite/Makefile`.
+_**Archiver/linker.**_ The variable $(AR) should be set to the name (or path) of the archiver to use to create static archives, while $(ARFLAGS) should contain the options passed to $(AR) when creating/updating a library archive. Also, $(LINKER) should be the name/path to the binary used to link object files when creating a binary executable or a shared library. The variables $(LDFLAGS) and $(SOFLAGS) will be passed to the $(LINKER) in the former and latter cases, respectively.
 
 
 ### `kernels` (directory)
