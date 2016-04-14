@@ -219,8 +219,8 @@ Any and all of these values may be safely ignored; they are completely optional.
 #### Example code for gemm
 
 An example implementation of the `gemm` micro-kernel may be found in the `template` configuration directory in:
+  * [config/template/kernels/3/bli\_gemm_opt\_mxn.c](https://github.com/flame/blis/tree/master/config/template/kernels/3/bli_gemm_opt_mxn.c)
 
-  * [config/template/kernels/3/bli\_gemm\_opt\_mxn.c](http://code.google.com/p/blis/source/browse/config/template/kernels/3/bli_gemm_opt_mxn.c).
 
 Note that this implementation is coded in C99 and lacks several kinds of optimization that are typical of real-world optimized micro-kernels, such as vector instructions (or intrinsics) and loop unrolling in _MR_ or _NR_. It is meant to serve only as a starting point for a micro-kernel developer.
 
@@ -313,8 +313,8 @@ Please see the diagram for [gemmtrsm\_l](KernelsHowTo#diagram-for-gemmtrsm-l) an
 #### Example code for trsm
 
 Example implementations of the `trsm` micro-kernels may be found in the `template` configuration directory in:
-  * [config/template/kernels/3/bli\_trsm\_l\_opt\_mxn.c](http://code.google.com/p/blis/source/browse/config/template/kernels/3/bli_trsm_l_opt_mxn.c)
-  * [config/template/kernels/3/bli\_trsm\_u\_opt\_mxn.c](http://code.google.com/p/blis/source/browse/config/template/kernels/3/bli_trsm_u_opt_mxn.c)
+  * [config/template/kernels/3/bli\_trsm\_l\_opt\_mxn.c](https://github.com/flame/blis/tree/master/config/template/kernels/3/bli_trsm_l_opt_mxn.c)
+  * [config/template/kernels/3/bli\_trsm\_u\_opt\_mxn.c](https://github.com/flame/blis/tree/master/config/template/kernels/3/bli_trsm_u_opt_mxn.c)
 
 Note that these implementations are coded in C99 and lack several kinds of optimization that are typical of real-world optimized micro-kernels, such as vector instructions (or intrinsics) and loop unrolling in _MR_ or _NR_. They are meant to serve only as a starting point for a micro-kernel developer.
 
