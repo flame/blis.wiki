@@ -320,9 +320,13 @@ _**Compiler definitions.**_ `CC` defines the name (or path) of the actual compil
 
 _**Basic compiler flags.**_ The variables `CPPROCFLAGS` and `CWARNFLAGS` should be assigned to C preprocessor flags and compiler warning flags, respectively, while `CPICFLAGS` should be assigned flags to enable position independent code (shared library) flags. Finally, `CMISCFLAGS` may be assigned any miscellaneous flags that do not neatly fit into any other category, such as language flags (BLIS requires at least partial compliance with C99) and 32-/64-bit flags.
 
-_**Debugging flags.**_ The `CDBGFLAGS` variable should be assigned flags needed to insert debugging symbols into the object code emitted by the compiler. Typically, this amounts to no more than the `-g` flag, but some compilers or situations may call for different (or additional) flags.
+_**Debugging flags.**_ The `CDBGFLAGS` variable should be assigned flags needed to insert debugging symbols into the object code emitted by the compiler. Typically, this amounts to no more than the `-g` flag, but some compilers or situations may call for different (or additional) flags. This variable should be set conditionally, only if `$(DEBUG_TYPE)`, which is set the by `configure` script, is not equal to `noopt`.
 
-_**Optimization flags.**_ The `COPTFLAGS` variable should be assigned any flags relating to compiler optimization. Usually this takes the form of `-O2` or `-O3`, but more specific optimization flags may be included as well, such as `-fomit-frame-pointer`. A separate `CKOPTFLAGS` variable tracks optimizations flags used when compiling kernels (more specifically, any source code files contained within any directories named `kernels`).
+_**Optimization flags.**_ The `COPTFLAGS` variable should be assigned any flags relating to compiler optimization. Usually this takes the form of `-O2` or `-O3`, but more specific optimization flags may be included as well, such as `-fomit-frame-pointer`. Note that `COPTFLAGS` should be conditionally assigned based on the value of `$(DEBUG_TYPE)`. A separate `CKOPTFLAGS` variable tracks optimizations flags used when compiling kernels (more specifically, any source code files contained within any directories containing the substring `kernels`).
+
+_**Vectorization flags.**_ The `CVECFLAGS` variable should be assigned any flags that must be given to the compiler in order to enable use of vector instruction set needed or assumed by the kernel source code. Also, if you wish to enable automatic use of certain instruction sets (e.g. `-mfpmath=sse` for many Intel architectures), this is where you should set those flags. Also note that `CVECFLAGS` should be set conditionally, based on the compiler family indicated by `$(CC_VENDOR)`.
+
+
 
 **NOTE**: This section under construction. Please check back soon.
 
