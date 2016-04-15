@@ -16,6 +16,10 @@ In this example, we configure for the `haswell` configuration. Similarly, to ena
 ```
   $ ./configure --enable-threading=pthreads haswell
 ```
+For more complete and up-to-date information on the `--enable-threading` option, simply run `configure` with the `--help` (or `-h`) option:
+```
+  $ ./configure --help
+```
 
 
 ## Specifying multithreading
