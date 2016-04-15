@@ -8,7 +8,7 @@ Note that BLIS disables multithreading by default.
 
 As of this writing, BLIS optionally supports multithreading via either OpenMP or POSIX threads.
 
-To enable multithreading via OpenMP, you must provide the following option to the `configure` script:
+To enable multithreading via OpenMP, you must provide the `--enable-threading` option to the `configure` script:
 ```
   $ ./configure --enable-threading=omp haswell
 ```
