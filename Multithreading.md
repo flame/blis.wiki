@@ -8,13 +8,13 @@ Note that BLIS disables multithreading by default.
 
 As of this writing, BLIS optionally supports multithreading via either OpenMP or POSIX threads.
 
-To enable multithreading via OpenMP, place the following line in your [bli\_config.h](ConfigurationHowTo#bli_configh):
+To enable multithreading via OpenMP, you must provide the following option to the `configure` script:
 ```
-#define BLIS_ENABLE_OPENMP
+  $ ./configure --enable-threading=omp haswell
 ```
-Likewise, to enable multithreading via POSIX threads (pthreads), define the following instead:
+In this example, we configure for the `haswell` configuration. Similarly, to enable multithreading via POSIX threads (pthreads), specify the threading model as `pthreads` instead of `omp`:
 ```
-#define BLIS_ENABLE_PTHREADS
+  $ ./configure --enable-threading=pthreads haswell
 ```
 
 
