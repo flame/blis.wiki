@@ -139,9 +139,9 @@ If you want to see the individual command line invocations of the compiler, edit
 ```
   BLIS_ENABLE_VERBOSE_MAKE_OUTPUT=yes
 ```
-or, you can temporarily override that value from the command line:
+or, you can temporarily override that value from the command line. Users may also find it convenient to use the following shorthand in the process:
 ```
-  $ make BLIS_ENABLE_VERBOSE_MAKE_OUTPUT=yes
+  $ make V=1
 ```
 Also, if you are compiling on a multicore system, you can get parallelism via:
 ```
