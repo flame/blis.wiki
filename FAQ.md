@@ -169,7 +169,7 @@ Yes. By default, most configurations output only a static library archive (e.g. 
 
 ### Can I use the mixed domain / mixed precision support in BLIS?
 
-While BLIS was designed to eventually support mixed-domain (or even mixed-precision) operations, we do not yet recommend attempting to use this functionality. If this feature is important to you, please contact us via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
+BLIS was originally written to allow optional mixed-domain/mixed-precision oprations for all computational operations. Over time, I realized that this functionality was more-or-less not needed, not in demand, and not being used. During my development work leading up to 0.2.0, I removed all explicit support for mixed-domain/mixed-precision from nearly all corners of BLIS, except for the level-0 scalar macros. (It may still be possible to implement it for level-2 and level-3 operations in clean and unobtrusive manner in the future.) If this feature is important to you, please contact us via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list and tell us about your application and why you need/want support for BLAS-like operations with mixed-domain/mixed-precision operands.
 
 ### Who is involved in the project?
 
