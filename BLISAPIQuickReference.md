@@ -681,8 +681,8 @@ void bli_?axpy2v
        conj_t  conjx,
        conj_t  conjy,
        dim_t   m,
-       ctype*  alpha1,
-       ctype*  alpha2,
+       ctype*  alphax,
+       ctype*  alphay,
        ctype*  x, inc_t incx,
        ctype*  y, inc_t incy,
        ctype*  z, inc_t incz,
@@ -691,7 +691,7 @@ void bli_?axpy2v
 ```
 Perform
 ```
-  y := y + alpha1 * conjx(x) + alpha2 * conjy(y)
+  y := y + alphax * conjx(x) + alphay * conjy(y)
 ```
 
 where `x`, `y`, and `z` are vectors of length _m_. The kernel, if optimized, is implemented as a fused pair of calls to [axpyv](BLISAPIQuickReference#axpyv).
