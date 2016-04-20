@@ -240,22 +240,6 @@ Invert all elements of an _m_-length vector `x`.
 
 ---
 
-#### fnormv
-```c
-void bli_?fnormv
-     (
-       dim_t   m,
-       ctype*  x, inc_t incx,
-       rtype*  norm,
-       cntx_t* cntx
-     );
-```
-Compute the Frobenius norm of an _m_-length vector `x` and store the result in a scalar `norm`.
-
-**Note:** The floating-point type of `norm` is always the real projection of the floating-point type of `x`.
-
----
-
 #### scalv
 ```c
 void bli_?scalv
@@ -585,24 +569,6 @@ Perform
 ```
 
 where `B` is an _m x n_ matrix, `A` is stored as a dense matrix, or lower- or upper-triangular/trapezoidal matrix, as specified by `uploa`, with the diagonal offset of `A` specified by `diagoffa` and unit/non-unit nature of the diagonal specified by `diaga`. If `uploa` indicates lower or upper storage, only that part of matrix `A` will be referenced and used to update `B`.
-
----
-
-#### fnormm
-```c
-void bli_?fnormm
-     (
-       doff_t  diagoffa,
-       diag_t  diaga,
-       uplo_t  uploa,
-       dim_t   m,
-       dim_t   n,
-       ctype*  a, inc_t rsa, inc_t csa,
-       rtype*  norm,
-       cntx_t* cntx
-     );
-```
-Compute the Frobenius norm of an _m x n_ matrix `A` and store the result in a scalar `norm`. `A` is stored as a dense matrix, or lower- or upper-triangular/trapezoidal matrix, as specified by `uploa`, with the diagonal offset of `A` specified by `diagoffa` and unit/non-unit nature of the diagonal specified by `diaga`. If `uploa` indicates lower or upper storage, only that part of matrix `A` will be referenced and used to compute `norm`.
 
 ---
 
@@ -1421,6 +1387,8 @@ void bli_?norm[1fi]m
 ```
 Compute the one-norm (`norm1m`), Frobenius norm (`normfm`), or infinity norm (`normim`) of the elements in an _m x n_ matrix `A`. If `uploa` is `BLIS_LOWER` or `BLIS_UPPER` then `A` is assumed to be lower or upper triangular, respectively, with the main diagonal located at offset `diagoffa`. The resulting norm is stored to `norm`.
 
+**Note:** The floating-point type of `norm` is always the real projection of the floating-point type of `x`.
+
 ---
 
 #### norm1v
@@ -1436,6 +1404,8 @@ void bli_?norm[1fi]v
      );
 ```
 Compute the one-norm (`norm1v`), Frobenius norm (`normfv`), or infinity norm (`normiv`) of the elements in a vector `x` of length _n_. The resulting norm is stored to `norm`.
+
+**Note:** The floating-point type of `norm` is always the real projection of the floating-point type of `x`.
 
 ---
 
