@@ -26,6 +26,6 @@ A few remarks / reminders:
 | Intel MIC (AVX/FMA3)         | `mic`              |  `d`   |        |            | Tyler Smith          | Testing   |
 | Intel Sandy Bridge, Ivy Bridge (AVX asm) | `sandybridge`      | `sdcz` |        |            | Field Van Zee        | Stable    |
 | Intel Haswell, Broadwell (AVX asm)      | `haswell`          | `sd`   |        |            | Field Van Zee        | Stable    |
-| Intel Loongson 3A            | `loongon3a`        |  `d`   |        |            | Xianyi Zhang         | Testing   |
+| Loongson 3A                  | `loongson3a`       |  `d`   |        |            | Xianyi Zhang         | Testing   |
 | reference (C99)              | `reference`        | `sdcz` | `sdcz` | `sdcz`     | Field Van Zee        | Stable    |
 | template (C99)               | `template`         | `sdcz` | `sdcz` | `sdcz`     | Field Van Zee        | Stable    |
