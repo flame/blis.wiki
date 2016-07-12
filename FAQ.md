@@ -9,7 +9,7 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [Why should I use BLIS instead of GotoBLAS / OpenBLAS / ATLAS / MKL / ESSL / ACML / Accelerate?](FAQ#why-should-i-use-blis-instead-of-gotoblas--openblas--atlas--mkl--essl--acml--accelerate)
   * [How is BLIS related to FLAME / libflame?](FAQ#how-is-blis-related-to-flame--libflame)
   * [Does BLIS automatically detect my hardware?](FAQ#does-blis-automatically-detect-my-hardware)
-  * [I understand that BLIS is mostly a too for developers?](FAQ#i-understand-that-blis-is-mostly-a-tool-for-developers)
+  * [I understand that BLIS is mostly a tool for developers?](FAQ#i-understand-that-blis-is-mostly-a-tool-for-developers)
   * [How do I link against BLIS?](FAQ#how-do-i-link-against-blis)
   * [Must I use git? Can I download a tarball?](FAQ#must-i-use-git-can-i-download-a-tarball)
   * [What is a micro-kernel?](FAQ#what-is-a-micro-kernel)
