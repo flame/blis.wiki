@@ -6,7 +6,7 @@ One of the primary features of BLIS is that it provides a large set of dense lin
 
 Presently, BLIS supports several groups of operations:
   * **[Level-1v](BLISAPIQuickReference#level-1v-operations)**: Operations on vectors:
-    * [addv](BLISAPIQuickReference#addv), [axpyv](BLISAPIQuickReference#axpyv), [copyv](BLISAPIQuickReference#copyv), [dotv](BLISAPIQuickReference#dotv), [dotxv](BLISAPIQuickReference#dotxv), [invertv](BLISAPIQuickReference#invertv), [scal2v](BLISAPIQuickReference#scal2v), [scalv](BLISAPIQuickReference#scalv), [setv](BLISAPIQuickReference#setv), [subv](BLISAPIQuickReference#subv), [swapv](BLISAPIQuickReference#swapv)
+    * [addv](BLISAPIQuickReference#addv), [amaxv](BLISAPIQuickReference#amaxv), [axpyv](BLISAPIQuickReference#axpyv), [copyv](BLISAPIQuickReference#copyv), [dotv](BLISAPIQuickReference#dotv), [dotxv](BLISAPIQuickReference#dotxv), [invertv](BLISAPIQuickReference#invertv), [scal2v](BLISAPIQuickReference#scal2v), [scalv](BLISAPIQuickReference#scalv), [setv](BLISAPIQuickReference#setv), [subv](BLISAPIQuickReference#subv), [swapv](BLISAPIQuickReference#swapv)
   * **[Level-1m](BLISAPIQuickReference#level-1m-operations)**: Element-wise operations on matrices:
     * [addm](BLISAPIQuickReference#addm), [axpym](BLISAPIQuickReference#axpym), [copym](BLISAPIQuickReference#copym), [scal2m](BLISAPIQuickReference#scal2m), [scalm](BLISAPIQuickReference#scalm), [setm](BLISAPIQuickReference#setm), [subm](BLISAPIQuickReference#subm)
   * **[Level-1d](BLISAPIQuickReference#level-1d-operations)**: Element-wise operations on matrix diagonals:
