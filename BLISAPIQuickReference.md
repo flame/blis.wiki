@@ -115,10 +115,21 @@ Notes for interpreting function descriptions:
 
 ## Operation index
 
-[Level-1v](level-1v-operations)
+[Level-1v operations](level-1v-operations)
   * [addv](level-1v-operations#addv)
   * [amaxv](level-1v-operations#amaxv)
   * [axpyv](level-1v-operations#axpyv)
+  * [copyv](level-1v-operations#copyv)
+  * [dotv](level-1v-operations#dotv)
+  * [dotxv](level-1v-operations#dotxv)
+  * [invertv](level-1v-operations#invertv)
+  * [scalv](level-1v-operations#scalv)
+  * [scal2v](level-1v-operations#scal2v)
+  * [setv](level-1v-operations#setv)
+  * [subv](level-1v-operations#subv)
+  * [swapv](level-1v-operations#swapv)
+
+
 
 ---
 
