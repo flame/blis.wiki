@@ -201,6 +201,23 @@ Notes for interpreting function descriptions:
 
 ---
 
+  * **[Level-1v](BLISAPIQuickReference#level-1v-operations)**: Operations on vectors:
+    * [addv](BLISAPIQuickReference#addv), [amaxv](BLISAPIQuickReference#amaxv), [axpyv](BLISAPIQuickReference#axpyv), [copyv](BLISAPIQuickReference#copyv), [dotv](BLISAPIQuickReference#dotv), [dotxv](BLISAPIQuickReference#dotxv), [invertv](BLISAPIQuickReference#invertv), [scal2v](BLISAPIQuickReference#scal2v), [scalv](BLISAPIQuickReference#scalv), [setv](BLISAPIQuickReference#setv), [subv](BLISAPIQuickReference#subv), [swapv](BLISAPIQuickReference#swapv)
+  * **[Level-1d](BLISAPIQuickReference#level-1d-operations)**: Element-wise operations on matrix diagonals:
+    * [addd](BLISAPIQuickReference#addd), [axpyd](BLISAPIQuickReference#axpyd), [copyd](BLISAPIQuickReference#copyd), [invertd](BLISAPIQuickReference#invertd), [scald](BLISAPIQuickReference#scald), [scal2d](BLISAPIQuickReference#scal2d), [setd](BLISAPIQuickReference#setd), [setid](BLISAPIQuickReference#setid), [subd](BLISAPIQuickReference#subd)
+  * **[Level-1m](BLISAPIQuickReference#level-1m-operations)**: Element-wise operations on matrices:
+    * [addm](BLISAPIQuickReference#addm), [axpym](BLISAPIQuickReference#axpym), [copym](BLISAPIQuickReference#copym), [scalm](BLISAPIQuickReference#scalm), [scal2m](BLISAPIQuickReference#scal2m), [setm](BLISAPIQuickReference#setm), [subm](BLISAPIQuickReference#subm)
+  * **[Level-1f](BLISAPIQuickReference#level-1f-operations)**: Fused operations on multiple vectors:
+    * [axpy2v](BLISAPIQuickReference#axpy2v), [dotaxpyv](BLISAPIQuickReference#dotaxpyv), [axpyf](BLISAPIQuickReference#axpyf), [dotxf](BLISAPIQuickReference#dotxf), [dotxaxpyf](BLISAPIQuickReference#dotxaxpyf)
+  * **[Level-2](BLISAPIQuickReference#level-2-operations)**: Operations with one matrix and (at least) one vector operand:
+    * [gemv](BLISAPIQuickReference#gemv), [ger](BLISAPIQuickReference#ger), [hemv](BLISAPIQuickReference#hemv), [her](BLISAPIQuickReference#her), [her2](BLISAPIQuickReference#her2), [symv](BLISAPIQuickReference#symv), [syr](BLISAPIQuickReference#syr), [syr2](BLISAPIQuickReference#syr2), [trmv](BLISAPIQuickReference#trmv), [trsv](BLISAPIQuickReference#trsv)
+  * **[Level-3](BLISAPIQuickReference#level-3-operations)**: Operations with matrices that are multiplication-like:
+    * [gemm](BLISAPIQuickReference#gemm), [hemm](BLISAPIQuickReference#hemm), [herk](BLISAPIQuickReference#herk), [her2k](BLISAPIQuickReference#her2k), [symm](BLISAPIQuickReference#symm), [syrk](BLISAPIQuickReference#syrk), [syr2k](BLISAPIQuickReference#syr2k), [trmm](BLISAPIQuickReference#trmm), [trmm3](BLISAPIQuickReference#trmm3), [trsm](BLISAPIQuickReference#trsm)
+  * **[Utility](BLISAPIQuickReference#Utility-operations)**: Miscellaneous operations on matrices and vectors:
+    * [asumv](BLISAPIQuickReference#asumv), [norm1v](BLISAPIQuickReference#norm1v), [normfv](BLISAPIQuickReference#normfv), [normiv](BLISAPIQuickReference#normiv), [norm1m](BLISAPIQuickReference#norm1m), [normfm](BLISAPIQuickReference#normfm), [normim](BLISAPIQuickReference#normim), [mkherm](BLISAPIQuickReference#mkherm), [mksymm](BLISAPIQuickReference#mksymm), [mktrim](BLISAPIQuickReference#mktrim), [fprintv](BLISAPIQuickReference#fprintv), [fprintm](BLISAPIQuickReference#fprintm),[printv](BLISAPIQuickReference#printv), [printm](BLISAPIQuickReference#printm), [randv](BLISAPIQuickReference#randv), [randm](BLISAPIQuickReference#randm), [sumsqv](BLISAPIQuickReference#sumsqv)
+
+---
+
 
 ## Level-1v operations
 
