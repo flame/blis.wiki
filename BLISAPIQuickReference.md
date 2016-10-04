@@ -115,7 +115,7 @@ Notes for interpreting function descriptions:
 
 ## Operation index
 
-[Level-1v kernels](BLISAPIQuickReference#level-1v-operations)
+[Level-1v operations](BLISAPIQuickReference#level-1v-operations)
   * [addv](BLISAPIQuickReference#addv)
   * [amaxv](BLISAPIQuickReference#amaxv)
   * [axpyv](BLISAPIQuickReference#axpyv)
@@ -140,7 +140,7 @@ Notes for interpreting function descriptions:
   * [setid](BLISAPIQuickReference#setid)
   * [subd](BLISAPIQuickReference#subd)
 
-[Level-1m operations](BLISAPIQuickReference)
+[Level-1m operations](BLISAPIQuickReference#level-1m-operations)
   * [addm](BLISAPIQuickReference#addm)
   * [axpym](BLISAPIQuickReference#axpym)
   * [copym](BLISAPIQuickReference#copym)
@@ -149,7 +149,7 @@ Notes for interpreting function descriptions:
   * [setm](BLISAPIQuickReference#setm)
   * [subm](BLISAPIQuickReference#subm)
 
-[Level-1f kernels](BLISAPIQuickReference#level-1f-kernels)
+[Level-1f operations](BLISAPIQuickReference#level-1f-operations)
   * [axpy2v](BLISAPIQuickReference#axpy2v)
   * [dotaxpyv](BLISAPIQuickReference#dotaxpyv)
   * [axpyf](BLISAPIQuickReference#axpyf)
@@ -205,7 +205,7 @@ Notes for interpreting function descriptions:
 ## Level-1v operations
 
 Level-1v operations perform various level-1 BLAS-like operations on vectors (hence the _v_).
-
+**Note**: Each level-1v operation has a corresponding level-1v kernel through which it is primarily implemented.
 
 ---
 
@@ -772,9 +772,12 @@ where `B` is an _m x n_ matrix, `A` is stored as a dense matrix, or lower- or up
 
 
 
-## Level-1f kernels
+## Level-1f operations
 
-Level-1f kernels implement various fused combinations of level-1 operations (hence the _f_). These kernels are important when optimized level-2 operations are desired.
+Level-1f operations implement various fused combinations of level-1 operations (hence the _f_).
+**Note**: Each level-1f operation has a corresponding level-1f kernel through which it is primarily implemented.
+
+Level-1f kernels are employed when optimizing level-2 operations.
 
 
 ---
@@ -1157,6 +1160,7 @@ where `A` is an _m x m_ triangular matrix stored in the lower or upper triangle 
 ## Level-3 operations
 
 Level-3 operations perform various level-3 BLAS-like operations.
+**Note**: Each All level-3 operations are implemented through a handful of level-3 micro-kernels. Please see the [Kernels wiki](KernelsHowTo) for more details.
 
 
 ---
