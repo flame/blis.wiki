@@ -11,6 +11,8 @@ Presently, BLIS supports several groups of operations:
     * [addd](BLISAPIQuickReference#addd), [axpyd](BLISAPIQuickReference#axpyd), [copyd](BLISAPIQuickReference#copyd), [invertd](BLISAPIQuickReference#invertd), [scald](BLISAPIQuickReference#scald), [scal2d](BLISAPIQuickReference#scal2d), [setd](BLISAPIQuickReference#setd), [setid](BLISAPIQuickReference#setid), [subd](BLISAPIQuickReference#subd)
   * **[Level-1m](BLISAPIQuickReference#level-1m-operations)**: Element-wise operations on matrices:
     * [addm](BLISAPIQuickReference#addm), [axpym](BLISAPIQuickReference#axpym), [copym](BLISAPIQuickReference#copym), [scalm](BLISAPIQuickReference#scalm), [scal2m](BLISAPIQuickReference#scal2m), [setm](BLISAPIQuickReference#setm), [subm](BLISAPIQuickReference#subm)
+  * **[Level-1f](BLISAPIQuickReference#level-1f-operations)**: Fused level-1v operations (on multiple vectors):
+    * [axpy2v](BLISAPIQuickReference#axpy2v), [dotaxpyv](BLISAPIQuickReference#dotaxpyv), [axpyf](BLISAPIQuickReference#axpyf), [dotxf](BLISAPIQuickReference#dotxf), [dotxaxpyf](BLISAPIQuickReference#dotxaxpyf)
   * **[Level-2](BLISAPIQuickReference#level-2-operations)**: Operations with one matrix and (at least) one vector operand:
     * [gemv](BLISAPIQuickReference#gemv), [ger](BLISAPIQuickReference#ger), [hemv](BLISAPIQuickReference#hemv), [her](BLISAPIQuickReference#her), [her2](BLISAPIQuickReference#her2), [symv](BLISAPIQuickReference#symv), [syr](BLISAPIQuickReference#syr), [syr2](BLISAPIQuickReference#syr2), [trmv](BLISAPIQuickReference#trmv), [trsv](BLISAPIQuickReference#trsv)
   * **[Level-3](BLISAPIQuickReference#level-3-operations)**: Operations with matrices that are multiplication-like:
