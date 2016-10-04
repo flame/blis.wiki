@@ -113,6 +113,16 @@ Notes for interpreting function descriptions:
 ---
 
 
+## Operation index
+
+[Level-1v](level-1v-operations)
+  * [addv](level-1v-operations#addv)
+  * [amaxv](level-1v-operations#amaxv)
+  * [axpyv](level-1v-operations#axpyv)
+
+---
+
+
 ## Level-1v operations
 
 Level-1v operations perform various level-1 BLAS-like operations on vectors (hence the _v_).
