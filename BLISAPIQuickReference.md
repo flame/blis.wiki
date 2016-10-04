@@ -140,6 +140,22 @@ where `y` and `x` are vectors of length _m_.
 
 ---
 
+#### amaxv
+```c
+void bli_?amaxv
+     (
+       dim_t   n,
+       ctype*  x, inc_t incx,
+       dim_t*  index,
+       cntx_t* cntx
+     );
+```
+Find the element of vector `x` which contains the maximum absolute value. The index of the element found is stored to `index`.
+
+**Note:** This function attempts to mimic the algorithm for finding the element with the maximum absolute value in the netlib BLAS routines `i?amax()`.
+
+---
+
 #### axpyv
 ```c
 void bli_?axpyv
@@ -1336,23 +1352,6 @@ if `sidea` is `BLIS_RIGHT`, where `X` and `B` are an _m x n_ matrices and `A` is
 
 ---
 
-#### amaxv
-```c
-void bli_?amaxv
-     (
-       dim_t   n,
-       ctype*  x, inc_t incx,
-       itype*  index,
-       cntx_t* cntx
-     );
-```
-Find the element of vector `x` which contains the maximum absolute value. The index of the element found is stored to `index`.
-(This function mimics the netlib LAPACK routines `i?amax()`.)
-
-**Note:** This function attempts to mimic the algorithm for computing the maximum absolute value in the netlib BLAS routines `i?amax()`.
-
----
-
 #### asumv
 ```c
 void bli_?asumv
@@ -1365,6 +1364,7 @@ void bli_?asumv
 ```
 Compute the su of the absolute values of the fundamental elements of vector `x`. The resulting sum is stored to `asum`.
 
+**Note:** The floating-point type of `asum` is always the real projection of the floating-point type of `x`.
 **Note:** This function attempts to mimic the algorithm for computing the absolute vector sum in the netlib BLAS routines `*asum()`.
 
 ---
