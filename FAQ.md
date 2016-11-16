@@ -21,6 +21,7 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [What about CBLAS?](FAQ#what-about-cblas)
   * [Can I call the native BLIS API from Fortran-77/90/95/2000/C++/Python?](FAQ#can-i-call-the-native-blis-api-from-fortran-7790952000cpython)
   * [Does BLIS support multithreading?](FAQ#does-blis-support-multithreading)
+  * [Does BLIS support NUMA environments?](FAQ#does-blis-support-numa-environments)
   * [Does BLIS work with GPUs?](FAQ#does-blis-work-with-gpus)
   * [Have you tested BLIS on modern architectures?](FAQ#have-you-tested-blis-on-modern-architectures)
   * [Does BLIS work on (some architecture)?](FAQ#does-blis-work-on-some-architecture)
@@ -132,19 +133,17 @@ Yes! BLIS supports multithreading (via OpenMP or POSIX threads) for all of its l
 
 BLIS can also very easily be made thread-safe so that you can call BLIS from threads within a multithreaded library or application. For more information on making BLIS thread-safe, see the "Multithreading" subsection of the [bli\_config.h](ConfigurationHowTo#bli_configh) header file section in the [BLIS Configuration guide](ConfigurationHowTo).
 
+### Does BLIS support NUMA environments?
+
+No. We have integrated some early foundational support for NUMA *development*, but currently BLIS will execute sub-optimally on NUMA systems. If you are interested in adapting BLIS to a NUMA architecture, please contact us via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
+
 ### Does BLIS work with GPUs?
 
 BLIS does not currently support graphical processing units (GPUs).
 
 ### Have you tested BLIS on modern architectures?
 
-Yes. For example, a high performance BLIS implementation of `dgemm()` has been
-developed for both the Intel Xeon Phi and IBM Blue Gene/Q, and experimental
-multicore implementations on both architectures exhibit impressive scalability
-(utilizing 240 hardware threads across 60 cores of the Xeon Phi, and 64 threads
-across 16 cores of the Blue Gene/Q). Please see the latest draft of our second ACM
-TOMS journal paper, ["The BLIS Framework: Experiments in
-Portability"](https://github.com/flame/blis#citations), for a study on how BLIS ported to numerous conventional, low-power, and many-core architectures.
+Yes. For example, a high performance BLIS implementation of `dgemm()` has been developed for both the Intel Xeon Phi and IBM Blue Gene/Q, and experimental multicore implementations on both architectures exhibit impressive scalability (utilizing 240 hardware threads across 60 cores of the Xeon Phi, and 64 threads across 16 cores of the Blue Gene/Q). Please see the latest draft of our second ACM TOMS journal paper, ["The BLIS Framework: Experiments in Portability"](https://github.com/flame/blis#citations), for a study on how BLIS ported to numerous conventional, low-power, and many-core architectures.
 
 ### Does BLIS work on _(some architecture)_?
 
@@ -152,10 +151,7 @@ Please see the [BLIS Hardware Support](HardwareSupport) wiki for a full list of 
 
 ### What about distributed-memory parallelism?
 
-No. BLIS is a framework for sequential and shared-memory/multicore implementations
-of BLAS-like operations. If you need distributed-memory dense linear algebra
-implementations, we recommend the [Elemental](http://libelemental.org/)
-library.
+No. BLIS is a framework for sequential and shared-memory/multicore implementations of BLAS-like operations. If you need distributed-memory dense linear algebra implementations, we recommend the [Elemental](http://libelemental.org/) library.
 
 ### Can I build BLIS on Windows / Mac OS X?
 
