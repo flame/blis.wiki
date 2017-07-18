@@ -34,7 +34,7 @@ The simplest way to enable multithreading in BLIS is to simply set the total num
   $ export BLIS_NUM_THREADS=16
   $ ./my_blis_program
 ```
-This causes BLIS to automatically determine a reasonable threading strategy based on what is known about your architecture.
+This causes BLIS to automatically determine a reasonable threading strategy based on what is known about your architecture. If `BLIS_NUM_THREADS` is not set, then BLIS also looks at the value of `OMP_NUM_THREADS`, if set. If neither variable is set, the default number of threads is 1.
  
 Alternatively, you can also set (or change) the value of `BLIS_NUM_THREADS` at run-time:
 ```
