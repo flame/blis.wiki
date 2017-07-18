@@ -24,11 +24,28 @@ For more complete and up-to-date information on the `--enable-threading` option,
 
 ## Specifying multithreading
 
-### Basics
+There are two broad ways to specify multithreading in BLIS: the "automatic way" or the "manual way".
 
-The below chart describes those loops. Right now the only way to control the amount of parallelism is with environment variables, but we hope to add a nice threading API in the future. The total number of threads is equal to the product of the number of threads used for each loop.
+### The automatic way
 
-Note: Parallelization of the 4th loop is not currently enabled because each iteration of the loop updates the same part of the matrix C. Thus to parallelize it requires either a reduction or mutex locks when updating C.
+The simplest way to enable multithreading in BLIS is to simply set the total number of threads you wish BLIS to employ in its parallelization. This total number of threads is captured by the `BLIS_NUM_THREADS` environment variable. You can set this variable prior to executing your BLIS-linked executable:
+
+```
+  $ export BLIS_NUM_THREADS=16
+  $ ./my_blis_program
+```
+This causes BLIS to automatically determine a reasonable threading strategy based on what is known about your architecture.
+ 
+Alternatively, you can also set (or change) the value of `BLIS_NUM_THREADS` at run-time:
+```
+  bli_thread_set_num_threads( 8 );
+```
+
+### The manual way
+
+The "manual way" of specifying parallelism in BLIS involves specifying which loops within the matrix multiplication algorithm to parallelize, and the degree of parallelism to be obtained from those loops.
+
+The below chart describes the five loops used in BLIS's matrix multiplication operations. 
 
 | Loop around micro-kernel | Environment variable | Direction | Notes       |
 |:-------------------------|:---------------------|:----------|:------------|
@@ -38,11 +55,11 @@ Note: Parallelization of the 4th loop is not currently enabled because each iter
 | 2nd loop                 | `BLIS_JR_NT`         | `n`       |             |
 | 1st loop                 | `BLIS_IR_NT`         | `m`       |             |
 
+Note: Parallelization of the 4th loop is not currently enabled because each iteration of the loop updates the same part of the matrix C. Thus to parallelize it requires either a reduction or mutex locks when updating C.
+
 Parallelization in BLIS is hierarchical. So if we parallelize multiple loops, the total number of threads will be the product of the amount of parallelism for each loop. Thus the total number of threads used is `BLIS_IR_NT * BLIS_JR_NT * BLIS_IC_NT * BLIS_JC_NT`.
 
-In general, the way to choose how to set these environment variables is as follows:
-The amount of parallelism from the M and N dimensions should be roughly the same.
-Thus `BLIS_IR_NT * BLIS_IC_NT` should be roughly equal to `BLIS_JR_NT * BLIS_JC_NT`.
+In general, the way to choose how to set these environment variables is as follows: The amount of parallelism from the M and N dimensions should be roughly the same. Thus `BLIS_IR_NT * BLIS_IC_NT` should be roughly equal to `BLIS_JR_NT * BLIS_JC_NT`.
 
 Next, which combinations of loops to parallelize depends on which caches are shared. Here are some of the more common scenarios:
  * When compute resources have private L3 caches (example: multi-socket systems), try parallelizing  the `JC` loop. This means threads (or thread groups) will pack and compute with different row panels from matrix B.
