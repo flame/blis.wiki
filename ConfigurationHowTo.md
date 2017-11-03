@@ -1,10 +1,39 @@
 ## Introduction
 
+**NOTE: This wiki is currently being rewritten. Please excuse the inconsistent/incomplete state. -FGVZ**
+
 This wiki describes how to create, edit, and manage BLIS framework configurations. The target audience is primarily BLIS developers who write (or tinker with) BLIS kernels.
 
-The [wiki](BuildSystem) for the BLIS build system introduces the concept of a BLIS [configuration](BuildSystem#Step_1:_Choose_a_framework_configuration). To reiterate, a BLIS configuration (or, "a configuration" for short) generally consists of:
+The [wiki](BuildSystem) for the BLIS build system introduces the concept of a BLIS [configuration](BuildSystem#Step_1:_Choose_a_framework_configuration). There are actually two types of configurations: sub-configuration and configuration families.
 
-  * two key header files with important definitions: `bli_config.h` and `bli_kernel.h`
+A _sub-configuration_ encapsulates all of the information needed to build BLIS for a particular microarchitecture. For example, the `haswell` configuration allows a user or developer to build a BLIS library that targets the Intel Haswell hardware. Such a sub-configuration typically includes optimized kernels as well as the corresponding cache and register blocksizes that allow those kernels to work well on the target hardware.
+
+A _configuration family_ simply specifies a collection of sub-configurations. For example, the `intel64` configuration allows a user or developer to build a BLIS library that includes several configurations, and hence supports multiple microarchitectures simultaneously. The appropriate configuration information (e.g. kernels and blocksizes) will be selected via some hardware detection heuristic (e.g. CPUID) at runtime. (Please be aware that as of this writing, support for configuration families is new. Please bear with us as we iron out any remaining kinks in the feature.)
+
+## Sub-configurations ##
+
+A sub-configuration is represented by a sub-directory of the `config` directory in the top-level of the BLIS distribution:
+```
+$ ls config
+amd64      cortexa15  excavator  intel64  old         power7       template
+bgq        cortexa57  generic    knc      penryn      sandybridge  zen
+bulldozer  cortexa9   haswell    knl      piledriver  steamroller
+```
+Let's inspect the `haswell` configuration as an example:
+```
+$ ls config/haswell
+bli_cntx_init_haswell.c  bli_family_haswell.h  make_defs.mk
+```
+A sub-configuration usually contains just three files:
+  * `bli_cntx_init_haswell.c`. This file contains the initialization function for a context targeting the hardware in question, in this case, Intel Haswell. The context, or `cntx_t` object, in BLIS encapsulates all of the hardware-specific information, including kernel function pointers and cache and register blocksizes, necessary to support all of the main computational operations in BLIS.
+  * `bli_family_haswell.h`. This header file is `#include`d only when the configuration in question, in this case `haswell`, was the target to `./configure`. This is where you would specify certain global parameters and settings. For example, if you wanted to specify custom implementations of `malloc()` and `free()`, this is where you would specify them. The file is oftentimes empty. (In the case of configuration families, the definitions in this file apply to the _entire_ build, and not any specific sub-configuration.) but for consistency, we support them for all configuration targets, whether they be singleton sub-configurations or configuration families.
+
+
+
+***
+
+
+two key header files with important definitions: `bli_config.h` and `bli_kernel.h`
   * a file containing makefile definitions, such as your choice of compiler and compiler flags: `make_defs.mk`
   * optimized kernels, usually specified via a symbolic link to a subdirectory of the top-level `kernels` directory, though the kernel source may, if desired, exist in an actual subdirectory within the configuration directory.
 
@@ -18,6 +47,12 @@ The configuration files live inside a subdirectory of the top-level `config` dir
 ```
 
 Different configurations were authored by different developers. To look up who contributed each BLIS configuration (and/or its associated kernels) please see the `CREDITS` file in the top-level directory. You may contact these and other developers via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list. Although you may also contact these individuals directly if you have their contact info, we encourage you to use the mailing list to foster discussion and keep everyone in the loop.
+
+## Configuration families ##
+
+
+
+
 
 ## Creating a framework configuration
 
@@ -371,3 +406,4 @@ Due to the way the BLIS framework handles header files, **any** change to **any*
 ### Still have questions?
 
 If you have further questions about BLIS configurations, please do not hesitate to contact the BLIS developer community. To do so, simply join and post to the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
+***
