@@ -25,10 +25,17 @@ $ ls config/haswell
 bli_cntx_init_haswell.c  bli_family_haswell.h  make_defs.mk
 ```
 A sub-configuration usually contains just three files:
-  * `bli_cntx_init_haswell.c`. This file contains the initialization function for a context targeting the hardware in question, in this case, Intel Haswell. The context, or `cntx_t` object, in BLIS encapsulates all of the hardware-specific information, including kernel function pointers and cache and register blocksizes, necessary to support all of the main computational operations in BLIS.
-  * `bli_family_haswell.h`. This header file is `#include`d only when the configuration in question, in this case `haswell`, was the target to `./configure`. This is where you would specify certain global parameters and settings. For example, if you wanted to specify custom implementations of `malloc()` and `free()`, this is where you would specify them. The file is oftentimes empty. (In the case of configuration families, the definitions in this file apply to the _entire_ build, and not any specific sub-configuration.) but for consistency, we support them for all configuration targets, whether they be singleton sub-configurations or configuration families.
+  * `bli_cntx_init_haswell.c`. This file contains the initialization function for a context targeting the hardware in question, in this case, Intel Haswell. A context, or `cntx_t` object, in BLIS encapsulates all of the hardware-specific information, including kernel function pointers and cache and register blocksizes, necessary to support all of the main computational operations in BLIS. The initialization function inside this file should be named the same as the filename (excluding `.c` suffix), which should begin with prefix `bli_cntx_init_` and end with the (lowercase) name of the sub-configuration. The context initialization function (in this case, `bli_cntx_init_haswell()`) is used internally by BLIS when setting up the global kernel structure--a mechanism for managing and supporting multiple microarchitectures simultaneously, so that the choice of which context to use can be deferred until the computational operation has begun execution. 
+  * `bli_family_haswell.h`. This header file is `#included` only when the configuration in question, in this case `haswell`, was the target to `./configure`. This is where you would specify certain global parameters and settings. For example, if you wanted to specify custom implementations of `malloc()` and `free()`, this is where you would specify them. The file is oftentimes empty. (In the case of configuration families, the definitions in this file apply to the _entire_ build, and not any specific sub-configuration.) but for consistency, we support them for all configuration targets, whether they be singleton sub-configurations or configuration families.
+  * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags to use during compilation. It also reaffirms the name of the configuration. (If the name defined in this file does not match the name of the directory in which it is stored, `make` will output an error when executing the top-level Makefile.)
 
+Providing these three components constitutes a complete sub-configuration.
 
+### Specifying kernels ###
+
+As mentioned above, the kernels used by a sub-configuration are specified in the `bli_cntx_init_` function.
+
+## Configuration families ##
 
 ***
 
@@ -47,12 +54,6 @@ The configuration files live inside a subdirectory of the top-level `config` dir
 ```
 
 Different configurations were authored by different developers. To look up who contributed each BLIS configuration (and/or its associated kernels) please see the `CREDITS` file in the top-level directory. You may contact these and other developers via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list. Although you may also contact these individuals directly if you have their contact info, we encourage you to use the mailing list to foster discussion and keep everyone in the loop.
-
-## Configuration families ##
-
-
-
-
 
 ## Creating a framework configuration
 
