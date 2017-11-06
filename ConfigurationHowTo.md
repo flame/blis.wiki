@@ -27,7 +27,7 @@ bli_cntx_init_haswell.c  bli_family_haswell.h  make_defs.mk
 A sub-configuration usually contains just three files:
   * `bli_cntx_init_haswell.c`. This file contains the initialization function for a context targeting the hardware in question, in this case, Intel Haswell. A context, or `cntx_t` object, in BLIS encapsulates all of the hardware-specific information, including kernel function pointers and cache and register blocksizes, necessary to support all of the main computational operations in BLIS. The initialization function inside this file should be named the same as the filename (excluding `.c` suffix), which should begin with prefix `bli_cntx_init_` and end with the (lowercase) name of the sub-configuration. The context initialization function (in this case, `bli_cntx_init_haswell()`) is used internally by BLIS when setting up the global kernel structure--a mechanism for managing and supporting multiple microarchitectures simultaneously, so that the choice of which context to use can be deferred until the computational operation has begun execution. 
   * `bli_family_haswell.h`. This header file is `#included` only when the configuration in question, in this case `haswell`, was the target to `./configure`. This is where you would specify certain global parameters and settings. For example, if you wanted to specify custom implementations of `malloc()` and `free()`, this is where you would specify them. The file is oftentimes empty. (In the case of configuration families, the definitions in this file apply to the _entire_ build, and not any specific sub-configuration.) but for consistency, we support them for all configuration targets, whether they be singleton sub-configurations or configuration families.
-  * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags to use during compilation. It also reaffirms the name of the configuration. (If the name defined in this file does not match the name of the directory in which it is stored, `make` will output an error when executing the top-level Makefile.)
+  * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags to use during compilation. It also reaffirms the name of the configuration. 
 
 Providing these three components constitutes a complete sub-configuration. A more detailed walkthrough of each file will follow.
 
@@ -193,7 +193,74 @@ The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating
 
 ### make_defs.mk ###
 
+The `make_defs.mk` file primarily contains compiler and compiler flag definitions used by `make` when building a BLIS library. 
 
+The format of the file is mostly self-explanatory. However, we will expound on the contents here, using the `make_defs.mk` file for the `haswell` configuration as an example:
+```
+# Declare the name of the current configuration and add it to the
+# running list of configurations included by common.mk.
+THIS_CONFIG    := haswell
+
+#
+# --- Determine the C compiler and related flags ---
+#
+
+ifeq ($(CC),)
+CC             := gcc
+CC_VENDOR      := gcc
+endif
+
+CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L
+CMISCFLAGS     := -std=c99 -m64
+CPICFLAGS      := -fPIC
+CWARNFLAGS     := -Wall -Wno-unused-function -Wfatal-errors
+
+ifneq ($(DEBUG_TYPE),off)
+CDBGFLAGS      := -g
+endif
+
+ifeq ($(DEBUG_TYPE),noopt)
+COPTFLAGS      := -O0
+else
+COPTFLAGS      := -O3
+endif
+
+CKOPTFLAGS     := $(COPTFLAGS)
+
+ifeq ($(CC_VENDOR),gcc)
+CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
+else
+ifeq ($(CC_VENDOR),icc)
+CVECFLAGS      := -xCORE-AVX2
+else
+ifeq ($(CC_VENDOR),clang)
+CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
+else
+$(error gcc, icc, or clang is required for this configuration.)
+endif
+endif
+endif
+
+# Store all of the variables here to new variables containing the
+# configuration name.
+$(eval $(call store-make-defs,$(THIS_CONFIG)))
+```
+The first statement reaffirms the name of the configuration. The `THIS_CONFIG` variable is used later to attach the configuration name as a suffix to the remaining variables so that they can be recalled later from the main Makefile after potentially loading several `make_defs.mk` files' worth of compiler information. (Notice that without this variable renaming, the values would collide whenever building a multi-configuration library.)
+
+Next, we set the values of `CC` and `CC_VENDOR`. The former is the name (or path) to the actual compiler executable to use during compilation. The latter is the compiler family. Currently, BLIS generally supports three compiler families: `gcc`, `clang`, and `icc`. `CC_VENDOR` is used when conditionally setting various variables based on the type of flags available--flags that might not vary across different versions or installations of the same compiler (e.g. `gcc-4.9` vs `gcc-5.0`, or `gcc` vs `/usr/local/bin/gcc`), but may vary across compiler families (e.g. `gcc` vs. `icc`). If the compiler you wish to use is in your `PATH` environment variable, `CC` and `CC_VENDOR` will usually contain the same value.
+
+Next, we set flags for the C preprocessor (`CPPROCFLAGS`), miscellaneous flags (`CMISCFLAGS`), position independent code flags (`CPICFLAGS`), and warning flags (`CWARNFLAGS`). These flags are usually recognized across compiler families.
+
+Next, we conditionally set the debugging flags (`CDBGFLAGS`). Usually this variable is simply `-g`. It only receives this value if debugging was enabled at configure-time.
+
+We conditionally set optimization flags in `COPTFLAGS`. The first assignment corresponds to configuring with optimization disabled at configure-time, while the second assignment executes when optimization is enabled.
+
+Next, we unconditionally `CKOPTFLAGS`, which are the optimization flags used when compiling kernels. We set `CKOPTFLAGS` to the same value as `COPTFLAGS`, but if the kernel developer needs different optimization flags to be applied when compiling kernel source code, `CKOPTFLAGS` should be set accordingly.
+
+
+
+
+(If the name defined in this file does not match the name of the directory in which it is stored, `make` will output an error when executing the top-level Makefile.)
 
 
 ## Configuration families ##
