@@ -29,9 +29,9 @@ A sub-configuration usually contains just three files:
   * `bli_family_haswell.h`. This header file is `#included` only when the configuration in question, in this case `haswell`, was the target to `./configure`. This is where you would specify certain global parameters and settings. For example, if you wanted to specify custom implementations of `malloc()` and `free()`, this is where you would specify them. The file is oftentimes empty. (In the case of configuration families, the definitions in this file apply to the _entire_ build, and not any specific sub-configuration.) but for consistency, we support them for all configuration targets, whether they be singleton sub-configurations or configuration families.
   * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags to use during compilation. It also reaffirms the name of the configuration. (If the name defined in this file does not match the name of the directory in which it is stored, `make` will output an error when executing the top-level Makefile.)
 
-Providing these three components constitutes a complete sub-configuration.
+Providing these three components constitutes a complete sub-configuration. A more detailed walkthrough of each file will follow.
 
-### Specifying kernels ###
+### bli_cntx_init_*.c ###
 
 As mentioned above, the kernels used by a sub-configuration are specified in the `bli_cntx_init_` function. This function is flexible in that the context is typically initialized with a set of "reference" kernels. Then, the kernel developer overwrites the fields in the context that correspond to kernels that have optimized counterparts that should be used instead.
 
@@ -128,7 +128,29 @@ fooarch: fooarch/fooarch/bararch
 ```
 Interpreting the line left-to-right: the `fooarch` configuration family contains only itself, `fooarch`, but must be able to refer to kernels from its own kernel set (`fooarch`) as well as kernels belonging to the `bararch` kernel set.
 
+### bli_family_*.h ###
 
+This file is conditionally `#included` only for the configuration family targeted at configure-time. For example, if you run `./configure haswell`, `bli_family_haswell.h` will be `#included`, and if you run `./configure intel64`, `bli_family_intel64.h` will be `#included`. The header file is `#included` by [frame/include/bli_arch_config.h](https://github.com/flame/blis/blob/master/frame/include/bli_arch_config.h). (NOTE: This file needs to be updated when adding support for new configurations.)
+
+This header file is oftentimes empty. This is because the parameters specified here usually work fine with their default values. However, there may be some configurations for which a kernel developer will wish to adjust some of these parameters. A description of these parameters follows.
+
+_**Memory allocation functions.**_ BLIS allows the developer to customize the functions called for memory allocation for three different categories of memory: user, pool, and internal. The functions for user allocation are called any time the creation of a BLIS matrix or vector `obj_t` requires that a matrix buffer be allocated, such as via `bli_obj_create()`. The functions for pool allocation are called only when allocating/freeing blocks to the memory pools used to manage packed matrix buffers. The function for internal allocation are called by BLIS when allocating internal data structures, such as control trees. By default, the three pairs of parameters are defined via preprocessor macros as follows:
+```
+#define BLIS_MALLOC_USER   malloc
+#define BLIS_FREE_USER     free
+
+#define BLIS_MALLOC_POOL   malloc
+#define BLIS_FREE_POOL     free
+
+#define BLIS_MALLOC_INTL   malloc
+#define BLIS_FREE_INTL     free
+```
+Any substitute for `malloc()` and `free()` defined by customizing these parameters must use the same function prototypes as the original functions. Namely:
+```
+void* malloc( size_t size );
+void  free( void* p );
+```
+Furthermore, if a header file needs to be included, such as "my_malloc.h", it should be #included within the `bli_family_*.h` file (before `#defining` any of the `BLIS_MALLOC_` and `BLIS_FREE_` macros).
 
 
 
