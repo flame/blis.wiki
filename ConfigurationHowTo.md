@@ -201,10 +201,6 @@ The format of the file is mostly self-explanatory. However, we will expound on t
 # running list of configurations included by common.mk.
 THIS_CONFIG    := haswell
 
-#
-# --- Determine the C compiler and related flags ---
-#
-
 ifeq ($(CC),)
 CC             := gcc
 CC_VENDOR      := gcc
@@ -245,7 +241,7 @@ endif
 # configuration name.
 $(eval $(call store-make-defs,$(THIS_CONFIG)))
 ```
-The first statement reaffirms the name of the configuration. The `THIS_CONFIG` variable is used later to attach the configuration name as a suffix to the remaining variables so that they can be recalled later from the main Makefile after potentially loading several `make_defs.mk` files' worth of compiler information. (Notice that without this variable renaming, the values would collide whenever building a multi-configuration library.)
+The first statement reaffirms the name of the configuration. The `THIS_CONFIG` variable is used later to attach the configuration name as a suffix to the remaining variables so that they can co-exist with variables read from other `make_defs.mk` files during multi-configuration builds. Note that if the configuration name defined here does not match the name of the directory in which `make_defs.mk` is stored, `make` will output an error when executing the top-level Makefile.
 
 Next, we set the values of `CC` and `CC_VENDOR`. The former is the name (or path) to the actual compiler executable to use during compilation. The latter is the compiler family. Currently, BLIS generally supports three compiler families: `gcc`, `clang`, and `icc`. `CC_VENDOR` is used when conditionally setting various variables based on the type of flags available--flags that might not vary across different versions or installations of the same compiler (e.g. `gcc-4.9` vs `gcc-5.0`, or `gcc` vs `/usr/local/bin/gcc`), but may vary across compiler families (e.g. `gcc` vs. `icc`). If the compiler you wish to use is in your `PATH` environment variable, `CC` and `CC_VENDOR` will usually contain the same value.
 
@@ -257,10 +253,12 @@ We conditionally set optimization flags in `COPTFLAGS`. The first assignment cor
 
 Next, we unconditionally `CKOPTFLAGS`, which are the optimization flags used when compiling kernels. We set `CKOPTFLAGS` to the same value as `COPTFLAGS`, but if the kernel developer needs different optimization flags to be applied when compiling kernel source code, `CKOPTFLAGS` should be set accordingly.
 
+The second-to-last block sets the `CVECFLAGS`, which contains compiler flags relating to use of vector instructions. These often differ among compiler families, especially between `icc` and `gcc`/`clang`.
+
+Finally, the last statement commits the variables defined in the file to "storage". That is, they are copied to variable names that contain `THIS_CONFIG` as a suffix. This allows the variables for one configuration to co-exist with variables of another configuration.
 
 
 
-(If the name defined in this file does not match the name of the directory in which it is stored, `make` will output an error when executing the top-level Makefile.)
 
 
 ## Configuration families ##
