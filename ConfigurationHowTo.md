@@ -10,6 +10,8 @@ A _sub-configuration_ encapsulates all of the information needed to build BLIS f
 
 A _configuration family_ simply specifies a collection of sub-configurations. For example, the `intel64` configuration allows a user or developer to build a BLIS library that includes several configurations, and hence supports multiple microarchitectures simultaneously. The appropriate configuration information (e.g. kernels and blocksizes) will be selected via some hardware detection heuristic (e.g. CPUID) at runtime. (Please be aware that as of this writing, support for configuration families is new. Please bear with us as we iron out any remaining kinks in the feature.)
 
+Both of these configuration types are organized as directories of files, and then "registered" into a configuration registry file named `config_registry` in the top-level directory.
+
 ## Sub-configurations
 
 A sub-configuration is represented by a sub-directory of the `config` directory in the top-level of the BLIS distribution:
@@ -258,10 +260,36 @@ _**Vectorization flags.**_ The second-to-last block sets the `CVECFLAGS`, which 
 _**Variable storage/renaming.**_ Finally, the last statement commits the variables defined in the file to "storage". That is, they are copied to variable names that contain `THIS_CONFIG` as a suffix. This allows the variables for one configuration to co-exist with variables of another configuration.
 
 
-
-
-
 ## Configuration families
+
+A configuration family is represented similarly to that of a sub-configuration: a sub-directory of the `config` directory. Additionally, there are two types of families: singleton families and umbrella families.
+
+A singleton family simply refers to a sub-configuration. Every sub-configuration is a valid configuration family, and therefore every sub-configuration is a valid configuration target. (The `configure` script only targets configuration families.)
+
+An umbrella family is the more interesting type of configuration family. These families are defined as collections of architecturally related sub-configurations. (Also, an umbrella family is always named something different than its constituent sub-configurations.) BLIS provides a mechanism to define umbrella families so that users and developers can build a single instance of BLIS that supports multiple configurations, where some heuristic is used at runtime to choose among the configurations. For example, you may wish to deploy a BLIS library on a storage device that is shared among several computers, each of which is based on a different x86_64 microarchitecture.
+
+For simplicity, throughout the remainder of this document we will refer to "umbrella families" as simply "families" while continuing to refer to "singleton families" as such. To the extent that any ambiguity may remain, context should clarify which type of family is germane to the discussion.
+
+Let's inspect the `amd64` configuration family as an example:
+```
+$ ls config/amd64
+bli_family_amd64.h  make_defs.mk
+```
+A configuration family contains a subset of the files contained within a sub-configuration:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ***
 ***
