@@ -112,6 +112,8 @@ The first function call, `bli_cntx_init_fooarch_ref()`, initializes the context 
 
 The second function call is to a variable argument function, `bli_cntx_set_l3_nat_ukrs()`, which updates `cntx` with five optimized double-precision complex level-3 micro-kernels. The first argument encodes the number of individual kernels being registered into the context. Every subsequent line, except for the last line, is associated with the registration of a single kernel, and each of these lines is independent of one another and can occur in any order, provided that the kernel parameters of each line occur in the same order--kernel ID, followed by datatype, followed by function name, followed by storage preference boolean (i.e., whether the micro-kernel prefers row storage). The last argument of the function call is the address of the context being updated, `cntx`. Notice that we are registering micro-kernels written for another type of hardware, `bararch`, because in our hypothetical universe `bararch` is very similar to `fooarch` and so we recycle the code between the two configurations. After the function returns, the context contains pointers to optimized double-precision complex micro-kernels. Note that the context will still contain reference micro-kernels for single-precision real and complex, and double-precision real computation, as those kernels were not updated. 
 
+_Note:_ Currently, BLIS only allows the kernel developer to signal a preference (row or column) for `gemm` micro-kernels. The preference of the `gemmtrsm` and `trsm` micro-kernels can (and must) be set, but are ignored by the framework during execution.
+
 The third function call is to another variable argument function, `bli_cntx_set_l1f_kers`. This function works very similar to `bli_cntx_set_l3_nat_ukrs()`, except that it expects a different set of kernel IDs (because now we are registering level-1f kernels) and it does not take a storage preference boolean. After this function returns, `cntx` contains function pointers to optimized double-precision real level-1f kernels. These kernels are written for `fooarch` specifically.
 
 The fourth function call is to `bli_cntx_set_l1v_kers()`, which operates similarly to the `bli_cntx_set_l1f_kers()`, except here we are registering level-1v kernels. After the function returns, most kernels will continue to point to reference code, except double-precision real instances of `axpyv` and `dotv`.
@@ -500,61 +502,6 @@ Most developers leave these definitions undefined; the only exception would perh
 
 
 ### `make_defs.mk`
-
-This file contains general `make` definitions. To specify things such as your C compiler and which compiler options it should use when compiling BLIS, edit this file.
-
-The format of the file is mostly self-explanatory. However, we will expound on some of the contents here, using the `make_defs.mk` file for the `haswell` configuration as an example:
-```
-# --- Determine the C compiler and related flags --- 
-ifeq ($(CC),)
-CC             := gcc 
-CC_VENDOR      := gcc 
-endif
- 
-# Enable IEEE Standard 1003.1-2004 (POSIX.1d). 
-# NOTE: This is needed to enable posix_memalign().
-CPPROCFLAGS    := -D_POSIX_C_SOURCE=200112L
-CMISCFLAGS     := -std=c99 -m64
-CPICFLAGS      := -fPIC
-CWARNFLAGS     := -Wall
- 
-ifneq ($(DEBUG_TYPE),off)
-CDBGFLAGS      := -g
-endif
- 
-ifeq ($(DEBUG_TYPE),noopt)
-COPTFLAGS      := -O0 
-else
-COPTFLAGS      := -O3 
-endif
- 
-CKOPTFLAGS     := $(COPTFLAGS)
- 
-ifeq ($(CC_VENDOR),gcc)
-CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
-else
-ifeq ($(CC_VENDOR),icc)
-CVECFLAGS      := -xCORE-AVX2
-else
-ifeq ($(CC_VENDOR),clang)
-CVECFLAGS      := -mavx2 -mfma -mfpmath=sse -march=core-avx2
-else
-$(error gcc, icc, or clang is required for this configuration.)
-endif
-endif
-endif
-```
-_**Compiler definitions.**_ `CC` defines the name (or path) of the actual compiler to use, while `CC_VENDOR` should identify the compiler family, such as `gcc`, `icc`, or `clang`. This allows the same `make_defs.mk` file to choose different sets of compiler flags depending on the family to which the compiler belongs.
-
-_**Basic compiler flags.**_ The variables `CPPROCFLAGS` and `CWARNFLAGS` should be assigned to C preprocessor flags and compiler warning flags, respectively, while `CPICFLAGS` should be assigned flags to enable position independent code (shared library) flags. Finally, `CMISCFLAGS` may be assigned any miscellaneous flags that do not neatly fit into any other category, such as language flags (BLIS requires at least partial compliance with C99) and 32-/64-bit flags.
-
-_**Debugging flags.**_ The `CDBGFLAGS` variable should be assigned flags needed to insert debugging symbols into the object code emitted by the compiler. Typically, this amounts to no more than the `-g` flag, but some compilers or situations may call for different (or additional) flags. This variable should be set conditionally, only if `$(DEBUG_TYPE)`, which is set the by `configure` script, is not equal to `noopt`.
-
-_**Optimization flags.**_ The `COPTFLAGS` variable should be assigned any flags relating to compiler optimization. Usually this takes the form of `-O2` or `-O3`, but more specific optimization flags may be included as well, such as `-fomit-frame-pointer`. Note that `COPTFLAGS` should be conditionally assigned based on the value of `$(DEBUG_TYPE)`. A separate `CKOPTFLAGS` variable tracks optimizations flags used when compiling kernels (more specifically, any source code files contained within any directories containing the substring `kernels`).
-
-_**Vectorization flags.**_ The `CVECFLAGS` variable should be assigned any flags that must be given to the compiler in order to enable use of vector instruction set needed or assumed by the kernel source code. Also, if you wish to enable automatic use of certain instruction sets (e.g. `-mfpmath=sse` for many Intel architectures), this is where you should set those flags. Also note that `CVECFLAGS` should be set conditionally, based on the compiler family indicated by `$(CC_VENDOR)`.
-
-_**Archiver/linker.**_ The variable $(AR) should be set to the name (or path) of the archiver to use to create static archives, while $(ARFLAGS) should contain the options passed to $(AR) when creating/updating a library archive. Also, $(LINKER) should be the name/path to the binary used to link object files when creating a binary executable or a shared library. The variables $(LDFLAGS) and $(SOFLAGS) will be passed to the $(LINKER) in the former and latter cases, respectively.
 
 
 ### `kernels` (directory)
