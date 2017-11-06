@@ -116,7 +116,17 @@ The third function call is to another variable argument function, `bli_cntx_set_
 
 The fourth function call is to `bli_cntx_set_l1v_kers()`, which operates similarly to the `bli_cntx_set_l1f_kers()`, except here we are registering level-1v kernels. After the function returns, most kernels will continue to point to reference code, except double-precision real instances of `axpyv` and `dotv`.
 
-The next block of code initializes the `blkszs` array with register and cache blocksize values for each datatype. The values here are used by the level-3 operations that employ the level-3 micro-kernels we registered previously.
+The next block of code initializes the `blkszs` array with register and cache blocksize values for each datatype. The values here are used by the level-3 operations that employ the level-3 micro-kernels we registered previously. We use `bli_blksz_init_easy()` when initializing only the primary value. If the auxiliary value needs to be set to a different value that the primary, `bli_blksz_init()` should be used instead, as in:
+```
+    bli_blksz_init_easy( &blkszs[ BLIS_MR ],     8,    24,     8,     4 );
+    bli_blksz_init_easy( &blkszs[ BLIS_NR ],     8,     8,     4,     4 );
+    bli_blksz_init     ( &blkszs[ BLIS_MC ],   128,   120,   128,   128,
+                                               128,   160,   128,   128 );
+    bli_blksz_init     ( &blkszs[ BLIS_KC ],   256,   336,   256,   256,
+                                               256,   420,   256,   256 );
+    bli_blksz_init_easy( &blkszs[ BLIS_NC ],  4096, 14400,  4096,  4096 );
+```
+Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for MC and KC.
 
 Finally, we commit the values in `blkszs` to the context by calling the variable argument function `bli_cntx_set_blkszs`. This function call generally should be considered boilerplate and thus should not change.
 
@@ -152,6 +162,37 @@ void  free( void* p );
 ```
 Furthermore, if a header file needs to be included, such as "my_malloc.h", it should be #included within the `bli_family_*.h` file (before `#defining` any of the `BLIS_MALLOC_` and `BLIS_FREE_` macros).
 
+_**SIMD register file.**_ BLIS allows you to specify the number of SIMD registers available for use by your kernels, as well as the size (in bytes) of those registers. These values default to:
+```
+#define BLIS_SIMD_NUM_REGISTERS  16
+#define BLIS_SIMD_SIZE           32
+```
+Currently, the only use of these values is to compute the maximum amount of temporary storage (typically allocated statically, on the function stack) that will be needed to hold a single micro-tile of any datatype (and for any induced method):
+```
+#define BLIS_STACK_BUF_MAX_SIZE  ( BLIS_SIMD_NUM_REGISTERS * BLIS_SIMD_SIZE * 2 )
+```
+These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is **very important** that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten at run-time. A kernel developer may set `BLIS_SIMD_NUM_REGISTERS` and `BLIS_SIMD_SIZE`, which will indirectly affect `BLIS_STACK_BUF_MAX_SIZE`, or he may set `BLIS_STACK_BUF_MAX_SIZE` directly.
+
+_**Memory alignment**_ BLIS implements memory alignment internally, rather than rely on a function such as `posix_memalign()`, and thus it can provide aligned memory even with functions that adhere to the `malloc()` and `free()` API in the standard C library.
+```
+#define BLIS_SIMD_ALIGN_SIZE             BLIS_SIMD_SIZE
+#define BLIS_PAGE_SIZE                   4096
+
+#define BLIS_STACK_BUF_ALIGN_SIZE        BLIS_SIMD_ALIGN_SIZE
+#define BLIS_HEAP_ADDR_ALIGN_SIZE        BLIS_SIMD_ALIGN_SIZE
+#define BLIS_HEAP_STRIDE_ALIGN_SIZE      BLIS_SIMD_ALIGN_SIZE
+#define BLIS_POOL_ADDR_ALIGN_SIZE        BLIS_PAGE_SIZE
+```
+The value `BLIS_STACK_BUF_ALIGN_SIZE` is used for temporary internal buffers, such as for output matrices to the micro-kernel when computing edge cases. (See [implementation notes](KernelsHowTo#implementation-notes-for-gemm) for the `gemm` micro-kernel for details.) This value defaults to `BLIS_SIMD_ALIGN_SIZE`, which defaults to `BLIS_SIMD_SIZE`.
+
+The value `BLIS_HEAP_ADDR_ALIGN_SIZE` defines the alignment used when allocating memory via the `malloc()` function defined by `BLIS_MALLOC_USER`. Setting this value to `BLIS_SIMD_ALIGN_SIZE` may speed up certain level-1v and -1f kernels. 
+
+The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called "leading dimensions" (i.e. column strides for column-stored matrices, and row strides for row-stored matrices) when creating BLIS matrices via the object-based API (e.g. `bli_obj_create()`). While setting `BLIS_HEAP_ADDR_ALIGN_SIZE` guarantees alignment for the first column (or row), creating a matrix with certain dimension values (_m_ and _n_) may cause subsequent columns (or rows) to be misaligned. Setting this value to `BLIS_SIMD_ALIGN_SIZE` may be desirable. Additional alignment may or may not be beneficial.
+
+The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools used to manage packing buffers. Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
+
+### make_defs.mk ###
+
 
 
 
@@ -159,19 +200,6 @@ Furthermore, if a header file needs to be included, such as "my_malloc.h", it sh
 
 ***
 
-
-two key header files with important definitions: `bli_config.h` and `bli_kernel.h`
-  * a file containing makefile definitions, such as your choice of compiler and compiler flags: `make_defs.mk`
-  * optimized kernels, usually specified via a symbolic link to a subdirectory of the top-level `kernels` directory, though the kernel source may, if desired, exist in an actual subdirectory within the configuration directory.
-
-The configuration files live inside a subdirectory of the top-level `config` directory, where the subdirectory is named after the configuration. Here are the current (as of this writing) contents of the the BLIS framework's `config` directory:
-
-```
-  $ cd config
-  $ ls
-  bgq         loongson3a  piledriver  reference    template
-  dunnington  mic         power7      sandybridge
-```
 
 Different configurations were authored by different developers. To look up who contributed each BLIS configuration (and/or its associated kernels) please see the `CREDITS` file in the top-level directory. You may contact these and other developers via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list. Although you may also contact these individuals directly if you have their contact info, we encourage you to use the mailing list to foster discussion and keep everyone in the loop.
 
@@ -214,27 +242,6 @@ We will not walk through each of the three configuration files to discuss its co
 
 This file is where you, the library developer, specify various C preprocessor macros that encode general parameters of your BLIS configuration. Most of these parameters may be left undefined, in which case they will take on default values. If you want to see what the default values are, take a peek at [frame/include/bli_config_macro_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_config_macro_defs.h).
 
-_**BLIS integer properties.**_ BLIS uses signed integers to facilitate better interoperability with Fortran. However, the developer can specify the size of its integers:
-```
-    #define BLIS_INT_TYPE_SIZE               64
-```
-Values of 32 and 64 force integers to be 32 or 64 bits in length. Any other value results in use of the C language type `signed long int`. **Note:** This does _not_ affect the size of integers in the BLAS compatibility layer interfaces, which is set by a separate value, `BLIS_BLAS2BLIS_INT_TYPE_SIZE`, which is described later on in this section.
-
-_**BLIS floating-point properties.**_ Some users may wish to utilize the complex types and arithmetic defined by the C99 support in their preferred compiler. If so, make sure `BLIS_ENABLE_C99_COMPLEX` is uncommented:
-```
-     #define BLIS_ENABLE_C99_COMPLEX
-```
-Otherwise, leaving it commented will cause BLIS to implement its complex arithmetic in terms of real arithmetic on the fields of `struct`s, which are `typedef`'ed to the abstract BLIS complex types `scomplex` and `dcomplex`. (NOTE: This feature is seldom used and *may* result in compile-time brokenness.)
-
-_**Multithreading.**_ BLIS presently supports internal multithreading via OpenMP or POSIX thread. In order to enable multithreading, specify ONE of the following macro constants within `bli_config.h`:
-```
-     #define BLIS_ENABLE_OPENMP
-     #define BLIS_ENABLE_PTHREADS
-```
-Even if you do **not** want to obtain parallelism from **within** BLIS, you may still want BLIS to be thread-safe (perhaps because you are implementing threading within your application). If so, you still need to enable either support for either OpenMP or POSIX threads, even if you invoke BLIS operations sequentially (ie: no parallelism within BLIS).
-For more information on controlling multithreading within BLIS, please see the multithreading [wiki](Multithreading).
-
-_**Memory allocator.**_ In BLIS, we go out of our way to ensure that internal "packing" buffers are physically contiguous in memory. BLIS now features a dynamic memory allocator that generally does not need any configuration.
 
 _**SIMD register file.**_ BLIS allows you to specify the number of SIMD registers available for use by your kernels, as well as the size (in bytes) of those registers:
 ```
