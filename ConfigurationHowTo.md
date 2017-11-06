@@ -10,7 +10,7 @@ A _sub-configuration_ encapsulates all of the information needed to build BLIS f
 
 A _configuration family_ simply specifies a collection of sub-configurations. For example, the `intel64` configuration allows a user or developer to build a BLIS library that includes several configurations, and hence supports multiple microarchitectures simultaneously. The appropriate configuration information (e.g. kernels and blocksizes) will be selected via some hardware detection heuristic (e.g. CPUID) at runtime. (Please be aware that as of this writing, support for configuration families is new. Please bear with us as we iron out any remaining kinks in the feature.)
 
-## Sub-configurations ##
+## Sub-configurations
 
 A sub-configuration is represented by a sub-directory of the `config` directory in the top-level of the BLIS distribution:
 ```
@@ -31,7 +31,7 @@ A sub-configuration usually contains just three files:
 
 Providing these three components constitutes a complete sub-configuration. A more detailed walkthrough of each file will follow.
 
-### bli_cntx_init_*.c ###
+### bli_cntx_init_*.c
 
 As mentioned above, the kernels used by a sub-configuration are specified in the `bli_cntx_init_` function. This function is flexible in that the context is typically initialized with a set of "reference" kernels. Then, the kernel developer overwrites the fields in the context that correspond to kernels that have optimized counterparts that should be used instead.
 
@@ -138,7 +138,7 @@ fooarch: fooarch/fooarch/bararch
 ```
 Interpreting the line left-to-right: the `fooarch` configuration family contains only itself, `fooarch`, but must be able to refer to kernels from its own kernel set (`fooarch`) as well as kernels belonging to the `bararch` kernel set.
 
-### bli_family_*.h ###
+### bli_family_*.h
 
 This file is conditionally `#included` only for the configuration family targeted at configure-time. For example, if you run `./configure haswell`, `bli_family_haswell.h` will be `#included`, and if you run `./configure intel64`, `bli_family_intel64.h` will be `#included`. The header file is `#included` by [frame/include/bli_arch_config.h](https://github.com/flame/blis/blob/master/frame/include/bli_arch_config.h). (NOTE: This file needs to be updated when adding support for new configurations.)
 
@@ -173,7 +173,7 @@ Currently, the only use of these values is to compute the maximum amount of temp
 ```
 These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is **very important** that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten at run-time. A kernel developer may set `BLIS_SIMD_NUM_REGISTERS` and `BLIS_SIMD_SIZE`, which will indirectly affect `BLIS_STACK_BUF_MAX_SIZE`, or he may set `BLIS_STACK_BUF_MAX_SIZE` directly.
 
-_**Memory alignment**_ BLIS implements memory alignment internally, rather than rely on a function such as `posix_memalign()`, and thus it can provide aligned memory even with functions that adhere to the `malloc()` and `free()` API in the standard C library.
+_**Memory alignment.**_ BLIS implements memory alignment internally, rather than rely on a function such as `posix_memalign()`, and thus it can provide aligned memory even with functions that adhere to the `malloc()` and `free()` API in the standard C library.
 ```
 #define BLIS_SIMD_ALIGN_SIZE             BLIS_SIMD_SIZE
 #define BLIS_PAGE_SIZE                   4096
@@ -191,7 +191,7 @@ The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called
 
 The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools used to manage packing buffers. Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
 
-### make_defs.mk ###
+### make_defs.mk
 
 The `make_defs.mk` file primarily contains compiler and compiler flag definitions used by `make` when building a BLIS library. 
 
@@ -259,8 +259,10 @@ _**Variable storage/renaming.**_ Finally, the last statement commits the variabl
 
 
 
-## Configuration families ##
+## Configuration families
 
+***
+***
 ***
 
 
