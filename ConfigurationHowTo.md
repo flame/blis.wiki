@@ -350,11 +350,13 @@ Sometimes, a sub-configuration may need access to more than one kernel set. If a
 ```
 zen:         zen/haswell/sandybridge
 ```
-The line above defines the zen singleton family as containing only itself, the `zen` sub-configuration, and that this sub-configuration must have access to the `haswell` kernel set as well as the `sandybridge` kernel set. What if the `zen` sub-configuration has a few native kernels that it must access as well? In this case, it should be annotated explicitly:
+The line above defines the zen singleton family as containing only itself, the `zen` sub-configuration, and that this sub-configuration must have access to the `haswell` kernel set as well as the `sandybridge` kernel set. What if the `zen` sub-configuration has a few native kernels that it must access as well? In this case, it would need to be annotated explicitly as:
 ```
 zen:         zen/zen/haswell/sandybridge
 ```  
-This line defines the zen singleton family in terms of only the `zen` sub-configuration, and provides that sub-configuration access to `zen`, `haswell`, and `sandybridge` kernel sets.
+This line (which is hypothetical and does not appear in the above example) defines the zen singleton family in terms of only the `zen` sub-configuration, and provides that sub-configuration access to `zen`, `haswell`, and `sandybridge` kernel sets.
+
+Notice that while kernel sets usually correspond to a sub-configuration, they do not always. For example, while the `armv7a` and `armv8a` kernel sets are referenced in the example, there do not exist any registered sub-configurations by those names. However, the kernel directories exist and the kernel sets appear in the definitions of a few `cortex` singleton families.
 
 ### Printing the configuration registry lists
 
