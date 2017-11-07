@@ -264,9 +264,9 @@ _**Variable storage/renaming.**_ Finally, the last statement commits the variabl
 
 A configuration family is represented similarly to that of a sub-configuration: a sub-directory of the `config` directory. Additionally, there are two types of families: singleton families and umbrella families.
 
-A singleton family simply refers to a sub-configuration. Every sub-configuration is a valid configuration family, and therefore every sub-configuration is a valid configuration target. (The `configure` script only targets configuration families.)
+A _singleton_ family simply refers to a sub-configuration. Every sub-configuration is a valid configuration family, and therefore every sub-configuration is a valid configuration target. (The `configure` script only targets configuration families.) 
 
-An umbrella family is the more interesting type of configuration family. These families are defined as collections of architecturally related sub-configurations. (Also, an umbrella family is always named something different than its constituent sub-configurations.) BLIS provides a mechanism to define umbrella families so that users and developers can build a single instance of BLIS that supports multiple configurations, where some heuristic is used at runtime to choose among the configurations. For example, you may wish to deploy a BLIS library on a storage device that is shared among several computers, each of which is based on a different x86_64 microarchitecture.
+An _umbrella_ family is the more interesting type of configuration family. These families are defined as collections of architecturally related sub-configurations. (Also, an umbrella family should always be named something different than any of its constituent sub-configurations.) BLIS provides a mechanism to define umbrella families so that users and developers can build a single instance of BLIS that supports multiple configurations, where some heuristic is used at runtime to choose among the configurations. For example, you may wish to deploy a BLIS library on a storage device that is shared among several computers, each of which is based on a different x86_64 microarchitecture.
 
 For simplicity, throughout the remainder of this document we will refer to "umbrella families" as simply "families" while continuing to refer to "singleton families" as such. To the extent that any ambiguity may remain, context should clarify which type of family is germane to the discussion.
 
@@ -279,11 +279,47 @@ A configuration family contains a subset of the files contained within a sub-con
   * `bli_family_amd64.h`. This header file is `#included` only when the configuration family in question, in this case `amd64`, was the target to `./configure`. The file serves a similar purpose as with sub-configurations--a place to define various parameters, such as those relating to memory allocation and alignment. However, in the context of configuration families, the uniqueness of this file makes a bit more sense. Importantly, the definitions in this file will be affect **all** sub-configurations within the family. Thus, it is useful to think of these as "global" parameters. For example, if custom implementations of `malloc()` and `free()` are specified in the `bli_family_amd64.h` file, these implementations will be used for every sub-configuration member of the `amd64` family. (The configuration registry, `config_registry`, specifies each configuration family's membership.) As with sub-configurations, this file may be empty, in which case reasonable defaults are selected by the framework.
   * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags in a manner identical to that of sub-configurations. However, these configuration flags are used when compiling source code that is not specific to any one particular sub-configuration. (The build system compiles a set of reference kernels and optimized kernels for each sub-configuration, during which it uses flags read from the individual sub-configurations' `make_defs.mk` files. By contrast, the general framework code is compiled once--using the flags read from the family's `make_defs.mk` file--and executed by all sub-configurations.)
 
+With these two files defined and present, the configuration family is properly constituted and ready to be registered within the configuration registry.
+
 ## Configuration registry
 
+The configuration registry is the official place for declaring a sub-configuration or configuration family. Unless a configuration (singleton or family) is declared within the registry, `configure` will not accept it as a valid configuration target at configure-time.
 
+The configuration registry exist as a human-readable file, `config_registry`, located at the top-level of the BLIS distribution. What follows is an example of a `config_registry` file that is based on actual contents in a commit of BLIS recent as of this writing). Note that lines containing only whitespace are ignored. Furthermore, any characters that appear after (and including) a `#` are treated as comments and also ignored.
+```
+#
+# config_registry
+#
 
+# Processor families.
+intel64:     haswell sandybridge penryn
+amd64:       zen excavator steamroller piledriver bulldozer
+arm32:       cortexa9 cortexa15
 
+# Intel architectures.
+haswell:     haswell
+sandybridge: sandybridge
+penryn:      penryn
+knl:         knl
+
+# AMD architectures.
+zen:         zen/haswell/sandybridge
+excavator:   excavator/piledriver
+steamroller: steamroller/piledriver
+piledriver:  piledriver
+bulldozer:   bulldozer
+
+# ARM architectures.
+cortexa9:    cortexa9/armv7a
+cortexa15:   cortexa15/armv7a
+cortexa57:   cortexa57/armv8a
+
+# Generic architectures.
+generic:     generic
+```
+Generally speaking, the registry can be thought of as defining a very simple grammar. (However, as you'll soon see, there are nuances that are un-grammar-like.) Before describing the syntax and semantics of the registry, we'll first briefly describe three types of information we wish to encode into the registry:
+ * _*Configuration list.*_ First and foremost, the registry needs to specify configuration family membership. That is, it needs to specify the sub-configurations that are available and also the families to which those sub-configurations belong.
+ 
 
 
 
