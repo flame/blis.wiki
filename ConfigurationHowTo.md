@@ -470,7 +470,7 @@ and while we're editing the file, we can make any other changes to compiler flag
 _**Add support within the framework source code.**_ Lastly, we need to update the BLIS framework source code so that the new configuration family is recognized and supported.
 
 `frame/include/bli_arch_config.h`. This file must be updated to `#include` the `bli_arch_intelavx.h` header file. Notice that the preprocessor statement should be guarded as follows:
-````
+```
 #ifdef BLIS_FAMILY_INTELAVX
 #include "bli_family_intelavx.h"
 #endif
