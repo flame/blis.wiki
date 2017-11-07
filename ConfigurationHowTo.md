@@ -422,7 +422,7 @@ configure:   sandybridge: zen
 ```
 For each of the kernel sets required of the selected configuration family above, the kernel-to-config map shows the sub-configurations that required that kernel set. Notice that sometimes a single kernel set may be pulled in by more than one sub-configuration, as with the `piledriver` kernel set.
 
-Lastly, we print a version of the kernel-to-config map in which we've used a  selected a single sub-configuration for each kernel set in the map:
+Lastly, we print a version of the kernel-to-config map in which we've used a set of heuristics to select a single sub-configuration for each kernel set in the map:
 ```
 configure: kernel-to-config map (chosen pairs):
 configure:   bulldozer:bulldozer
@@ -432,7 +432,9 @@ configure:   sandybridge:zen
 ```
 This variant of the kernel-to-config map is formatted as a series of "sub-configuration:kernel-set" pairs. These pairs are used during the processing of the top-level `Makefile` to determine which sub-configuration's compiler flags should be used when compiling the source code within each kernel set.
 
+## Adding a new configuration family
 
+## Adding a new sub-configuration
 
 
 
@@ -446,54 +448,13 @@ Different configurations were authored by different developers. To look up who c
 
 ## Creating a framework configuration
 
-For the remainder of this document, we will assume you are creating a new configuration, which will allow us the opportunity to explain all aspects of the configuration. However, you also find this document useful even if you are using or modifying an existing configuration.
-
-Creating a basic BLIS configuration is easy: simply make a copy of an existing configuration. Which directory you make a copy of depends on what kind of configuration you want to create:
-  * If you want to tweak or experiment with an existing optimized configuration (for example, the `sandybridge` configuration), start with a copy of that configuration.
-  * If you want to create a new configuration, we recommend starting with a copy of the `template` configuration.
-
-Let's begin by creating a new configuration named `mynewconfig`:
-
-```
-  $ cp -r template mynewconfig
-  $ ls
-  bgq         loongson3a  mynewconfig  power7     sandybridge
-  dunnington  mic         piledriver   reference  template
-```
-
-So, we now have a new configuration directory, `mynewconfig`. Let's inspect the contents:
-
-```
-  $ cd mynewconfig
-  $ ls
-  bli_config.h  bli_kernel.h  kernels  make_defs.mk
-```
-
 ### `template` configuration and kernels
 
-Before we continue, let us briefly discuss the `template` configuration. The `template` configuration is similar to the `reference` configuration in that it contains basic default settings that should work on most systems. However, unlike the `reference` configuration, the `template` configuration contains a subdirectory of ready-to-edit kernel implementations (located in `kernels`, shown above), written portably in C99. For each kernel operation, one datatype flavor (usually double-precision real or complex) is explicitly implemented to serve as a basic example of how to write the kernel in question. (The other datatype flavors simply call the corresponding reference kernel.) Also, for your convenience, each of the chosen explicitly coded kernel functions contains extensive in-code comments and documentation. However, for the most up-to-date documentation, please refer to the [BLIS Kernels guide](KernelsHowTo).
-
-The idea now is to edit each of the three files shown above (`bli_config.h`, `bli_kernel.h`, and `make_defs.mk`) so that they encode the desired characteristics of our BLIS library.
-
-## Configuration components
-
-We will not walk through each of the three configuration files to discuss its contents and role in defining the BLIS configuration.
-
-
-
+However, for the most up-to-date documentation, please refer to the [BLIS Kernels guide](KernelsHowTo).
 
 
 ### `bli_kernel.h`
 
-This file defines C preprocessor macros associated with the various kernels and micro-kernels. Specifically, the primary function of this file is to define:
-  * the cache and register blocksizes used to partition (block) through and pack (reformat) the matrix operands of level-3 operations;
-  * the names of the kernel functions.
-
-**IMPORTANT**: Any definition that is not `#define`d in `bli_kernel.h` will be set to a default value by the framework. For example, if you look at the `bli_kernel.h` in the `reference` configuration, the file is empty because that configuration uses only default values.
-
-The `template` configuration defines its kernels in terms of `template` kernel implementations, most of which simply call built-in reference kernels (while the rest are defined as reference-like implementations that serve as examples). If you end up writing your own optimized kernels for some operation(s), be sure to enable their use by specifying their names within the appropriate section of the `bli_kernel.h` file.
-
-As with the previous section on `bli_config.h`, we will describe the main sections here.
 
 _**Level-3 register blocksizes.**_ The `bli_kernel.h` header file defines a pair of register blocksizes, _MR_ and _NR_, for each datatype. For example, the register blocksizes for double-precision real computation may be defined as:
 ```
