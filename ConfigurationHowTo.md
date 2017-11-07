@@ -133,7 +133,7 @@ _**Setting blocksizes.**_ The next block of code initializes the `blkszs` array 
                                                256,   420,   256,   256 );
     bli_blksz_init_easy( &blkszs[ BLIS_NC ],  4096, 14400,  4096,  4096 );
 ```
-Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for MC and KC. The same function could be used to set auxiliary (packing) register blocksizes for _MR_ and _NR_, which correspond to the PACKMR and PACKNR parameters.
+Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for _MC_ and _KC_. The same function could be used to set auxiliary (packing) register blocksizes for _MR_ and _NR_, which correspond to the _PACKMR_ and _PACKNR_ parameters.
 
 _Digression: "packing" register blocksizes._ _PACKMR_ and _PACKNR_ serve as "leading dimensions" of the packed micro-panels that are passed into the micro-kernel. Oftentimes, _PACKMR = MR_ and _PACKNR = NR_, and thus the developer does not typically need to set these values manually. (See the [implementation notes for gemm](KernelsHowTo#Implementation_Notes_for_gemm) in the BLIS Kernel guide for more details on these topics.)
 
