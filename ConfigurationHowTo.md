@@ -334,72 +334,8 @@ The idea now is to edit each of the three files shown above (`bli_config.h`, `bl
 
 We will not walk through each of the three configuration files to discuss its contents and role in defining the BLIS configuration.
 
-### `bli_config.h`
-
-This file is where you, the library developer, specify various C preprocessor macros that encode general parameters of your BLIS configuration. Most of these parameters may be left undefined, in which case they will take on default values. If you want to see what the default values are, take a peek at [frame/include/bli_config_macro_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_config_macro_defs.h).
 
 
-_**SIMD register file.**_ BLIS allows you to specify the number of SIMD registers available for use by your kernels, as well as the size (in bytes) of those registers:
-```
-  #define BLIS_SIMD_NUM_REGISTERS            64
-  #define BLIS_SIMD_SIZE                     32
-```
-Currently, the only use of these values is to compute the maximum amount of temporary storage (typically allocated statically, on the function stack) that will be needed to hold a single micro-tile of any datatype (and for any induced method). These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is **very important** that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten at run-time.
-
-_**Memory alignment.**_ BLIS provides several types of memory alignment, each targeting a specific situation. These alignment values are often bound to properties of the hardware or operating system, which we explicitly define as follows:
-```
-    #define BLIS_CACHE_LINE_SIZE             64
-    #define BLIS_PAGE_SIZE                   4096
-    #define BLIS_SIMD_ALIGN_SIZE             16
-```
-The values `BLIS_CACHE_LINE_SIZE` and `BLIS_PAGE_SIZE` are the sizes, in bytes, of a hardware cache line and virtual memory page, respectively. The `BLIS_SIMD_ALIGN_SIZE` value represents the alignment preferred by the underlying SIMD vector instructions (if applicable). Note that these values are _not_ required to accurate, per se, as they are not referenced by source code outside of `bli_config.h`; rather, they merely help us reason about and express the subsequent alignment values below:
-```
-    #define BLIS_STACK_BUF_ALIGN_SIZE        BLIS_SIMD_ALIGN_SIZE
-    #define BLIS_HEAP_ADDR_ALIGN_SIZE        BLIS_SIMD_ALIGN_SIZE
-    #define BLIS_HEAP_STRIDE_ALIGN_SIZE      BLIS_CACHE_LINE_SIZE
-    #define BLIS_POOL_ADDR_ALIGN_SIZE        BLIS_PAGE_SIZE
-```
-The value `BLIS_STACK_BUF_ALIGN_SIZE` is used for temporary internal buffers, such as for output matrices to the micro-kernel when computing edge cases. (See [implementation notes](KernelsHowTo#implementation-notes-for-gemm) for the `gemm` micro-kernel for details.) This value, strictly speaking, should only require the most basic alignment (such as the 8-byte default system alignment of many modern systems). Aligning to the SIMD value may speed up access for some micro-kernels, if those kernels take advantage of aligned contiguous (row- or column-major) storage of the temporary edge-case buffer.
-
-The value `BLIS_HEAP_ADDR_ALIGN_SIZE` defines the alignment used when allocating memory on the heap, usually via `posix_memalign()`. Setting this value to the SIMD alignment size may speed up certain level-1v and -1f kernels. Setting this value to `1` will disable use of `posix_memalign()`, in which case `malloc()` is used instead.
-
-The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called "leading dimensions" (i.e. column strides for column-stored matrices, and row strides for row-stored matrices) when creating BLIS matrices via the object-based API. While setting `BLIS_HEAP_ADDR_ALIGN_SIZE` guarantees alignment for the first column (or row), creating a matrix with certain dimension values (_m_ and _n_) may cause subsequent columns (or rows) to be misaligned. Setting this value to the size of a cache line may be desirable. Additional alignment may or may not be beneficial.
-
-The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools (used for packing buffers). Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
-
-Finally, we have 
-
-_**BLAS compatibility layer.**_ BLIS provides an optional interface that allows legacy codes to use BLIS via calls to traditional BLAS routines.
-```
-    #define BLIS_ENABLE_BLAS2BLIS
-```
-To disable the interface, un-define or comment out the `BLIS_ENABLE_BLAS2BLIS` macro. Also related to the compatibility layer, we define a macro to specify the size of integers in the compatibility interface.
-```
-    #define BLIS_BLAS2BLIS_INT_TYPE_SIZE     64
-```
-Its semantics are similar to that of `BLIS_INT_TYPE_SIZE`, except it only affects the size of integers in the BLAS interface (not internally). If there is a size difference between the two, typecasting is used to translate between the two. Finally, we have a series of Fortran name-mangling macros:
-```
-    #define PASTEF770(name)                        name ## _
-    #define PASTEF77(ch1,name)       ch1        ## name ## _
-    #define PASTEF772(ch1,ch2,name)  ch1 ## ch2 ## name ## _
-```
-These macros append (or prepend) underscores to BLAS routine names, as defined in C, so that the BLAS compatibility layer's routine names match those expected by the end user's Fortran-compiled application. By default, we append a single underscore to BLAS symbol names. For example, given the definitions shown above, the `dgemm` interface provided by the BLAS compatibility layer would be called from C code with a single underscore as:
-```
-    dgemm_( ... );
-```
-but in Fortran, it would be called without an underscore:
-```
-    call dgemm( ... )
-```
-Notice that BLIS does not presently support mangling to uppercase symbol names.
-
-_**CBLAS compatibility layer.**_ BLIS also provides an optional CBLAS compatibility layer which allows BLIS to serve as a drop-in replacement for CBLAS.
-```
-    #define BLIS_ENABLE_CBLAS
-```
-To disable the interface, un-define or comment out the `BLIS_ENABLE_CBLAS` macro.
-The CBLAS layer in BLIS will define its integer size to be the same as that assumed by the BLAS compatibility layer, as specified by `BLIS_BLAS2BLIS_INT_TYPE_SIZE`. Also, enabling the CBLAS layer in BLIS will implicitly enable the BLAS compatibility layer, regardless of whether `BLIS_ENABLE_BLAS2BLIS` was defined in `bli_config.h`. This is because the CBLAS layer first calls BLAS, which will then call the corresponding native functionality in BLIS.
-Note that the application may access CBLAS prototypes and definitions at compile-time indirectly via `blis.h`, or directly via the `cblas.h` header included with BLIS.
 
 
 ### `bli_kernel.h`
