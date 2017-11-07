@@ -285,6 +285,16 @@ With these two files defined and present, the configuration family is properly c
 
 The configuration registry is the official place for declaring a sub-configuration or configuration family. Unless a configuration (singleton or family) is declared within the registry, `configure` will not accept it as a valid configuration target at configure-time.
 
+Before describing the syntax and semantics of the registry, we'll first briefly describe three types of information we wish to encode into the registry:
+
+_**Configuration list.**_ First and foremost, the registry needs to enumerate the registered sub-configurations. That is, it needs to list the sub-configurations that are available to be targeted by `configure`. The registry also needs to specify configuration family membership--that is, the families to which those sub-configurations belong.
+
+_**Kernel list.**_ Next, the registry needs to specify the list of kernel sets that will be needed by each sub-configuration, and by proxy, each configuration family. It's easy to think of different configurations as corresponding to different microarchitectures, and that generally holds true. It might also be tempting to think of each microarchitecture as having its own set of kernels. However, in practice, we find that many microarchitectures' kernels are identical to those of a previous microarchitectural revision. Thus, sometimes a sub-configuration will wish to simply use a kernel set that is native to a different configuration. In these cases, there is not a one-to-one mapping of sub-configuration names to kernel set names, and therefore the configuration registry must separately specify the kernel sets needed by any sub-configuration or configuration family.
+
+_**Kernel-to-configuration map.**_ Lastly, and most subtly, for each kernel set in the kernel list, the registry needs to specify the sub-configuration(s) that depend on the kernel set. Notice that the kernel list can be obtained by mapping sub-configurations to kernel sets they require. This kernel-to-configuration map tracks the reverse dependency and helps us answer: for any given kernel set, which sub-configurations caused the kernel set to be pulled into the build? This mapping is needed when determining which sub-configuration's compiler flags (as defined in its `make_defs.mk` file) to use when compiling that kernel set. The most obvious solution to this problem would have been to associate compiler flags with the individual kernel sets. However, given the desire to share kernel sets among sub-configurations, we needed the flexibility of applying different compiler flags to any given kernel set based on the sub-configuration that would be utilizing the kernel set. In the case that multiple sub-configurations pull in the same kernel set, a set of heuristics is used to choose between the sub-configurations so that a single set of compiler flags can be chosen.
+
+### Walkthrough
+
 The configuration registry exists as a human-readable file, `config_registry`, located at the top-level of the BLIS distribution. What follows is an example of a `config_registry` file that is based on actual contents in a BLIS commit recent as of this writing. Note that lines containing only whitespace are ignored. Furthermore, any characters that appear after (and including) a `#` are treated as comments and also ignored.
 ```
 #
@@ -317,13 +327,36 @@ cortexa57:   cortexa57/armv8a
 # Generic architectures.
 generic:     generic
 ```
-Generally speaking, the registry can be thought of as defining a very simple grammar. (However, as you'll soon see, there are nuances that are un-grammar-like.) Before describing the syntax and semantics of the registry, we'll first briefly describe three types of information we wish to encode into the registry:
+Generally speaking, the registry can be thought of as defining a very simple grammar. (However, as you'll soon see, there are nuances that are un-grammar-like.) The registry can contain two kinds of lines. The first type defines a singleton configuration family. For example, the line
+```
+haswell:     haswell
+```
+defines a configuration family `haswell` (the left side of the `:`) as containing only itself: the sub-configuration by the same name, `haswell` (the right side of the `:`). When singleton families are defined in this way, it implicitly pulls in the kernel set by the same name as the sub-configuration (in this case, `haswell`). More specifically, it depends on the kernels residing in the `kernels/haswell` subdirectory.
 
-_**Configuration list.**_ First and foremost, the registry needs to enumerate the registered sub-configurations. That is, it needs to list the sub-configurations that are available to be targeted by `configure`. The registry also needs to specify configuration family membership--that is, the families to which those sub-configurations belong.
+The second type of line defines an umbrella configuration family. For example, the line
+```
+intel64:     haswell sandybridge penryn
+```
+defines the configuration family `intel64` as containing the `haswell`, `sandybridge`, and `penryn` sub-configurations as members (technically speaking, it is more accurate to think of the family as containing singleton families rather than their corresponding sub-configurations). Thus, if the user runs `./configure intel64`, the library will be built to support all sub-configurations within the family.
 
-_**Kernel list.**_ Next, the registry needs to specify the list of kernel sets that will be needed by each sub-configuration, and by proxy, each configuration family. It's easy to think of different configurations as corresponding to different microarchitectures, and that generally holds true. It might also be tempting to think of each microarchitecture as having its own set of kernels. However, in practice, we find that many microarchitectures' kernels are identical to those of a previous microarchitectural revision. Thus, sometimes a sub-configuration will wish to simply use a kernel set that is native to a different configuration. In these cases, there is not a one-to-one mapping of sub-configuration names to kernel set names, and therefore the configuration registry must separately specify the kernel sets needed by any sub-configuration or configuration family.
+Some sub-configurations, for various reasons, do not rely on their own set of kernels and instead use the kernel set that is native to another sub-configuration. For example, the `excavator` and `steamroller` configurations each correspond to hardware that is very similar to the hardware targeted by the `piledriver` configuration, and thus the the former two configurations rely on kernels written for the latter configuration. We denote this kernel dependency with a `/` character:
+```
+excavator:   excavator/piledriver
+steamroller: steamroller/piledriver
+```
+Here, the first line (reading from left-to-right) defines the `excavator` singleton family as containing only itself, the `excavator` sub-configuration, and that this sub-configuration must have access to the `piledriver` kernel set. The second line defines the `steamroller` singleton family in a similar manner.
 
-_**Kernel-to-configuration map.**_ Lastly, and most subtly, for each kernel set in the kernel list, the registry needs to specify the sub-configuration(s) that depend on the kernel set. Notice that the kernel list can be obtained by mapping sub-configurations to kernel sets they require. This kernel-to-configuration map tracks the reverse dependency and helps us answer: for any given kernel set, which sub-configurations caused the kernel set to be pulled into the build? This mapping is needed when determining which sub-configuration's compiler flags (as defined in its `make_defs.mk` file) to use when compiling that kernel set. The most obvious solution to this problem would have been to associate compiler flags with the individual kernel sets. However, given the desire to share kernel sets among sub-configurations, we needed the flexibility of applying different compiler flags to any given kernel set based on the sub-configuration that would be utilizing the kernel set. In the case that multiple sub-configurations pull in the same kernel set, a set of heuristics is used to choose between the sub-configurations so that a single set of compiler flags can be chosen.
+Sometimes, a sub-configuration may need access to more than one kernel set. If additional kernel sets are needed, they should be listed with additional `/` characters:
+```
+zen:         zen/haswell/sandybridge
+```
+The line above defines the zen singleton family as containing only itself, the `zen` sub-configuration, and that this sub-configuration must have access to the `haswell` kernel set as well as the `sandybridge` kernel set. What if the `zen` sub-configuration has a few native kernels that it must access as well? In this case, it should be annotated explicitly:
+```
+zen:         zen/zen/haswell/sandybridge
+```  
+This line defines the zen singleton family in terms of only the `zen` sub-configuration, and provides that sub-configuration access to `zen`, `haswell`, and `sandybridge` kernel sets.
+
+### Printing the configuration registry lists
 
 The configuration list, kernel list, and kernel-to-configuration map are constructed internally by `configure`, but these structures can be inspected by running `configure` with the `-c` (which is the short form of `--show-config-lists`) option. This can be useful as a sanity check to make sure `configure` is properly parsing and interpreting the `config_registry` file.
 ```
@@ -347,6 +380,9 @@ configure:   piledriver: piledriver
 configure:   sandybridge: sandybridge
 configure:   steamroller: steamroller
 configure:   zen: zen
+```
+The first thing printed is the configuration list.
+```
 configure: kernel list:
 configure:   amd64: haswell sandybridge piledriver bulldozer 
 configure:   arm32: armv7a 
@@ -556,14 +592,6 @@ Most developers leave these definitions undefined; the only exception would perh
 
 
 ### `make_defs.mk`
-
-
-### `kernels` (directory)
-
-As mentioned in the [Introduction](ConfigurationHowTo#introduction), any configuration that uses a non-reference kernel must include either (1) a symbolic link to a directory in which the kernels are located, or (2) an actual directory containing the kernels. The only kind of configuration that does not need to specify kernels is the `reference` configuration, or a configuration based on the `reference` configuration.
-
-As you optimize your kernels, you are welcome to keep them within the configuration directory. However, at some point, we encourage you to move your kernels to an appropriately named subdirectory of the top-level `kernels` directory and use a symbolic link to point to those kernels. (Almost all optimized configurations abide by this convention.) This gives you the option of creating additional (perhaps slightly modified or experimental) configurations that use the same kernel set.
-
 
 
 ### Configuration checklist
