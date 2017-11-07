@@ -285,7 +285,7 @@ With these two files defined and present, the configuration family is properly c
 
 The configuration registry is the official place for declaring a sub-configuration or configuration family. Unless a configuration (singleton or family) is declared within the registry, `configure` will not accept it as a valid configuration target at configure-time.
 
-The configuration registry exist as a human-readable file, `config_registry`, located at the top-level of the BLIS distribution. What follows is an example of a `config_registry` file that is based on actual contents in a commit of BLIS recent as of this writing). Note that lines containing only whitespace are ignored. Furthermore, any characters that appear after (and including) a `#` are treated as comments and also ignored.
+The configuration registry exists as a human-readable file, `config_registry`, located at the top-level of the BLIS distribution. What follows is an example of a `config_registry` file that is based on actual contents in a BLIS commit recent as of this writing. Note that lines containing only whitespace are ignored. Furthermore, any characters that appear after (and including) a `#` are treated as comments and also ignored.
 ```
 #
 # config_registry
@@ -325,7 +325,56 @@ _**Kernel list.**_ Next, the registry needs to specify the list of kernel sets t
 
 _**Kernel-to-configuration map.**_ Lastly, and most subtly, for each kernel set in the kernel list, the registry needs to specify the sub-configuration(s) that depend on the kernel set. Notice that the kernel list can be obtained by mapping sub-configurations to kernel sets they require. This kernel-to-configuration map tracks the reverse dependency and helps us answer: for any given kernel set, which sub-configurations caused the kernel set to be pulled into the build? This mapping is needed when determining which sub-configuration's compiler flags (as defined in its `make_defs.mk` file) to use when compiling that kernel set. The most obvious solution to this problem would have been to associate compiler flags with the individual kernel sets. However, given the desire to share kernel sets among sub-configurations, we needed the flexibility of applying different compiler flags to any given kernel set based on the sub-configuration that would be utilizing the kernel set. In the case that multiple sub-configurations pull in the same kernel set, a set of heuristics is used to choose between the sub-configurations so that a single set of compiler flags can be chosen.
 
-NOTE: These three pieces of information may be obtained by running `configure` with the `-c` (which is the short form of `--show-config-lists`) option. This can be useful as a sanity check to make sure `configure` is properly parsing and interpreting the `config_registry` file.
+The configuration list, kernel list, and kernel-to-configuration map are constructed internally by `configure`, but these structures can be inspected by running `configure` with the `-c` (which is the short form of `--show-config-lists`) option. This can be useful as a sanity check to make sure `configure` is properly parsing and interpreting the `config_registry` file.
+```
+$ ./configure -c amd64
+configure: reading configuration registry...done.
+...
+configure: configuration list:
+configure:   amd64: zen excavator steamroller piledriver bulldozer
+configure:   arm32: cortexa9 cortexa15
+configure:   bulldozer: bulldozer
+configure:   cortexa15: cortexa15
+configure:   cortexa57: cortexa57
+configure:   cortexa9: cortexa9
+configure:   excavator: excavator
+configure:   generic: generic
+configure:   haswell: haswell
+configure:   intel64: haswell sandybridge penryn
+configure:   knl: knl
+configure:   penryn: penryn
+configure:   piledriver: piledriver
+configure:   sandybridge: sandybridge
+configure:   steamroller: steamroller
+configure:   zen: zen
+configure: kernel list:
+configure:   amd64: haswell sandybridge piledriver bulldozer 
+configure:   arm32: armv7a 
+configure:   bulldozer: bulldozer
+configure:   cortexa15: armv7a
+configure:   cortexa57: armv8a
+configure:   cortexa9: armv7a
+configure:   excavator: piledriver
+configure:   generic: generic
+configure:   haswell: haswell
+configure:   intel64: haswell sandybridge penryn
+configure:   knl: knl
+configure:   penryn: penryn
+configure:   piledriver: piledriver
+configure:   sandybridge: sandybridge
+configure:   steamroller: piledriver
+configure:   zen: haswell sandybridge
+configure: kernel-to-config map:
+configure:   bulldozer: bulldozer
+configure:   haswell: zen
+configure:   piledriver: excavator steamroller piledriver
+configure:   sandybridge: zen
+configure: kernel-to-config map (chosen pairs):
+configure:   bulldozer:bulldozer
+configure:   haswell:zen
+configure:   piledriver:piledriver
+configure:   sandybridge:zen
+```
 
 
 
