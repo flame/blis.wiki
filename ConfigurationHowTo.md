@@ -8,7 +8,7 @@ The [wiki](BuildSystem) for the BLIS build system introduces the concept of a BL
 
 A _sub-configuration_ encapsulates all of the information needed to build BLIS for a particular microarchitecture. For example, the `haswell` configuration allows a user or developer to build a BLIS library that targets the Intel Haswell hardware. Such a sub-configuration typically includes optimized kernels as well as the corresponding cache and register blocksizes that allow those kernels to work well on the target hardware.
 
-A _configuration family_ simply specifies a collection of sub-configurations. For example, the `intel64` configuration allows a user or developer to build a BLIS library that includes several configurations, and hence supports multiple microarchitectures simultaneously. The appropriate configuration information (e.g. kernels and blocksizes) will be selected via some hardware detection heuristic (e.g. CPUID) at runtime. (Please be aware that as of this writing, support for configuration families is new. Please bear with us as we iron out any remaining kinks in the feature.)
+A _configuration family_ simply specifies a collection of other registered sub-configurations. For example, the `intel64` configuration allows a user or developer to build a BLIS library that includes several configurations, and hence supports multiple microarchitectures simultaneously. The appropriate configuration information (e.g. kernels and blocksizes) will be selected via some hardware detection heuristic (e.g. CPUID) at runtime. (Please be aware that as of this writing, support for configuration families is new. Please bear with us as we iron out any remaining kinks in the feature.)
 
 Both of these configuration types are organized as directories of files, and then "registered" into a configuration registry file named `config_registry` in the top-level directory.
 
@@ -344,7 +344,9 @@ Some sub-configurations, for various reasons, do not rely on their own set of ke
 excavator:   excavator/piledriver
 steamroller: steamroller/piledriver
 ```
-Here, the first line (reading from left-to-right) defines the `excavator` singleton family as containing only itself, the `excavator` sub-configuration, and that this sub-configuration must have access to the `piledriver` kernel set. The second line defines the `steamroller` singleton family in a similar manner.
+Here, the first line (reading from left-to-right) defines the `excavator` singleton family as containing only itself, the `excavator` sub-configuration, and that this sub-configuration must have access to the `piledriver` kernel set. The second line defines the `steamroller` singleton family in a similar manner. 
+
+**NOTE:** Specifying non-native kernel sets via the `/` character is only allowed when defining singleton configuration families. They may NOT appear in the definitions of umbrella families! If an umbrella family includes a sub-configuration that requires non-native kernels, this will be accounted for during the parsing of the `config_registry` file by first searching for and processing all singleton family definitions.
 
 Sometimes, a sub-configuration may need access to more than one kernel set. If additional kernel sets are needed, they should be listed with additional `/` characters:
 ```
@@ -358,9 +360,12 @@ This line (which is hypothetical and does not appear in the above example) defin
 
 Notice that while kernel sets usually correspond to a sub-configuration, they do not always. For example, while the `armv7a` and `armv8a` kernel sets are referenced in the example, there do not exist any registered sub-configurations by those names. However, the kernel directories exist and the kernel sets appear in the definitions of a few `cortex` singleton families.
 
+
 ### Printing the configuration registry lists
 
 The configuration list, kernel list, and kernel-to-configuration map are constructed internally by `configure`, but these structures can be inspected by running `configure` with the `-c` (which is the short form of `--show-config-lists`) option. This can be useful as a sanity check to make sure `configure` is properly parsing and interpreting the `config_registry` file.
+
+The first thing printed is the configuration list:
 ```
 $ ./configure -c amd64
 configure: reading configuration registry...done.
@@ -383,7 +388,9 @@ configure:   sandybridge: sandybridge
 configure:   steamroller: steamroller
 configure:   zen: zen
 ```
-The first thing printed is the configuration list.
+This simply lists the sub-configurations associated with each defined configuration family (singleton or umbrella). 
+
+Next, the kernel list is printed:
 ```
 configure: kernel list:
 configure:   amd64: haswell sandybridge piledriver bulldozer 
@@ -402,17 +409,28 @@ configure:   piledriver: piledriver
 configure:   sandybridge: sandybridge
 configure:   steamroller: piledriver
 configure:   zen: haswell sandybridge
+```
+This shows the kernel sets that are pulled in by each configuration family. For singleton families, this is specified in a straightforward manner via the `/` character described [in the previous section](ConfigurationHowTo#Walkthrough). For umbrella families, this is determined indirectly by looking up the definitions of the singleton families that are members of the umbrella family.
+
+Next, the full kernel-to-config map is printed:
+```
 configure: kernel-to-config map:
 configure:   bulldozer: bulldozer
 configure:   haswell: zen
 configure:   piledriver: excavator steamroller piledriver
 configure:   sandybridge: zen
+```
+For each of the kernel sets required of the selected configuration family above, the kernel-to-config map shows the sub-configurations that required that kernel set. Notice that sometimes a single kernel set may be pulled in by more than one sub-configuration, as with the `piledriver` kernel set.
+
+Lastly, we print a version of the kernel-to-config map in which we've used a  selected a single sub-configuration for each kernel set in the map:
+```
 configure: kernel-to-config map (chosen pairs):
 configure:   bulldozer:bulldozer
 configure:   haswell:zen
 configure:   piledriver:piledriver
 configure:   sandybridge:zen
 ```
+This variant of the kernel-to-config map is formatted as a series of "sub-configuration:kernel-set" pairs. These pairs are used during the processing of the top-level `Makefile` to determine which sub-configuration's compiler flags should be used when compiling the source code within each kernel set.
 
 
 
