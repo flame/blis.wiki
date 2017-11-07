@@ -124,6 +124,7 @@ For a complete list of kernel IDs, please see the definitions of `l3ukr_t`, `l1f
 
 _**Setting blocksizes.**_ The next block of code initializes the `blkszs` array with register and cache blocksize values for each datatype. The values here are used by the level-3 operations that employ the level-3 micro-kernels we registered previously. We use `bli_blksz_init_easy()` when initializing only the primary value. If the auxiliary value needs to be set to a different value that the primary, `bli_blksz_init()` should be used instead, as in:
 ```
+    //                                           s      d      c      z
     bli_blksz_init_easy( &blkszs[ BLIS_MR ],     8,    24,     8,     4 );
     bli_blksz_init_easy( &blkszs[ BLIS_NR ],     8,     8,     4,     4 );
     bli_blksz_init     ( &blkszs[ BLIS_MC ],   128,   120,   128,   128,
@@ -132,7 +133,11 @@ _**Setting blocksizes.**_ The next block of code initializes the `blkszs` array 
                                                256,   420,   256,   256 );
     bli_blksz_init_easy( &blkszs[ BLIS_NC ],  4096, 14400,  4096,  4096 );
 ```
-Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for MC and KC.
+Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for MC and KC. The same function could be used to set auxiliary (packing) register blocksizes for _MR_ and _NR_, which correspond to the PACKMR and PACKNR parameters.
+
+_Digression: "packing" register blocksizes._ _PACKMR_ and _PACKNR_ serve as "leading dimensions" of the packed micro-panels that are passed into the micro-kernel. Oftentimes, _PACKMR = MR_ and _PACKNR = NR_, and thus the developer does not typically need to set these values manually. (See the [implementation notes for gemm](KernelsHowTo#Implementation_Notes_for_gemm) in the BLIS Kernel guide for more details on these topics.)
+
+_Digression: maximum cache blocksizes._ The maximum cache blocksizes are a convenient and portable way of smoothing performance of the level-3 operations when computing with a matrix operand that is just slightly larger than a multiple of the preferred cache blocksize in that dimension. In these "edge cases," iterations run with highly sub-optimal blocking. We can address this problem by merging the "edge case" iteration with the second-to-last iteration, such that the cache blocksizes are slightly larger--rather than significantly smaller--than optimal. The maximum cache blocksizes allow the developer to specify the _maximum_ size of the edge case such that it may still be merged with the neighboring iteration; if the edge case exceeds this maximum, then the edge case is _not_ merged and instead it is computed upon in separate (final) iteration. However, the auxiliary value passed to `bli_blksz_init()` should not be the maximum size of the edge case prior to merging, but rather than maximum size _after_ merging.
 
 _**Committing blocksizes.**_ Finally, we commit the values in `blkszs` to the context by calling the variable argument function `bli_cntx_set_blkszs`. This function call generally should be considered boilerplate and thus should not change.
 
