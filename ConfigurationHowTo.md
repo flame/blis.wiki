@@ -441,13 +441,13 @@ This variant of the kernel-to-config map is formatted as a series of "sub-config
 
 Adding a new umbrella configuration family is fairly straightforward, and can be done via the following steps.
 
-1. _**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. For example, if we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set, we could add the following line:
+_**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. For example, if we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set, we could add the following line:
 ```
 intelavx: haswell sandybridge
 ```
 Notice that we left out the Core2-based `penryn` sub-configuration since it targets hardware that only supports SSE vector instructions.
 
-2. _**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new family. To continue our previous example, let's name the directory `intelavx` since that is the name of our new family.
+_**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new family. To continue our previous example, let's name the directory `intelavx` since that is the name of our new family.
 ```
 $ mkdir config/intelavx
 $ ls config
@@ -467,6 +467,23 @@ THIS_CONFIG    := intelavx
 ```
 and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_intel64.h` header file should be updated, though in our case it does not need any changes; the original file is empty and thus the copied file can remain empty as well.
 
+_**Add support within the framework source code.**_ Lastly, we need to update the BLIS framework source code so that the new configuration family is recognized and supported.
+
+1. `frame/include/bli_arch_config.h`. This file must be updated to `#include` the `bli_arch_intelavx.h` header file. Notice that the preprocessor statement should be guarded as follows:
+```
+#ifdef BLIS_FAMILY_INTELAVX
+#include "bli_family_intelavx.h"
+#endif
+```
+The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the family targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
+
+2. `frame/base/bli_arch.c`. This file must be updated so that bli_arch_query_id() returns the correct `arch_t` architecture ID value to the caller. This function is called when the framework is trying to choose which sub-configuration to use at runtime. For x86_64 architectures, this is supported via the `CPUID` instruction, as implemented via `bli_cpuid_query_id()`. Thus, you can simply mimic what is done for the intel64 family by inserting lines such as:
+```
+#ifdef BLIS_FAMILY_INTELAVX
+    id = bli_cpuid_query_id();
+#endif
+```
+This results in `bli_cpuid_query_id()` being called, which will return the `arch_t` ID value corresponding to the hardware detected by `CPUID`.
 
 ## Adding a new sub-configuration
 
