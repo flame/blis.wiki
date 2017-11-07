@@ -483,7 +483,7 @@ The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the 
     id = bli_cpuid_query_id();
 #endif
 ```
-This results in `bli_cpuid_query_id()` being called, which will return the `arch_t` ID value corresponding to the hardware detected by `CPUID`. (If your family is not x86_64, then you'll need some other heuristic to determine how to choose the correct sub-configuration at runtime. Please contact the [blis-devel](http://groups.google.com/group/blis-devel) mailing list for further guidance, or [open an issue](https://github.com/flame/blis/issues).)
+This results in `bli_cpuid_query_id()` being called, which will return the `arch_t` ID value corresponding to the hardware detected by `CPUID`. (If your family is not x86_64, then you'll need some other heuristic to determine how to choose the correct sub-configuration at runtime. When in doubt, please [open an issue](https://github.com/flame/blis/issues) to begin a dialogue with developers.)
 
 ## Adding a new sub-configuration
 
