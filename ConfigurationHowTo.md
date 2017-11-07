@@ -439,6 +439,35 @@ This variant of the kernel-to-config map is formatted as a series of "sub-config
 
 ## Adding a new configuration family
 
+Adding a new umbrella configuration family is fairly straightforward, and can be done via the following steps.
+
+1. _**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. For example, if we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set, we could add the following line:
+```
+intelavx: haswell sandybridge
+```
+Notice that we left out the Core2-based `penryn` sub-configuration since it targets hardware that only supports SSE vector instructions.
+
+2. _**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new family. To continue our previous example, let's name the directory `intelavx` since that is the name of our new family.
+```
+$ mkdir config/intelavx
+$ ls config
+$ ls config
+amd64      cortexa15  excavator  intel64   knl     piledriver   steamroller
+bgq        cortexa57  generic    intelavx  old     power7       template
+bulldozer  cortexa9   haswell    knc       penryn  sandybridge  zen
+```
+We also need to create `bli_family_intelavx.h` and `make_defs.mk` files inside our new sub-directory. Since they will be very similar to those of the `intel64` family's files, we can copy those files over and then modify them accordingly:
+```
+$ cp config/intel64/bli_family_intel64.h config/intelavx/bli_family_intelavx.h
+$ cp config/intel64/make_defs.mk config/intelavx/
+```
+Then we update the configuration name inside of `make_defs.mk`:
+```
+THIS_CONFIG    := intelavx
+```
+and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_intel64.h` header file should be updated, though in our case it does not need any changes; the original file is empty and thus the copied file can remain empty as well.
+
+
 ## Adding a new sub-configuration
 
 
