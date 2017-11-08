@@ -456,13 +456,9 @@ This variant of the kernel-to-config map is formatted as a series of "sub-config
 
 Adding support for a new umbrella configuration family in BLIS is fairly straightforward, and can be done via the following steps.
 
-_**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. For example, if we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set, we could add the following line:
-```
-intelavx: haswell sandybridge
-```
-Notice that we left out the Core2-based `penryn` sub-configuration since it targets hardware that only supports SSE vector instructions.
 
-_**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new family. To continue our previous example, let's name the directory `intelavx` since that is the name of our new family.
+
+_**Create and populate the family directory.**_ First, we must create a directory in `config` that corresponds to the new family. Suppose we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set. In this case, let's assume we would name the family `intelavx`. Thus, we would name our directory `intelavx`.
 ```
 $ mkdir config/intelavx
 $ ls config/intelavx
@@ -480,6 +476,8 @@ First, we update the configuration name inside of `make_defs.mk`:
 THIS_CONFIG    := intelavx
 ```
 and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_intel64.h` header file should be updated, though in our case it does not need any changes; the original file is empty and thus the copied file can remain empty as well.
+
+
 
 _**Add support within the framework source code.**_ Lastly, we need to update the BLIS framework source code so that the new configuration family is recognized and supported. Configuration families require updates to two files.
 
@@ -501,9 +499,18 @@ This results in `bli_cpuid_query_id()` being called, which will return the `arch
 
 
 
+_**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. Since we want the family to include only BLIS sub-configurations that support AVX, we would add the following line:
+```
+intelavx: haswell sandybridge
+```
+Notice that we left out the Core2-based `penryn` sub-configuration since it targets hardware that only supports SSE vector instructions.
+
+
 ## Adding a new sub-configuration
 
 Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps. Throughout this section, we will use the `knl` (Knight's Landing) configuration as an example to illustrate the typical changes necessary to various files in BLIS.
+
+
 
 _**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new sub-configuration.
 ```
@@ -540,30 +547,13 @@ and while we're editing the file, we can make any other changes to compiler flag
 ```
 Finally, we update `bli_cntx_init_knl.h` to initialize the context with the appropriate kernel function pointers and blocksize values.
 
-_**Update the configuration registry.**_ Lastly, we update the `config_registry` file so that it defines the new sub-configuration. For example, if we want to define a sub-configuration called `knl` that used only `knl` kernels, we would add the following line:
-```
-knl: knl
-```
-If, when defining `bli_cntx_init_knl()`, we referenced kernels from a non-native kernel set--say, those of `haswell`--in addition to `knl`-specific kernels, we would need to explicitly pull in both `knl` and `haswell` kernel sets:
-```
-knl: knl/knl/haswell
-```
+
+
+_**Add support within the framework source code.**_ We also need to update the BLIS framework source code so that the new sub-configuration is recognized and supported. Sub-configurations require updates to four files--six if hardware detection logic is added.
 
 
 
-
-_**Add hardware detection logic.**_ The first thing to consider when adding support for a new configuration is to ask yourself whether it will require additional logic to detect the hardware targeted by the sub-configuration. (In most cases, when adding a new configuration, it is because you wish to add support for a new microarchitecture that is substantially different from previous, already-supported microarchitectures.) Check the current implementation of `bli_cpuid_query_id()` in [bli_cpuid.c](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.c). If there are no microarchitectures that are closely related to the one for which you wish to add support, then you'll need to insert logic into the file that will detect the presence of the new hardware based on the results of the `CPUID` function (assuming the new microarchitecture belongs to the x86_64 architecture family). For example, when support for `knl` was added, this entailed adding the following code block to `bli_cpuid_query_id()`:
-```
-#ifdef BLIS_CONFIG_KNL
-    if ( bli_cpuid_is_knl( family, model, features ) )
-        return BLIS_ARCH_KNL;
-#endif
-```
-and then defining `bli_cpuid_is_knl()` to check for various processor features known to be present on `knl` systems. This function returns a boolean to indicate whether or not the architecture appears to be a `knl` system. In this example, our search algorithm assumes that (a) no microarchitecture newer than `knl` exists, or (b) if newer microarchitectures do exist, they have already been ruled out as a match against the detected hardware. Checking for microarchitectural matches from most recent to most dated ensures that BLIS selects the most recent configuration that still corresponds to all of the features detected in the hardware on which BLIS is running.
-
-After defining the function `bli_cpuid_is_knl()`, we also updated [bli_cpuid.h](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.h) to contain a prototype for the function.
-
-_**Define the new architecture ID.**_ Next, we need to define an ID for the microarchitecture for which we are adding support. All microarchitecture type IDs are defined in [bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h) as an enumerated type that we `typedef` to `arch_t`. To support `knl`, we added a new enumerated type value `BLIS_ARCH_KNL`:
+**`frame/include/bli_type_defs.h`**. Next, we need to define an ID to associate with the microarchitecture for which we are adding support. All microarchitecture type IDs are defined in [bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h) as an enumerated type that we `typedef` to `arch_t`. To support `knl`, we added a new enumerated type value `BLIS_ARCH_KNL`:
 ```
 typedef enum
 {
@@ -595,6 +585,59 @@ Additionally, you'll need to update the definition of `BLIS_NUM_ARCHS` to reflec
 #define BLIS_NUM_ARCHS 16
 ```
 
+
+**`frame/base/bli_gks.c`**. We must also update the global kernel structure, or gks, to register the new sub-configuration. Sub-configuration registration occurs in bli_gks_init(). For `knl`, updating this function amounts to inserting the following lines
+```
+#ifdef BLIS_CONFIG_KNL
+        bli_gks_register_cntx( BLIS_ARCH_KNL, bli_cntx_init_knl,
+                                              bli_cntx_init_knl_ref,
+                                              bli_cntx_init_knl_ind );
+#endif
+```
+This function submits pointers to various context initialization functions to the global kernel structure, which are then stored and called at the appropriate time. The functions **must** be named strictly according to the format shown in the example above, with `knl` replaced with the sub-configuration name. Also, note the call to `bli_gks_register_cntx` is guarded by `BLIS_CONFIG_KNL`. This macro is automatically `#defined` by the build system if and when the `knl` sub-configuration is enabled at configure-time, either directly as a singleton family or indirectly via an umbrella family.
+
+
+
+**`frame/base/bli_arch.c`**. This file must be updated so that `bli_arch_query_id()` returns the correct `arch_t` architecture ID value to the caller. `bli_arch_query_id()` is called when the framework is trying to choose which sub-configuration to use at runtime. When adding support for a sub-configuration, this amounts to adding a block of code such as:
+```
+#ifdef BLIS_FAMILY_KNL
+    id = BLIS_ARCH_KNL;
+#endif
+```
+The `BLIS_FAMILY_KNL` macro is automatically `#defined` by the build system if the `knl` sub-configuration was targeted directly as a singleton family at configure-time. Other ID values are returned only if their respective family macros are defined. (Recall that only one family is ever enabled at time.) If, however, the `knl` sub-configuration was enabled indirectly via an umbrella family, `bli_arch_query_id()` will return the `arch_t` ID value via the lines similar to the following:
+```
+#ifdef BLIS_FAMILY_INTEL64
+    id = bli_cpuid_query_id();
+#endif
+#ifdef BLIS_FAMILY_AMD64
+    id = bli_cpuid_query_id();
+#endif
+```
+Supporting runtime detection of `knl` microarchitectures requires adding `knl` support to `bli_cpuid_query_id()`, which is addressed in the next step.
+
+
+
+**`frame/base/bli_cpuid.[ch]`**. To support the aforementioned runtime microarchitecture detection, the function `bli_cpuid_query_id()`, defined in [bli_cpuid.c](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.c), will need to be updated. Specifically, we need to insert logic that will detect the presence of the new hardware based on the results of the `CPUID` function (assuming the new microarchitecture belongs to the x86_64 architecture family). For example, when support for `knl` was added, this entailed adding the following code block to `bli_cpuid_query_id()`:
+```
+#ifdef BLIS_CONFIG_KNL
+    if ( bli_cpuid_is_knl( family, model, features ) )
+        return BLIS_ARCH_KNL;
+#endif
+```
+Additionally, we had to define the function `bli_cpuid_is_knl()`, which checks for various processor features known to be present on `knl` systems and returns a boolean `TRUE` if all relevant feature checks are satisfied by the hardware. Note that the order in which we check for the features expected by each sub-configuration is important. We must check for microarchitectural matches from most recent to most dated. This prevents an older sub-configuration from being selected on newer hardware when a newer sub-configuration would have also matched.
+
+After defining the function `bli_cpuid_is_knl()`, we also updated [bli_cpuid.h](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.h) to contain a prototype for the function.
+
+
+
+_**Update the configuration registry.**_ Lastly, we update the `config_registry` file so that it defines the new sub-configuration. For example, if we want to define a sub-configuration called `knl` that used only `knl` kernels, we would add the following line:
+```
+knl: knl
+```
+If, when defining `bli_cntx_init_knl()`, we referenced kernels from a non-native kernel set--say, those of `haswell`--in addition to `knl`-specific kernels, we would need to explicitly pull in both `knl` and `haswell` kernel sets:
+```
+knl: knl/knl/haswell
+```
 
 
 ***
