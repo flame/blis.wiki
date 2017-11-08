@@ -475,7 +475,7 @@ We also need to create `bli_family_intelavx.h` and `make_defs.mk` files inside o
 $ cp config/intel64/bli_family_intel64.h config/intelavx/bli_family_intelavx.h
 $ cp config/intel64/make_defs.mk config/intelavx/
 ```
-Then we update the configuration name inside of `make_defs.mk`:
+First, we update the configuration name inside of `make_defs.mk`:
 ```
 THIS_CONFIG    := intelavx
 ```
@@ -504,6 +504,53 @@ This results in `bli_cpuid_query_id()` being called, which will return the `arch
 ## Adding a new sub-configuration
 
 Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps. Throughout this section, we will use the `knl` (Knight's Landing) configuration as an example to illustrate the typical changes necessary to various files in BLIS.
+
+_**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new sub-configuration. For example, if we want to define a sub-configuration called `knl` that used only `knl` kernels, we would add the following line:
+```
+knl: knl
+```
+If we wanted certain AVX2/FMA-based kernels, we would explicitly pull in both `knl` and `haswell` kernel sets:
+```
+knl: knl/knl/haswell
+```
+
+_**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new sub-configuration.
+```
+$ mkdir config/knl
+$ ls config
+amd64      cortexa15  excavator  intel64  old         power7       template
+bgq        cortexa57  generic    knc      penryn      sandybridge  zen
+bulldozer  cortexa9   haswell    knl      piledriver  steamroller
+```
+We also need to create `bli_cntx_init_knl.c`, `bli_family_intelavx.h`, and `make_defs.mk` files inside our new sub-directory. Since they will be very similar to those of the `haswell` sub-configuration's files, we can copy those files over and then modify them accordingly:
+```
+$ cp config/haswell/bli_cntx_init_haswell.c config/knl/bli_cntx_init_knl.c
+$ cp config/haswell/bli_family_haswell.h config/knl/bli_family_knl.h
+$ cp config/haswell/make_defs.mk config/knl/
+```
+First, we update the configuration name inside of `make_defs.mk`:
+```
+THIS_CONFIG    := knl
+```
+and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_knl.h` header file should be updated as needed. Since the number of vector registers and the vector register size on `knl` differ from the defaults, we must explicitly set them. Furthermore, provided that a macro `BLIS_NO_HBWMALLOC` is not set, we use a different implementation of `malloc()` and `free()` and include that implementation's header file. 
+```
+#define BLIS_SIMD_NUM_REGISTERS  32
+#define BLIS_SIMD_SIZE           64
+
+#ifdef BLIS_NO_HBWMALLOC
+  #include <stdlib.h>
+  #define BLIS_MALLOC_POOL malloc
+  #define BLIS_FREE_POOL free
+#else
+  #include <hbwmalloc.h>
+  #define BLIS_MALLOC_POOL hbw_malloc
+  #define BLIS_FREE_POOL hbw_free
+#endif
+```
+Finally, we update `bli_cntx_init_knl.h` to initialize the context with the appropriate kernel function pointers and blocksize values.
+
+
+
 
 _**Add hardware detection logic.**_ The first thing to consider when adding support for a new configuration is to ask yourself whether it will require additional logic to detect the hardware targeted by the sub-configuration. (In most cases, when adding a new configuration, it is because you wish to add support for a new microarchitecture that is substantially different from previous, already-supported microarchitectures.) Check the current implementation of `bli_cpuid_query_id()` in [bli_cpuid.c](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.c). If there are no microarchitectures that are closely related to the one for which you wish to add support, then you'll need to insert logic into the file that will detect the presence of the new hardware based on the results of the `CPUID` function (assuming the new microarchitecture belongs to the x86_64 architecture family). For example, when support for `knl` was added, this entailed adding the following code block to `bli_cpuid_query_id()`:
 ```
