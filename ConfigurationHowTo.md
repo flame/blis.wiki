@@ -450,8 +450,7 @@ Notice that we left out the Core2-based `penryn` sub-configuration since it targ
 _**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new family. To continue our previous example, let's name the directory `intelavx` since that is the name of our new family.
 ```
 $ mkdir config/intelavx
-$ ls config
-$ ls config
+$ ls config/intelavx
 amd64      cortexa15  excavator  intel64   knl     piledriver   steamroller
 bgq        cortexa57  generic    intelavx  old     power7       template
 bulldozer  cortexa9   haswell    knc       penryn  sandybridge  zen
