@@ -12,6 +12,8 @@ A _configuration family_ simply specifies a collection of other registered sub-c
 
 Both of these configuration types are organized as directories of files, and then "registered" into a configuration registry file named `config_registry` in the top-level directory.
 
+
+
 ## Sub-configurations
 
 A sub-configuration is represented by a sub-directory of the `config` directory in the top-level of the BLIS distribution:
@@ -32,6 +34,8 @@ A sub-configuration usually contains just three files:
   * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags to use during compilation. Specifically, the values defined in this file are used whenever compiling source code specific to the sub-configuration (i.e., reference kernels and optimized kernels). If the sub-configuration is the target of `configure`, then these flags are also used to compile general framework code.
 
 Providing these three components constitutes a complete sub-configuration. A more detailed walkthrough of each file will follow.
+
+
 
 ### bli_cntx_init_*.c
 
@@ -147,6 +151,8 @@ fooarch: fooarch/fooarch/bararch
 ```
 Interpreting the line left-to-right: the `fooarch` configuration family contains only itself, `fooarch`, but must be able to refer to kernels from its own kernel set (`fooarch`) as well as kernels belonging to the `bararch` kernel set.
 
+
+
 ### bli_family_*.h
 
 This file is conditionally `#included` only for the configuration family targeted at configure-time. For example, if you run `./configure haswell`, `bli_family_haswell.h` will be `#included`, and if you run `./configure intel64`, `bli_family_intel64.h` will be `#included`. The header file is `#included` by [frame/include/bli_arch_config.h](https://github.com/flame/blis/blob/master/frame/include/bli_arch_config.h). (NOTE: This file needs to be updated when adding support for new configurations.)
@@ -199,6 +205,8 @@ The value `BLIS_HEAP_ADDR_ALIGN_SIZE` defines the alignment used when allocating
 The value `BLIS_HEAP_STRIDE_ALIGN_SIZE` defines the alignment used for so-called "leading dimensions" (i.e. column strides for column-stored matrices, and row strides for row-stored matrices) when creating BLIS matrices via the object-based API (e.g. `bli_obj_create()`). While setting `BLIS_HEAP_ADDR_ALIGN_SIZE` guarantees alignment for the first column (or row), creating a matrix with certain dimension values (_m_ and _n_) may cause subsequent columns (or rows) to be misaligned. Setting this value to `BLIS_SIMD_ALIGN_SIZE` may be desirable. Additional alignment may or may not be beneficial.
 
 The value `BLIS_POOL_ADDR_ALIGN_SIZE` defines the alignment used when allocating blocks to the internal memory pools used to manage packing buffers. Any block of memory returned by the memory allocator is guaranteed to be aligned to this value. Aligning these blocks to the virtual memory page size (usually 4096 bytes) is standard practice.
+
+
 
 ### make_defs.mk
 
@@ -286,6 +294,8 @@ A configuration family contains a subset of the files contained within a sub-con
 
 With these two files defined and present, the configuration family is properly constituted and ready to be registered within the configuration registry.
 
+
+
 ## Configuration registry
 
 The configuration registry is the official place for declaring a sub-configuration or configuration family. Unless a configuration (singleton or family) is declared within the registry, `configure` will not accept it as a valid configuration target at configure-time.
@@ -297,6 +307,8 @@ _**Configuration list.**_ First and foremost, the registry needs to enumerate th
 _**Kernel list.**_ Next, the registry needs to specify the list of kernel sets that will be needed by each sub-configuration, and by proxy, each configuration family. It's easy to think of different configurations as corresponding to different microarchitectures, and that generally holds true. It might also be tempting to think of each microarchitecture as having its own set of kernels. However, in practice, we find that many microarchitectures' kernels are identical to those of a previous microarchitectural revision. Thus, sometimes a sub-configuration will wish to simply use a kernel set that is native to a different configuration. In these cases, there is not a one-to-one mapping of sub-configuration names to kernel set names, and therefore the configuration registry must separately specify the kernel sets needed by any sub-configuration or configuration family.
 
 _**Kernel-to-configuration map.**_ Lastly, and most subtly, for each kernel set in the kernel list, the registry needs to specify the sub-configuration(s) that depend on the kernel set. Notice that the kernel list can be obtained by mapping sub-configurations to kernel sets they require. This kernel-to-configuration map tracks the reverse dependency and helps us answer: for any given kernel set, which sub-configurations caused the kernel set to be pulled into the build? This mapping is needed when determining which sub-configuration's compiler flags (as defined in its `make_defs.mk` file) to use when compiling that kernel set. The most obvious solution to this problem would have been to associate compiler flags with the individual kernel sets. However, given the desire to share kernel sets among sub-configurations, we needed the flexibility of applying different compiler flags to any given kernel set based on the sub-configuration that would be utilizing the kernel set. In the case that multiple sub-configurations pull in the same kernel set, a set of heuristics is used to choose between the sub-configurations so that a single set of compiler flags can be chosen.
+
+
 
 ### Walkthrough
 
@@ -364,6 +376,7 @@ zen:         zen/zen/haswell/sandybridge
 This line (which is hypothetical and does not appear in the above example) defines the zen singleton family in terms of only the `zen` sub-configuration, and provides that sub-configuration access to `zen`, `haswell`, and `sandybridge` kernel sets.
 
 Notice that while kernel sets usually correspond to a sub-configuration, they do not always. For example, while the `armv7a` and `armv8a` kernel sets are referenced in the example, there do not exist any registered sub-configurations by those names. However, the kernel directories exist and the kernel sets appear in the definitions of a few `cortex` singleton families.
+
 
 
 ### Printing the configuration registry lists
@@ -437,9 +450,11 @@ configure:   sandybridge:zen
 ```
 This variant of the kernel-to-config map is formatted as a series of "sub-configuration:kernel-set" pairs. These pairs are used during the processing of the top-level `Makefile` to determine which sub-configuration's compiler flags should be used when compiling the source code within each kernel set.
 
+
+
 ## Adding a new configuration family
 
-Adding a new umbrella configuration family is fairly straightforward, and can be done via the following steps.
+Adding support for a new umbrella configuration family in BLIS is fairly straightforward, and can be done via the following steps.
 
 _**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. For example, if we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set, we could add the following line:
 ```
@@ -482,9 +497,14 @@ The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the 
     id = bli_cpuid_query_id();
 #endif
 ```
-This results in `bli_cpuid_query_id()` being called, which will return the `arch_t` ID value corresponding to the hardware detected by `CPUID`. (If your family is not x86_64, then you'll need some other heuristic to determine how to choose the correct sub-configuration at runtime. When in doubt, please [open an issue](https://github.com/flame/blis/issues) to begin a dialogue with developers.)
+This results in `bli_cpuid_query_id()` being called, which will return the `arch_t` ID value corresponding to the hardware detected by `CPUID`. (If your configuration family does not consist of x86_64 architectures, then you'll need some other heuristic to determine how to choose the correct sub-configuration at runtime. When in doubt, please [open an issue](https://github.com/flame/blis/issues) to begin a dialogue with developers.)
+
+
 
 ## Adding a new sub-configuration
+
+Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps.
+
 
 
 
