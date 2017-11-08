@@ -505,15 +505,6 @@ This results in `bli_cpuid_query_id()` being called, which will return the `arch
 
 Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps. Throughout this section, we will use the `knl` (Knight's Landing) configuration as an example to illustrate the typical changes necessary to various files in BLIS.
 
-_**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new sub-configuration. For example, if we want to define a sub-configuration called `knl` that used only `knl` kernels, we would add the following line:
-```
-knl: knl
-```
-If we wanted certain AVX2/FMA-based kernels, we would explicitly pull in both `knl` and `haswell` kernel sets:
-```
-knl: knl/knl/haswell
-```
-
 _**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new sub-configuration.
 ```
 $ mkdir config/knl
@@ -548,6 +539,15 @@ and while we're editing the file, we can make any other changes to compiler flag
 #endif
 ```
 Finally, we update `bli_cntx_init_knl.h` to initialize the context with the appropriate kernel function pointers and blocksize values.
+
+_**Update the configuration registry.**_ Lastly, we update the `config_registry` file so that it defines the new sub-configuration. For example, if we want to define a sub-configuration called `knl` that used only `knl` kernels, we would add the following line:
+```
+knl: knl
+```
+If, when defining `bli_cntx_init_knl()`, we referenced kernels from a non-native kernel set--say, those of `haswell`--in addition to `knl`-specific kernels, we would need to explicitly pull in both `knl` and `haswell` kernel sets:
+```
+knl: knl/knl/haswell
+```
 
 
 
