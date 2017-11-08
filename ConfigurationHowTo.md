@@ -505,10 +505,25 @@ This results in `bli_cpuid_query_id()` being called, which will return the `arch
 
 Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps.
 
+_**Add hardware detection logic.**_ The first thing to consider when adding support for a new configuration is to ask yourself whether it will require additional logic to detect the hardware targeted by the sub-configuration. (In most cases, when adding a new configuration, it is because you wish to add support for a new microarchitecture that is substantially different from previous, already-supported microarchitectures.) Check the current implementation of `bli_cpuid_query_id()` in [bli_cpuid.c](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.c). If there are no microarchitectures that are closely related to the one for which you wish to add support, then you'll need to insert logic into the file that will detect the presence of the new hardware based on the results of the `CPUID` function (assuming the new microarchitecture belongs to the x86_64 architecture family). For example, when support for Knight's Landing (`knl`) was added, this entailed adding the following code block to `bli_cpuid_query_id()`:
+```
+#ifdef BLIS_CONFIG_KNL
+    if ( bli_cpuid_is_knl( family, model, features ) )
+        return BLIS_ARCH_KNL;
+#endif
+```
+and then defining `bli_cpuid_is_knl()` to check for various processor features known to be present on `knl` systems. This function returns a boolean to indicate whether or not the architecture appears to be a `knl` system. In this example, our search algorithm assumes that (a) no microarchitecture newer than `knl` exists, or (b) if newer microarchitectures do exist, they have already been ruled out as a match against the detected hardware. Checking for microarchitectural matches from most recent to most dated ensures that BLIS selects the most recent configuration that still corresponds to all of the features detected in the hardware on which BLIS is running.
+
+After defining the function `bli_cpuid_is_knl()`, we also updated [bli_cpuid.h](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.h) to contain a prototype for the function.
+
+_**Define the new architecture ID.**_
+
+the selected sub-configuration will always match the most recent configuration that matches the hardware.
 
 
-
-
+***
+***
+***
 ***
 ***
 ***
