@@ -503,9 +503,9 @@ This results in `bli_cpuid_query_id()` being called, which will return the `arch
 
 ## Adding a new sub-configuration
 
-Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps.
+Adding support for a new-subconfiguration to BLIS is similar to adding support for a family, though there are a few additional steps. Throughout this section, we will use the `knl` (Knight's Landing) configuration as an example to illustrate the typical changes necessary to various files in BLIS.
 
-_**Add hardware detection logic.**_ The first thing to consider when adding support for a new configuration is to ask yourself whether it will require additional logic to detect the hardware targeted by the sub-configuration. (In most cases, when adding a new configuration, it is because you wish to add support for a new microarchitecture that is substantially different from previous, already-supported microarchitectures.) Check the current implementation of `bli_cpuid_query_id()` in [bli_cpuid.c](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.c). If there are no microarchitectures that are closely related to the one for which you wish to add support, then you'll need to insert logic into the file that will detect the presence of the new hardware based on the results of the `CPUID` function (assuming the new microarchitecture belongs to the x86_64 architecture family). For example, when support for Knight's Landing (`knl`) was added, this entailed adding the following code block to `bli_cpuid_query_id()`:
+_**Add hardware detection logic.**_ The first thing to consider when adding support for a new configuration is to ask yourself whether it will require additional logic to detect the hardware targeted by the sub-configuration. (In most cases, when adding a new configuration, it is because you wish to add support for a new microarchitecture that is substantially different from previous, already-supported microarchitectures.) Check the current implementation of `bli_cpuid_query_id()` in [bli_cpuid.c](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.c). If there are no microarchitectures that are closely related to the one for which you wish to add support, then you'll need to insert logic into the file that will detect the presence of the new hardware based on the results of the `CPUID` function (assuming the new microarchitecture belongs to the x86_64 architecture family). For example, when support for `knl` was added, this entailed adding the following code block to `bli_cpuid_query_id()`:
 ```
 #ifdef BLIS_CONFIG_KNL
     if ( bli_cpuid_is_knl( family, model, features ) )
@@ -516,9 +516,38 @@ and then defining `bli_cpuid_is_knl()` to check for various processor features k
 
 After defining the function `bli_cpuid_is_knl()`, we also updated [bli_cpuid.h](https://github.com/flame/blis/blob/master/frame/base/bli_cpuid.h) to contain a prototype for the function.
 
-_**Define the new architecture ID.**_
+_**Define the new architecture ID.**_ Next, we need to define an ID for the microarchitecture for which we are adding support. All microarchitecture type IDs are defined in [bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h) as an enumerated type that we `typedef` to `arch_t`. To support `knl`, we added a new enumerated type value `BLIS_ARCH_KNL`:
+```
+typedef enum
+{
+    BLIS_ARCH_KNL,
+    BLIS_ARCH_KNC,
+    BLIS_ARCH_HASWELL,
+    BLIS_ARCH_SANDYBRIDGE,
+    BLIS_ARCH_PENRYN,
 
-the selected sub-configuration will always match the most recent configuration that matches the hardware.
+    BLIS_ARCH_ZEN,
+    BLIS_ARCH_EXCAVATOR,
+    BLIS_ARCH_STEAMROLLER,
+    BLIS_ARCH_PILEDRIVER,
+    BLIS_ARCH_BULLDOZER,
+
+    BLIS_ARCH_CORTEXA57,
+    BLIS_ARCH_CORTEXA15,
+    BLIS_ARCH_CORTEXA9,
+
+    BLIS_ARCH_POWER7,
+    BLIS_ARCH_BGQ,
+
+    BLIS_ARCH_GENERIC
+
+} arch_t;
+```
+Additionally, you'll need to update the definition of `BLIS_NUM_ARCHS` to reflect the total number of enumerated `arch_t` values:
+```
+#define BLIS_NUM_ARCHS 16
+```
+
 
 
 ***
