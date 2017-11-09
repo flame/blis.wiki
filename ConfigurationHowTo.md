@@ -481,7 +481,7 @@ and while we're editing the file, we can make any other changes to compiler flag
 
 _**Add support within the framework source code.**_ Lastly, we need to update the BLIS framework source code so that the new configuration family is recognized and supported. Configuration families require updates to two files.
 
-**`frame/include/bli_arch_config.h`**. This file must be updated to `#include` the `bli_arch_intelavx.h` header file. Notice that the preprocessor statement should be guarded as follows:
+**`frame/include/bli_arch_config.h`**. This file must be updated to `#include` the `bli_family_intelavx.h` header file. Notice that the preprocessor statement should be guarded as follows:
 ```
 #ifdef BLIS_FAMILY_INTELAVX
 #include "bli_family_intelavx.h"
@@ -489,7 +489,7 @@ _**Add support within the framework source code.**_ Lastly, we need to update th
 ```
 The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the family targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
 
-**`frame/base/bli_arch.c`**. This file must be updated so that bli_arch_query_id() returns the correct `arch_t` architecture ID value to the caller. This function is called when the framework is trying to choose which sub-configuration to use at runtime. For x86_64 architectures, this is supported via the `CPUID` instruction, as implemented via `bli_cpuid_query_id()`. Thus, you can simply mimic what is done for the `intel64` family by inserting lines such as:
+**`frame/base/bli_arch.c`**. This file must be updated so that `bli_arch_query_id()` returns the correct `arch_t` architecture ID value to the caller. This function is called when the framework is trying to choose which sub-configuration to use at runtime. For x86_64 architectures, this is supported via the `CPUID` instruction, as implemented via `bli_cpuid_query_id()`. Thus, you can simply mimic what is done for the `intel64` family by inserting lines such as:
 ```
 #ifdef BLIS_FAMILY_INTELAVX
     id = bli_cpuid_query_id();
@@ -545,7 +545,7 @@ and while we're editing the file, we can make any other changes to compiler flag
   #define BLIS_FREE_POOL hbw_free
 #endif
 ```
-Finally, we update `bli_cntx_init_knl.h` to initialize the context with the appropriate kernel function pointers and blocksize values.
+Finally, we update `bli_cntx_init_knl.c` to initialize the context with the appropriate kernel function pointers and blocksize values. The functions used to perform this initialization are explained in [an earlier section](ConfigurationHowTo#bli_cntx_init_c) of this document.
 
 
 
@@ -595,6 +595,20 @@ Additionally, you'll need to update the definition of `BLIS_NUM_ARCHS` to reflec
 #endif
 ```
 This function submits pointers to various context initialization functions to the global kernel structure, which are then stored and called at the appropriate time. The functions **must** be named strictly according to the format shown in the example above, with `knl` replaced with the sub-configuration name. Also, note the call to `bli_gks_register_cntx` is guarded by `BLIS_CONFIG_KNL`. This macro is automatically `#defined` by the build system if and when the `knl` sub-configuration is enabled at configure-time, either directly as a singleton family or indirectly via an umbrella family.
+
+
+
+**`frame/include/bli_arch_config.h`**. This file must be updated to generate prototypes for the `bli_cntx_init*()` functions, including the developer-provided function `bli_cntx_init_knl()` (defined in `config/knl/bli_cntx_init_knl.c`).
+
+
+
+`#include` the `bli_family_knl.h` header file. Notice that the preprocessor statement should be guarded as follows:
+```
+#ifdef BLIS_FAMILY_INTELAVX
+#include "bli_family_intelavx.h"
+#endif
+```
+The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the family targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
 
 
 
