@@ -487,7 +487,7 @@ _**Add support within the framework source code.**_ Lastly, we need to update th
 #include "bli_family_intelavx.h"
 #endif
 ```
-The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the family targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
+The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for whatever family was targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
 
 **`frame/base/bli_arch.c`**. This file must be updated so that `bli_arch_query_id()` returns the correct `arch_t` architecture ID value to the caller. This function is called when the framework is trying to choose which sub-configuration to use at runtime. For x86_64 architectures, this is supported via the `CPUID` instruction, as implemented via `bli_cpuid_query_id()`. Thus, you can simply mimic what is done for the `intel64` family by inserting lines such as:
 ```
@@ -599,16 +599,24 @@ This function submits pointers to various context initialization functions to th
 
 
 **`frame/include/bli_arch_config.h`**. This file must be updated to generate prototypes for the `bli_cntx_init*()` functions, including the developer-provided function `bli_cntx_init_knl()` (defined in `config/knl/bli_cntx_init_knl.c`).
-
-
-
-`#include` the `bli_family_knl.h` header file. Notice that the preprocessor statement should be guarded as follows:
 ```
-#ifdef BLIS_FAMILY_INTELAVX
-#include "bli_family_intelavx.h"
+#ifdef BLIS_CONFIG_KNL
+CNTX_INIT_PROTS( knl )
 #endif
 ```
-The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for the family targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
+Here, the `CNTX_INIT_PROTS` macro generates the appropriate prototypes based on the name of the sub-configuration. Next, we must `#include` the `bli_family_knl.h` header file, just as we would if we were adding support for an umbrella family:
+```
+#ifdef BLIS_FAMILY_KNL
+#include "bli_family_knl.h"
+#endif
+```
+As before with umbrella families, the `BLIS_FAMILY_KNL` is automatically defined by the build system for whatever family was targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined. The final modification to `bli_arch_config.h` should only be made when the sub-configuration being added also corresponds to a kernel set by the same name. In our case, we are indeed adding a `knl` kernel set. Thus, we must `#include` the `bli_kernels_knl.h` header file, which is expected to reside inside of `kernels/knl`. This file should provide prototypes for all of the kernel functions present in the `knl` kernel set.
+```
+#ifdef BLIS_KERNELS_KNL
+#include "bli_kernels_knl.h"
+#endif
+```
+The `BLIS_KERNELS_KNL` macro is automatically defined by the build system when the `knl` kernel set is required.
 
 
 
