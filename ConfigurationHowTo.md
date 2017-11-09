@@ -14,6 +14,7 @@
 * **[Adding a new kernel set](ConfigurationHowTo#adding-a-new-kernel-set)**
 * **[Adding a new configuration family](ConfigurationHowTo#adding-a-new-configuration-family)**
 * **[Adding a new sub-configuration](ConfigurationHowTo#adding-a-new-sub-configuration)**
+* **[Further development topics](ConfigurationHowTo#further-development-topics)**
 
 This wiki describes how to create, edit, and manage BLIS framework configurations. The target audience is primarily BLIS developers who write (or tinker with) BLIS kernels.
 
@@ -710,58 +711,38 @@ knl: knl/knl/haswell
 ```
 
 
-***
-***
-***
-***
-***
-***
-
-
-Different configurations were authored by different developers. To look up who contributed each BLIS configuration (and/or its associated kernels) please see the `CREDITS` file in the top-level directory. You may contact these and other developers via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list. Although you may also contact these individuals directly if you have their contact info, we encourage you to use the mailing list to foster discussion and keep everyone in the loop.
-
-## Creating a framework configuration
-
-### `template` configuration and kernels
-
-However, for the most up-to-date documentation, please refer to the [BLIS Kernels guide](KernelsHowTo).
-
-
-### `bli_kernel.h`
-
-
-
-
-### Configuration checklist
-
-Before running the `configure` script with your new configuration, make sure that the following tasks have been completed:
-  * `config/<configname>` exists and is a directory, where `<configname>` is the name of the configuration you wish to use when building a BLIS library.
-  * `config/<configname>/bli_config.h` exists and contains the appropriate definitions (to override defaults).
-  * `config/<configname>/bli_kernel.h` exists and contains the appropriate kernel definitions, including cache and register blocksizes.
-  * `config/<configname>/make_defs.mk` exists and contains the required build definitions, such as your choice of compiler and compiler flags.
-  * `config/<configname>/<kernel_dir>` exists and is either a symbolic link to a directory **or** an actual directory of kernels and kernel headers. If you are just compiling a reference implementation of BLIS, this symbolic link is not needed.
-
-Once the configuration sub-directory exists and is complete, you are ready to run the `configure` script, as described in [Step 2 of the BLIS build system wiki](BuildSystem#step-2-make-configuration).
-
-
 ## Further Development Topics
 
-### Switching configurations
+### Querying the current configuration
 
-The BLIS build system was designed to allow a developer to work with multiple framework configurations simultaneously. For example, the build system allows you to create a configuration that is oriented towards debugging and then another similar configuration that requests various kinds of compiler optimizations. Or, you might have yet another configuration to test out a new kernel that you just wrote. All of these configurations can co-exist together in the `config` directory. (The BLIS build system will **never** delete any of these directories, not even when executing a full clean via `make distclean`.) And switching between these configurations is easy; simply run `./configure <configname>`, where `<configname>` is the configuration you want to switch to. The script will prepare the build system for compiling for that configuration. If you are ever unsure which configuration is "active", simply run:
+If you are ever unsure which configuration is "active", or the configuration parameters that were specified (or implied by default) at configure-time, simply run:
 
 ```
-  $ make showconfig
-  Current configuration is 'reference', located in './config/reference'
+$ make showconfig
+configuration family:  intel64
+sub-configurations:    haswell sandybridge penryn
+requisite kernels:     haswell sandybridge penryn
+kernel-to-config map:  haswell:haswell penryn:penryn sandybridge:sandybridge
+-----------------------
+BLIS version string:   0.2.2-73
+install prefix:        /home/field/blis
+debugging status:      off
+multithreading status: no
+enable BLAS API?       yes
+enable CBLAS API?      no
+build static library?  yes
+build shared library?  no
 ```
 
-This will tell you the current configuration, which is stored in the `config.mk` file.
+This will tell you the current configuration name, the [configuration registry lists](ConfigurationHowTo#printing-the-configuration-registry-lists), as well as other information stored by `configure` in the `config.mk` file.
 
-Another benefit to configuration switching is that a previous configuration's object files are saved from the previous build. For example, suppose you configure a configuration named `debug`. You run 'make' followed by `make install`. You use that debug-enabled library for a while and then you create a configuration named `opt`, which is the same configuration in optimized form. You compile, install, and test that library. But then you want to return to developing with the `debug` configuration. Simply run `./configure debug` again to switch to the `debug` configuration. If you haven't run any of the `clean` targets in the interim, the previously created object files for the `debug` configuration will still be there (inside `./obj/debug`). If you change a `.c` source file (not a header file; see [header dependencies](ConfigurationHowTo#header-dependencies) section below), you won't have to recompile the whole library. Rather, only the source files that changed since the previous configuration and compilation will need to be recompiled.
+
 
 ### Header dependencies
 
 Due to the way the BLIS framework handles header files, **any** change to **any** header file will result in the entire library being rebuilt. This policy is in place mostly out of an abundance of caution. If two or more files use definitions in a header that is modified, and one or more of those files somehow does not get recompiled to reflect the updated definitions, you could end up sinking hours of time trying to track down a bug that didn't ever need to be an issue to begin with. Thus, to prevent developers (including the framework developer(s)) from shooting themselves in the foot with this problem, the BLIS build system recompiles **all** object files if any header file is touched. We apologize for the inconvenience this may cause.
+
+
 
 ### Still have questions?
 
