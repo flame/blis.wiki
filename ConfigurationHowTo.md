@@ -348,7 +348,7 @@ Generally speaking, the registry can be thought of as defining a very simple gra
 ```
 haswell:     haswell
 ```
-defines a configuration family `haswell` (the left side of the `:`) as containing only itself: the sub-configuration by the same name, `haswell` (the right side of the `:`). When singleton families are defined in this way, it implicitly pulls in the kernel set by the same name as the sub-configuration (in this case, `haswell`). More specifically, it depends on the kernels residing in the `kernels/haswell` subdirectory.
+defines a configuration family `haswell` (the left side of the `:`) as containing only itself: the sub-configuration by the same name, `haswell` (the right side of the `:`). When singleton families are defined in this way, it implicitly pulls in the kernel set by the same name as the sub-configuration (in this case, `haswell`). More specifically, it depends on the kernels residing in the `kernels/haswell` sub-directory.
 
 The second type of line defines an umbrella configuration family. For example, the line
 ```
@@ -480,7 +480,15 @@ The first line generates a function prototype for a double-precision real `gemm`
 
 The second and third lines generate prototypes for double-precision real `packm` kernels to go along with the `gemm` micro-kernel above. The fourth and fifth lines generate prototypes for double-precision complex instances of the level-1f kernels `axpyf` and `dotxf`. The last two lines generate prototypes for single-precision real instances of the level-1v kernels `axpyv` and `dotxv`.
 
+_**Add support within the framework source code.**_ We also need to make a minor update to the framework to support the new kernels--specifically, to pull in the kernels' function prototypes.
 
+**`frame/include/bli_arch_config.h`**. When adding support for the `knl` kernel set to the framework, we must modify this file to `#include` the `bli_kernels_knl.h` header file: 
+```
+#ifdef BLIS_KERNELS_KNL
+#include "bli_kernels_knl.h"
+#endif
+```
+Recall that this header file is expected to reside in the `kernels/knl` sub-directory, as mentioned in [the previous section](ConfigurationHowTo#adding-a-new-kernel-set). Note that the `BLIS_KERNELS_KNL` macro is automatically defined by the build system when the `knl` kernel set is required.
 
 
 ## Adding a new configuration family
@@ -629,7 +637,7 @@ This function submits pointers to various context initialization functions to th
 
 
 
-**`frame/include/bli_arch_config.h`**. This file must be updated in at least two (possibly three) places. First, we must modify it to generate prototypes for the `bli_cntx_init*()` functions, including the developer-provided function `bli_cntx_init_knl()` (defined in `config/knl/bli_cntx_init_knl.c`), by inserting:
+**`frame/include/bli_arch_config.h`**. This file must be updated in two places. First, we must modify it to generate prototypes for the `bli_cntx_init*()` functions, including the developer-provided function `bli_cntx_init_knl()` (defined in `config/knl/bli_cntx_init_knl.c`), by inserting:
 ```
 #ifdef BLIS_CONFIG_KNL
 CNTX_INIT_PROTS( knl )
@@ -641,13 +649,7 @@ Here, the `CNTX_INIT_PROTS` macro generates the appropriate prototypes based on 
 #include "bli_family_knl.h"
 #endif
 ```
-As before with umbrella families, the `BLIS_FAMILY_KNL` macro is automatically defined by the build system for whatever family was targeted by `configure`. (That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.) The final modification to `bli_arch_config.h` should only be made when the sub-configuration being added also corresponds to a kernel set by the same name. In our case, we are indeed adding a `knl` kernel set. Thus, we must `#include` the `bli_kernels_knl.h` header file, which is expected to reside inside of `kernels/knl`. This file should provide prototypes for all of the kernel functions present in the `knl` kernel set.
-```
-#ifdef BLIS_KERNELS_KNL
-#include "bli_kernels_knl.h"
-#endif
-```
-The `BLIS_KERNELS_KNL` macro is automatically defined by the build system when the `knl` kernel set is required.
+As before with umbrella families, the `BLIS_FAMILY_KNL` macro is automatically defined by the build system for whatever family was targeted by `configure`. (That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.) 
 
 
 
