@@ -451,10 +451,41 @@ configure:   sandybridge:zen
 This variant of the kernel-to-config map is formatted as a series of "sub-configuration:kernel-set" pairs. These pairs are used during the processing of the top-level `Makefile` to determine which sub-configuration's compiler flags should be used when compiling the source code within each kernel set.
 
 
+## Adding a new kernel set
+
+Adding support for a new set of kernels in BLIS is easy and can be done via the following steps.
+
+
+_**Create and populate the kernel set directory.**_ First, we must create a directory in `kernels` that corresponds to the new kernel set. Suppose we wanted to add kernels for the Knight's Landing microarchitecture. In BLIS, this corresponds to the `knl` configuration, and so we should name the directory `knl`.
+```
+$ mkdir kernels/knl
+$ ls kernels/knl
+armv7a  bgq        generic  knc  old     piledriver  sandybridge
+armv8a  bulldozer  haswell  knl  penryn  power7
+```
+Next, we must write the `knl` kernels and locate them inside `kernels/knl`. We recommend separating level-1v, level-1f, and level-3 kernels into separate `1`, `1f`, and `3` sub-directories, respectively. The kernel files and functions therein do not need to follow any particular naming convention, though we strongly recommend using the conventions already used by other kernel sets. Take a look at other kernel files, such as those for `haswell`, [for examples](https://github.com/flame/blis/tree/master/kernels). Finally, you should insert a file named `bli_kernel_knl.h` into `kernels/knl` that prototypes all of your new kernel set's kernel functions. To make the prototyping of kernels easier, we recommend using the prototype-generating macros for level-1v, level-1f, level-1m, and level-3 functions defined in [frame/1/bli_l1v_ker_prot.h](https://github.com/flame/blis/blob/master/frame/1/bli_l1v_ker_prot.h), [frame/1f/bli_l1f_ker_prot.h](https://github.com/flame/blis/blob/master/frame/1f/bli_l1f_ker_prot.h), [frame/1m/bli_l1m_ker_prot.h](https://github.com/flame/blis/blob/master/frame/1m/bli_l1m_ker_prot.h), and [frame/3/bli_l3_ukr_prot.h](https://github.com/flame/blis/blob/master/frame/3/bli_l3_ukr_prot.h), respectively. The following example utilizes how a select subset of these macros can be used to generate kernel function prototypes.
+```
+GEMM_UKR_PROT( double, d, gemm_knl_asm_24x8 )
+
+PACKM_KER_PROT( double, d, packm_knl_asm_24xk )
+PACKM_KER_PROT( double, d, packm_knl_asm_8xk )
+
+AXPYF_KER_PROT( dcomplex, z, axpyf_knl_asm )
+DOTXF_KER_PROT( dcomplex, z, dotxf_knl_asm )
+
+AXPYV_KER_PROT( float, s, axpyv_knl_asm )
+DOTXV_KER_PROT( float, s, dotxv_knl_asm )
+```
+The first line generates a function prototype for a double-precision real `gemm` micro-kernel named `bli_dgemm_knl_asm_24x8()`. Notice how the macro takes three arguments: the C language datatype, the single character corresponding to the datatype, and the base name of the function, which includes the operation (`gemm`), the kernel set name (`knl`), and a substring specifying its implementation (`asm_24x8`).
+
+The second and third lines generate prototypes for double-precision real `packm` kernels to go along with the `gemm` micro-kernel above. The fourth and fifth lines generate prototypes for double-precision complex instances of the level-1f kernels `axpyf` and `dotxf`. The last two lines generate prototypes for single-precision real instances of the level-1v kernels `axpyv` and `dotxv`.
+
+
+
 
 ## Adding a new configuration family
 
-Adding support for a new umbrella configuration family in BLIS is fairly straightforward, and can be done via the following steps.
+Adding support for a new umbrella configuration family in BLIS is fairly straightforward and can be done via the following steps.
 
 
 
@@ -487,7 +518,7 @@ _**Add support within the framework source code.**_ Lastly, we need to update th
 #include "bli_family_intelavx.h"
 #endif
 ```
-The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for whatever family was targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.
+The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for whatever family was targeted by `configure`. (That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.)
 
 **`frame/base/bli_arch.c`**. This file must be updated so that `bli_arch_query_id()` returns the correct `arch_t` architecture ID value to the caller. This function is called when the framework is trying to choose which sub-configuration to use at runtime. For x86_64 architectures, this is supported via the `CPUID` instruction, as implemented via `bli_cpuid_query_id()`. Thus, you can simply mimic what is done for the `intel64` family by inserting lines such as:
 ```
@@ -598,7 +629,7 @@ This function submits pointers to various context initialization functions to th
 
 
 
-**`frame/include/bli_arch_config.h`**. This file must be updated to generate prototypes for the `bli_cntx_init*()` functions, including the developer-provided function `bli_cntx_init_knl()` (defined in `config/knl/bli_cntx_init_knl.c`).
+**`frame/include/bli_arch_config.h`**. This file must be updated in at least two (possibly three) places. First, we must modify it to generate prototypes for the `bli_cntx_init*()` functions, including the developer-provided function `bli_cntx_init_knl()` (defined in `config/knl/bli_cntx_init_knl.c`), by inserting:
 ```
 #ifdef BLIS_CONFIG_KNL
 CNTX_INIT_PROTS( knl )
@@ -610,7 +641,7 @@ Here, the `CNTX_INIT_PROTS` macro generates the appropriate prototypes based on 
 #include "bli_family_knl.h"
 #endif
 ```
-As before with umbrella families, the `BLIS_FAMILY_KNL` is automatically defined by the build system for whatever family was targeted by `configure`. That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined. The final modification to `bli_arch_config.h` should only be made when the sub-configuration being added also corresponds to a kernel set by the same name. In our case, we are indeed adding a `knl` kernel set. Thus, we must `#include` the `bli_kernels_knl.h` header file, which is expected to reside inside of `kernels/knl`. This file should provide prototypes for all of the kernel functions present in the `knl` kernel set.
+As before with umbrella families, the `BLIS_FAMILY_KNL` macro is automatically defined by the build system for whatever family was targeted by `configure`. (That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.) The final modification to `bli_arch_config.h` should only be made when the sub-configuration being added also corresponds to a kernel set by the same name. In our case, we are indeed adding a `knl` kernel set. Thus, we must `#include` the `bli_kernels_knl.h` header file, which is expected to reside inside of `kernels/knl`. This file should provide prototypes for all of the kernel functions present in the `knl` kernel set.
 ```
 #ifdef BLIS_KERNELS_KNL
 #include "bli_kernels_knl.h"
