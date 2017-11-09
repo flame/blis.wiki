@@ -2,6 +2,19 @@
 
 **NOTE: This wiki is currently being rewritten. Please excuse the inconsistent/incomplete state. -FGVZ**
 
+* **[Introduction](ConfigurationHowTo#introduction)**
+* **[Sub-configurations](ConfigurationHowTo#sub-configurations)**
+  * [`bli_cntx_init_*.c`](ConfigurationHowTo#bli_cntx_init_c)
+  * [`bli_family_*.h`](ConfigurationHowTo#bli_family_h)
+  * [`make_defs.mk`](ConfigurationHowTo#make_defsmk)
+* **[Configuration families](ConfigurationHowTo#configuration-families)**
+* **[Configuration registry](ConfigurationHowTo#configuration-registry)**
+  * [Walkthrough](ConfigurationHowTo#walkthrough)
+  * [Printing the configuration registry lists](ConfigurationHowTo#printing-the-configuration-registry-lists)
+* **[Adding a new kernel set](ConfigurationHowTo#adding-a-new-kernel-set)**
+* **[Adding a new configuration family](ConfigurationHowTo#adding-a-new-configuration-family)**
+* **[Adding a new sub-configuration](ConfigurationHowTo#adding-a-new-sub-configuration)**
+
 This wiki describes how to create, edit, and manage BLIS framework configurations. The target audience is primarily BLIS developers who write (or tinker with) BLIS kernels.
 
 The [wiki](BuildSystem) for the BLIS build system introduces the concept of a BLIS [configuration](BuildSystem#Step_1:_Choose_a_framework_configuration). There are actually two types of configurations: sub-configuration and configuration families.
