@@ -15,6 +15,10 @@
 * **[Adding a new configuration family](ConfigurationHowTo#adding-a-new-configuration-family)**
 * **[Adding a new sub-configuration](ConfigurationHowTo#adding-a-new-sub-configuration)**
 * **[Further development topics](ConfigurationHowTo#further-development-topics)**
+  * [Querying the current configuration](ConfigurationHowTo#querying-the-current-configuration)
+  * [Header dependencies](ConfigurationHowTo#header-dependencies)
+  * [Still have questions?](ConfigurationHowTo#still-have-questions)
+
 
 This wiki describes how to create, edit, and manage BLIS framework configurations. The target audience is primarily BLIS developers who write (or tinker with) BLIS kernels.
 
