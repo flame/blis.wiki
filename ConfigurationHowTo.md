@@ -487,6 +487,7 @@ This variant of the kernel-to-config map is formatted as a series of "sub-config
 Adding support for a new set of kernels in BLIS is easy and can be done via the following steps.
 
 
+
 _**Create and populate the kernel set directory.**_ First, we must create a directory in `kernels` that corresponds to the new kernel set. Suppose we wanted to add kernels for the Knight's Landing microarchitecture. In BLIS, this corresponds to the `knl` configuration, and so we should name the directory `knl`.
 ```
 $ mkdir kernels/knl
@@ -511,7 +512,11 @@ The first line generates a function prototype for a double-precision real `gemm`
 
 The second and third lines generate prototypes for double-precision real `packm` kernels to go along with the `gemm` micro-kernel above. The fourth and fifth lines generate prototypes for double-precision complex instances of the level-1f kernels `axpyf` and `dotxf`. The last two lines generate prototypes for single-precision real instances of the level-1v kernels `axpyv` and `dotxv`.
 
+
+
 _**Add support within the framework source code.**_ We also need to make a minor update to the framework to support the new kernels--specifically, to pull in the kernels' function prototypes.
+
+
 
 **`frame/include/bli_arch_config.h`**. When adding support for the `knl` kernel set to the framework, we must modify this file to `#include` the `bli_kernels_knl.h` header file: 
 ```
@@ -549,7 +554,7 @@ and while we're editing the file, we can make any other changes to compiler flag
 
 
 
-_**Add support within the framework source code.**_ Lastly, we need to update the BLIS framework source code so that the new configuration family is recognized and supported. Configuration families require updates to two files.
+_**Add support within the framework source code.**_ Next, we need to update the BLIS framework source code so that the new configuration family is recognized and supported. Configuration families require updates to two files.
 
 **`frame/include/bli_arch_config.h`**. This file must be updated to `#include` the `bli_family_intelavx.h` header file. Notice that the preprocessor statement should be guarded as follows:
 ```
@@ -569,7 +574,7 @@ This results in `bli_cpuid_query_id()` being called, which will return the `arch
 
 
 
-_**Update the configuration registry.**_ The first step is to update the `config_registry` file so that it defines the new family. Since we want the family to include only BLIS sub-configurations that support AVX, we would add the following line:
+_**Update the configuration registry.**_ The last step is to update the `config_registry` file so that it defines the new family. Since we want the family to include only BLIS sub-configurations that support AVX, we would add the following line:
 ```
 intelavx: haswell sandybridge
 ```
@@ -582,7 +587,7 @@ Adding support for a new-subconfiguration to BLIS is similar to adding support f
 
 
 
-_**Create and populate the family directory.**_ Next, we must create a directory in `config` that corresponds to the new sub-configuration.
+_**Create and populate the family directory.**_ First, we must create a directory in `config` that corresponds to the new sub-configuration.
 ```
 $ mkdir config/knl
 $ ls config
@@ -619,11 +624,11 @@ Finally, we update `bli_cntx_init_knl.c` to initialize the context with the appr
 
 
 
-_**Add support within the framework source code.**_ We also need to update the BLIS framework source code so that the new sub-configuration is recognized and supported. Sub-configurations require updates to four files--six if hardware detection logic is added.
+_**Add support within the framework source code.**_ Next, we need to update the BLIS framework source code so that the new sub-configuration is recognized and supported. Sub-configurations require updates to four files--six if hardware detection logic is added.
 
 
 
-**`frame/include/bli_type_defs.h`**. Next, we need to define an ID to associate with the microarchitecture for which we are adding support. All microarchitecture type IDs are defined in [bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h) as an enumerated type that we `typedef` to `arch_t`. To support `knl`, we added a new enumerated type value `BLIS_ARCH_KNL`:
+**`frame/include/bli_type_defs.h`**. First, we need to define an ID to associate with the microarchitecture for which we are adding support. All microarchitecture type IDs are defined in [bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h) as an enumerated type that we `typedef` to `arch_t`. To support `knl`, we added a new enumerated type value `BLIS_ARCH_KNL`:
 ```
 typedef enum
 {
