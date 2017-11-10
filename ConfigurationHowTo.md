@@ -1,7 +1,5 @@
 ## Introduction
 
-**NOTE: This wiki is currently being rewritten. Please excuse the inconsistent/incomplete state. -FGVZ**
-
 * **[Introduction](ConfigurationHowTo#introduction)**
 * **[Sub-configurations](ConfigurationHowTo#sub-configurations)**
   * [`bli_cntx_init_*.c`](ConfigurationHowTo#bli_cntx_init_c)
