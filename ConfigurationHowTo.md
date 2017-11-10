@@ -156,13 +156,13 @@ For a complete list of kernel IDs, please see the definitions of `l3ukr_t`, `l1m
 _**Setting blocksizes.**_ The next block of code initializes the `blkszs` array with register and cache blocksize values for each datatype. The values here are used by the level-3 operations that employ the level-3 micro-kernels we registered previously. We use `bli_blksz_init_easy()` when initializing only the primary value. If the auxiliary value needs to be set to a different value that the primary, `bli_blksz_init()` should be used instead, as in:
 ```
     //                                           s      d      c      z
-    bli_blksz_init_easy( &blkszs[ BLIS_MR ],     8,    24,     8,     4 );
-    bli_blksz_init_easy( &blkszs[ BLIS_NR ],     8,     8,     4,     4 );
-    bli_blksz_init     ( &blkszs[ BLIS_MC ],   128,   120,   128,   128,
+    bli_blksz_init_easy( &blkszs[ BLIS_MR ],     8,     8,     8,     4 );
+    bli_blksz_init_easy( &blkszs[ BLIS_NR ],     8,     4,     4,     4 );
+    bli_blksz_init     ( &blkszs[ BLIS_MC ],   128,   128,   128,   128,
                                                128,   160,   128,   128 );
-    bli_blksz_init     ( &blkszs[ BLIS_KC ],   256,   336,   256,   256,
-                                               256,   420,   256,   256 );
-    bli_blksz_init_easy( &blkszs[ BLIS_NC ],  4096, 14400,  4096,  4096 );
+    bli_blksz_init     ( &blkszs[ BLIS_KC ],   256,   256,   256,   256,
+                                               256,   288,   256,   256 );
+    bli_blksz_init_easy( &blkszs[ BLIS_NC ],  4096,  4096,  4096,  4096 );
 ```
 Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for _MC_ and _KC_. The same function could be used to set auxiliary (packing) register blocksizes for _MR_ and _NR_, which correspond to the _PACKMR_ and _PACKNR_ parameters. Other blocksizes, particularly those corresponding to level-1f operations, may be set. For a complete list of blocksize IDs, please see the definitions of `bszid_t` in [frame/include/bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h).
 
