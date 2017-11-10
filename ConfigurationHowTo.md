@@ -335,7 +335,7 @@ _**Configuration list.**_ First and foremost, the registry needs to enumerate th
 
 _**Kernel list.**_ Next, the registry needs to specify the list of kernel sets that will be needed by each sub-configuration, and by proxy, each configuration family. It's easy to think of different configurations as corresponding to different microarchitectures, and that generally holds true. It might also be tempting to think of each microarchitecture as having its own set of kernels. However, in practice, we find that some microarchitectures' kernels are identical to those of a previous microarchitectural revision, or to those of another vendor's microarchitecture. Thus, sometimes a sub-configuration will wish to use a kernel set that is native to a different configuration. In these cases, there is not a one-to-one mapping of sub-configuration names to kernel set names, and therefore the configuration registry must separately specify the kernel sets needed by any sub-configuration (and by proxy, any configuration family).
 
-_**Kernel-to-configuration map.**_ Lastly, and most subtly, for each kernel set in the kernel list, the registry needs to specify the sub-configuration(s) that depend on the kernel set. Notice that the kernel list can be obtained by mapping sub-configurations to kernel sets they require. By contrast, the kernel-to-configuration map tracks the reverse dependency and helps us answer: for any given kernel set, which sub-configurations caused the kernel set to be pulled into the build? This mapping is needed when determining which sub-configuration's compiler flags (as defined in its `make_defs.mk` file) to use when compiling that kernel set. The most obvious solution to this problem would have been to associate compiler flags with the individual kernel sets. However, given the desire to share kernel sets among sub-configurations, we needed the flexibility of applying different compiler flags to any given kernel set based on the sub-configuration that would be utilizing the kernel set. In the case that multiple sub-configurations pull in the same kernel set, a set of heuristics is used to choose between the sub-configurations so that a single set of compiler flags can be chosen.
+_**Kernel-to-configuration map.**_ Lastly, and most subtly, for each kernel set in the kernel list, the registry needs to specify the sub-configuration(s) that depend on the kernel set. Notice that the kernel list can be obtained by mapping sub-configurations to kernel sets they require. By contrast, the kernel-to-configuration map tracks the reverse dependency and helps us answer: for any given kernel set, which sub-configurations caused the kernel set to be pulled into the build? This mapping is needed when determining which sub-configuration's compiler flags (as defined in its `make_defs.mk` file) to use when compiling that kernel set. The most obvious solution to this problem would have been to associate compiler flags with the individual kernel sets. However, given the desire to share kernel sets among sub-configurations, we needed the flexibility of applying different compiler flags to any given kernel set based on the sub-configuration that would be utilizing the kernel set. In the case that multiple sub-configurations pull in the same kernel set, a set of heuristics is used to choose between the sub-configurations so that a single set of compiler flags can be chosen for use when compiling that kernel set.
 
 
 
@@ -377,7 +377,7 @@ Generally speaking, the registry can be thought of as defining a very simple gra
 ```
 haswell:     haswell
 ```
-defines a configuration family `haswell` (the left side of the `:`) as containing only itself: the sub-configuration by the same name, `haswell` (the right side of the `:`). When singleton families are defined in this way, it implicitly pulls in the kernel set by the same name as the sub-configuration (in this case, `haswell`). More specifically, it depends on the kernels residing in the `kernels/haswell` sub-directory.
+defines a configuration family `haswell` (the left side of the `:`) as containing only itself: the sub-configuration by the same name, `haswell` (the right side of the `:`). When singleton families are defined in this way, it implicitly pulls in the kernel set by the same name as the sub-configuration (in this case, `haswell`). More specifically, the `haswell` sub-configuration depends on the kernels residing in the `kernels/haswell` sub-directory.
 
 The second type of line defines an umbrella configuration family. For example, the line
 ```
@@ -385,26 +385,26 @@ intel64:     haswell sandybridge penryn
 ```
 defines the configuration family `intel64` as containing the `haswell`, `sandybridge`, and `penryn` sub-configurations as members (technically speaking, it is more accurate to think of the family as containing singleton families rather than their corresponding sub-configurations). Thus, if the user runs `./configure intel64`, the library will be built to support all sub-configurations within the family.
 
-Some sub-configurations, for various reasons, do not rely on their own set of kernels and instead use the kernel set that is native to another sub-configuration. For example, the `excavator` and `steamroller` configurations each correspond to hardware that is very similar to the hardware targeted by the `piledriver` configuration, and thus the the former two configurations rely on kernels written for the latter configuration. We denote this kernel dependency with a `/` character:
+Some sub-configurations, for various reasons, do not rely on their own set of kernels and instead use the kernel set that is native to another sub-configuration. For example, the `excavator` and `steamroller` configurations each correspond to hardware that is very similar to the hardware targeted by the `piledriver` configuration, and thus the former two configurations rely on kernels written for the latter configuration. We denote this kernel dependency with a `/` character:
 ```
 excavator:   excavator/piledriver
 steamroller: steamroller/piledriver
 ```
 Here, the first line (reading from left-to-right) defines the `excavator` singleton family as containing only itself, the `excavator` sub-configuration, and that this sub-configuration must have access to the `piledriver` kernel set. The second line defines the `steamroller` singleton family in a similar manner. 
 
-**NOTE:** Specifying non-native kernel sets via the `/` character is only allowed when defining singleton configuration families. They may NOT appear in the definitions of umbrella families! If an umbrella family includes a sub-configuration that requires non-native kernels, this will be accounted for during the parsing of the `config_registry` file by first searching for and processing all singleton family definitions.
+**NOTE:** Specifying non-native kernel sets via the `/` character is only allowed when defining singleton configuration families. They may NOT appear in the definitions of umbrella families! When an umbrella family includes a singleton family that is defined to require non-native kernels, this will be accounted for during the parsing of the `config_registry` file by first searching for and processing all singleton family definitions.
 
 Sometimes, a sub-configuration may need access to more than one kernel set. If additional kernel sets are needed, they should be listed with additional `/` characters:
 ```
 zen:         zen/haswell/sandybridge
 ```
-The line above defines the zen singleton family as containing only itself, the `zen` sub-configuration, and that this sub-configuration must have access to the `haswell` kernel set as well as the `sandybridge` kernel set. What if the `zen` sub-configuration has a few native kernels that it must access as well? In this case, it would need to be annotated explicitly as:
+The line above defines the `zen` singleton family as containing only itself, the `zen` sub-configuration, and that this sub-configuration must have access to the `haswell` kernel set as well as the `sandybridge` kernel set. What if there exists a `zen` kernel set as well, which the `zen` sub-configuration must access in addition to those of `haswell` and `sanydbridge`? In this case, it would need to be annotated explicitly as:
 ```
 zen:         zen/zen/haswell/sandybridge
-```  
-This line (which is hypothetical and does not appear in the above example) defines the zen singleton family in terms of only the `zen` sub-configuration, and provides that sub-configuration access to `zen`, `haswell`, and `sandybridge` kernel sets.
+```
+This line (which is hypothetical and does not appear in the `config_registry` example above) defines the `zen` singleton family in terms of only the `zen` sub-configuration, and provides that sub-configuration access to `zen`, `haswell`, and `sandybridge` kernel sets.
 
-Notice that while kernel sets usually correspond to a sub-configuration, they do not always. For example, while the `armv7a` and `armv8a` kernel sets are referenced in the example, there do not exist any registered sub-configurations by those names. However, the kernel directories exist and the kernel sets appear in the definitions of a few `cortex` singleton families.
+Notice that while kernel sets usually correspond to a sub-configuration, they do not always. For example, while the `armv7a` and `armv8a` kernel sets are referenced in the example `config_registry` file, there do not exist any registered sub-configurations by those names. However, the kernel directories exist and the kernel sets appear in the definitions of a few `cortex` singleton families.
 
 
 
@@ -435,9 +435,9 @@ configure:   sandybridge: sandybridge
 configure:   steamroller: steamroller
 configure:   zen: zen
 ```
-This simply lists the sub-configurations associated with each defined configuration family (singleton or umbrella). 
+This simply lists the sub-configurations associated with each defined configuration family (singleton or umbrella). Note that they are sorted alphabetically. 
 
-Next, the kernel list is printed:
+Next, the kernel list (actually, all kernel lists) is printed:
 ```
 configure: kernel list:
 configure:   amd64: haswell sandybridge piledriver bulldozer 
@@ -459,7 +459,7 @@ configure:   zen: haswell sandybridge
 ```
 This shows the kernel sets that are pulled in by each configuration family. For singleton families, this is specified in a straightforward manner via the `/` character described [in the previous section](ConfigurationHowTo#Walkthrough). For umbrella families, this is determined indirectly by looking up the definitions of the singleton families that are members of the umbrella family.
 
-Next, the full kernel-to-config map is printed:
+Next, the full kernel-to-configuration map is printed:
 ```
 configure: kernel-to-config map:
 configure:   bulldozer: bulldozer
@@ -467,9 +467,9 @@ configure:   haswell: zen
 configure:   piledriver: excavator steamroller piledriver
 configure:   sandybridge: zen
 ```
-For each of the kernel sets required of the selected configuration family above, the kernel-to-config map shows the sub-configurations that required that kernel set. Notice that sometimes a single kernel set may be pulled in by more than one sub-configuration, as with the `piledriver` kernel set.
+For each of the kernel sets required of the selected configuration family above, the kernel-to-configuration map shows the sub-configurations that required that kernel set. Notice that sometimes a single kernel set may be pulled in by more than one sub-configuration, as with the `piledriver` kernel set.
 
-Lastly, we print a version of the kernel-to-config map in which we've used a set of heuristics to select a single sub-configuration for each kernel set in the map:
+Lastly, we print a version of the kernel-to-configuration map in which we've used a set of heuristics to select a single sub-configuration for each kernel set in the map:
 ```
 configure: kernel-to-config map (chosen pairs):
 configure:   bulldozer:bulldozer
