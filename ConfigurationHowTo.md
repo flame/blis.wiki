@@ -184,38 +184,38 @@ Interpreting the line left-to-right: the `fooarch` configuration family contains
 
 ### bli_family_*.h
 
-This file is conditionally `#included` only for the configuration family targeted at configure-time. For example, if you run `./configure haswell`, `bli_family_haswell.h` will be `#included`, and if you run `./configure intel64`, `bli_family_intel64.h` will be `#included`. The header file is `#included` by [frame/include/bli_arch_config.h](https://github.com/flame/blis/blob/master/frame/include/bli_arch_config.h). (NOTE: This file needs to be updated when adding support for new configurations.)
+This file is conditionally `#included` only for the configuration family targeted at configure-time. For example, if you run `./configure haswell`, `bli_family_haswell.h` will be `#included`, and if you run `./configure intel64`, `bli_family_intel64.h` will be `#included`. The header file is `#included` by [frame/include/bli_arch_config.h](https://github.com/flame/blis/blob/master/frame/include/bli_arch_config.h).
 
 This header file is oftentimes empty. This is because the parameters specified here usually work fine with their default values. However, there may be some configurations for which a kernel developer will wish to adjust some of these parameters. A description of these parameters follows.
 
-_**Memory allocation functions.**_ BLIS allows the developer to customize the functions called for memory allocation for three different categories of memory: user, pool, and internal. The functions for user allocation are called any time the creation of a BLIS matrix or vector `obj_t` requires that a matrix buffer be allocated, such as via `bli_obj_create()`. The functions for pool allocation are called only when allocating/freeing blocks to the memory pools used to manage packed matrix buffers. The function for internal allocation are called by BLIS when allocating internal data structures, such as control trees. By default, the three pairs of parameters are defined via preprocessor macros as follows:
+_**Memory allocation functions.**_ BLIS allows the developer to customize the functions called for memory allocation for three different categories of memory: user, pool, and internal. The functions for user allocation are called any time the creation of a BLIS matrix or vector `obj_t` requires that a matrix buffer be allocated, such as via `bli_obj_create()`. The functions for pool allocation are called only when allocating blocks to the memory pools used to manage packed matrix buffers. The function for internal allocation are called by BLIS when allocating internal data structures, such as control trees. By default, the three pairs of parameters are defined via preprocessor macros to call the implementation of `malloc()` and `free()` provided by `stdlib.h`:
 ```
-#define BLIS_MALLOC_USER   malloc
-#define BLIS_FREE_USER     free
+#define BLIS_MALLOC_USER  malloc
+#define BLIS_FREE_USER    free
 
-#define BLIS_MALLOC_POOL   malloc
-#define BLIS_FREE_POOL     free
+#define BLIS_MALLOC_POOL  malloc
+#define BLIS_FREE_POOL    free
 
-#define BLIS_MALLOC_INTL   malloc
-#define BLIS_FREE_INTL     free
+#define BLIS_MALLOC_INTL  malloc
+#define BLIS_FREE_INTL    free
 ```
 Any substitute for `malloc()` and `free()` defined by customizing these parameters must use the same function prototypes as the original functions. Namely:
 ```
 void* malloc( size_t size );
 void  free( void* p );
 ```
-Furthermore, if a header file needs to be included, such as "my_malloc.h", it should be #included within the `bli_family_*.h` file (before `#defining` any of the `BLIS_MALLOC_` and `BLIS_FREE_` macros).
+Furthermore, if a header file needs to be included, such as `my_malloc.h`, it should be `#included` within the `bli_family_*.h` file (before `#defining` any of the `BLIS_MALLOC_` and `BLIS_FREE_` macros).
 
 _**SIMD register file.**_ BLIS allows you to specify the number of SIMD registers available for use by your kernels, as well as the size (in bytes) of those registers. These values default to:
 ```
 #define BLIS_SIMD_NUM_REGISTERS  16
 #define BLIS_SIMD_SIZE           32
 ```
-Currently, the only use of these values is to compute the maximum amount of temporary storage (typically allocated statically, on the function stack) that will be needed to hold a single micro-tile of any datatype (and for any induced method):
+Currently, the only use of these macros is in computing the maximum amount of temporary storage (typically allocated statically, on the function stack) that will be needed to hold a single micro-tile of any datatype (and for any induced method):
 ```
 #define BLIS_STACK_BUF_MAX_SIZE  ( BLIS_SIMD_NUM_REGISTERS * BLIS_SIMD_SIZE * 2 )
 ```
-These temporary buffers are used when handling edge cases (m % MR != 0 || n % NR != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is **very important** that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten at run-time. A kernel developer may set `BLIS_SIMD_NUM_REGISTERS` and `BLIS_SIMD_SIZE`, which will indirectly affect `BLIS_STACK_BUF_MAX_SIZE`, or he may set `BLIS_STACK_BUF_MAX_SIZE` directly.
+These temporary buffers are used when handling edge cases (m % _MR_ != 0 || n % _NR_ != 0) within the macro-kernels, and also in the virtual kernels of various implementations of induced methods for complex matrix multiplication. It is **very important** that these values be set correctly; otherwise, you may experience undefined behavior as stack data is overwritten at run-time. A kernel developer may set `BLIS_SIMD_NUM_REGISTERS` and `BLIS_SIMD_SIZE`, which will indirectly affect `BLIS_STACK_BUF_MAX_SIZE`, or he may set `BLIS_STACK_BUF_MAX_SIZE` directly.
 
 _**Memory alignment.**_ BLIS implements memory alignment internally, rather than rely on a function such as `posix_memalign()`, and thus it can provide aligned memory even with functions that adhere to the `malloc()` and `free()` API in the standard C library.
 ```
