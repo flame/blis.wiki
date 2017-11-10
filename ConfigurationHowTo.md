@@ -166,7 +166,7 @@ _**Setting blocksizes.**_ The next block of code initializes the `blkszs` array 
 ```
 Here, we use `bli_blksz_init()` to set different auxiliary (maximum) cache blocksizes for _MC_ and _KC_. The same function could be used to set auxiliary (packing) register blocksizes for _MR_ and _NR_, which correspond to the _PACKMR_ and _PACKNR_ parameters. Other blocksizes, particularly those corresponding to level-1f operations, may be set. For a complete list of blocksize IDs, please see the definitions of `bszid_t` in [frame/include/bli_type_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_type_defs.h).
 
-Note that we set level-3 blocksizes even for datatypes that retain reference code kernels. This is simply because we must initialize the values to _something_, even if the default values work just fine.
+Note that we set level-3 blocksizes even for datatypes that retain reference code kernels. This is simply because the interface to `bli_blksz_init()` and `bli_blksz_init_easy()` require us to initialize the values to _something_, even if the default values would have worked just fine.
 
 _Digression: "packing" register blocksizes._ _PACKMR_ and _PACKNR_ serve as "leading dimensions" of the packed micro-panels that are passed into the micro-kernel. Oftentimes, _PACKMR = MR_ and _PACKNR = NR_, and thus the developer does not typically need to set these values manually. (See the [implementation notes for gemm](KernelsHowTo#Implementation_Notes_for_gemm) in the BLIS Kernel guide for more details on these topics.)
 
