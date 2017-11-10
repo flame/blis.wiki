@@ -55,7 +55,7 @@ Providing these three components constitutes a complete sub-configuration. A mor
 
 ### bli_cntx_init_*.c
 
-As mentioned above, the kernels used by a sub-configuration are specified in the `bli_cntx_init_` function. This function is flexible in that the context is typically initialized with a set of "reference" kernels. Then, the kernel developer overwrites the fields in the context that correspond to kernels that have optimized counterparts that should be used instead.
+As mentioned above, the kernels used by a sub-configuration are specified in the `bli_cntx_init_` function. This function is flexible in that the context is typically initialized with a set of "reference" kernels. Then, the kernel developer overwrites the fields in the context that correspond to kernel operations that have optimized counterparts that should be used instead.
 
 Let's use the following hypothetical function definition to guide our walkthrough.
 ```
@@ -172,7 +172,7 @@ _Digression: "packing" register blocksizes._ _PACKMR_ and _PACKNR_ serve as "lea
 
 _Digression: maximum cache blocksizes._ The maximum cache blocksizes are a convenient and portable way of smoothing performance of the level-3 operations when computing with a matrix operand that is just slightly larger than a multiple of the preferred cache blocksize in that dimension. In these "edge cases," iterations run with highly sub-optimal blocking. We can address this problem by merging the "edge case" iteration with the second-to-last iteration, such that the cache blocksizes are slightly larger--rather than significantly smaller--than optimal. The maximum cache blocksizes allow the developer to specify the _maximum_ size of the edge case such that it may still be merged with the neighboring iteration; if the edge case exceeds this maximum, then the edge case is _not_ merged and instead it is computed upon in separate (final) iteration. However, the auxiliary value passed to `bli_blksz_init()` should not be the maximum size of the edge case prior to merging, but rather than maximum size _after_ merging.
 
-_**Committing blocksizes.**_ Finally, we commit the values in `blkszs` to the context by calling the variable argument function `bli_cntx_set_blkszs`. This function call generally should be considered boilerplate and thus should not change.
+_**Committing blocksizes.**_ Finally, we commit the values in `blkszs` to the context by calling the variable argument function `bli_cntx_set_blkszs`. This function call generally should be considered boilerplate and thus should not changed unless you are altering the matrix multiplication _algorithm_. If this is your goal, please get in contact with BLIS developers via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list for guidance, if you have not done so already.
 
 _**Availability of kernels.**_ Note that any kernel made available to the `fooarch` configuration within `config_registry` may be referenced inside `bli_cntx_init_fooarch()`. In this example, we referenced `fooarch` kernels as well as kernels native to another configuration, `bararch`. Thus, the `config_registry` would contain a line such as:
 ```
