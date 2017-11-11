@@ -607,22 +607,22 @@ First, we update the configuration name inside of `make_defs.mk`:
 ```
 THIS_CONFIG    := knl
 ```
-and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_knl.h` header file should be updated as needed. Since the number of vector registers and the vector register size on `knl` differ from the defaults, we must explicitly set them. Furthermore, provided that a macro `BLIS_NO_HBWMALLOC` is not set, we use a different implementation of `malloc()` and `free()` and include that implementation's header file. 
+and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_knl.h` header file should be updated as needed. Since the number of vector registers and the vector register size on `knl` differ from the defaults, we must explicitly set them. (The role of these parameters was explained in a [previous section](ConfigurationHowTo#bli_family_h).) Furthermore, provided that a macro `BLIS_NO_HBWMALLOC` is not set, we use a different implementation of `malloc()` and `free()` and `#include` that implementation's header file. 
 ```
 #define BLIS_SIMD_NUM_REGISTERS  32
 #define BLIS_SIMD_SIZE           64
 
 #ifdef BLIS_NO_HBWMALLOC
   #include <stdlib.h>
-  #define BLIS_MALLOC_POOL malloc
-  #define BLIS_FREE_POOL free
+  #define BLIS_MALLOC_POOL  malloc
+  #define BLIS_FREE_POOL    free
 #else
   #include <hbwmalloc.h>
-  #define BLIS_MALLOC_POOL hbw_malloc
-  #define BLIS_FREE_POOL hbw_free
+  #define BLIS_MALLOC_POOL  hbw_malloc
+  #define BLIS_FREE_POOL    hbw_free
 #endif
 ```
-Finally, we update `bli_cntx_init_knl.c` to initialize the context with the appropriate kernel function pointers and blocksize values. The functions used to perform this initialization are explained in [an earlier section](ConfigurationHowTo#bli_cntx_init_c) of this document.
+Finally, we update `bli_cntx_init_knl.c` to initialize the context with the appropriate kernel function pointers and blocksize values. The functions used to perform this initialization are explained in [an earlier section](ConfigurationHowTo#bli_cntx_init_c).
 
 
 
@@ -657,13 +657,13 @@ typedef enum
 
 } arch_t;
 ```
-Additionally, you'll need to update the definition of `BLIS_NUM_ARCHS` to reflect the total number of enumerated `arch_t` values:
+Additionally, you'll need to update the definition of `BLIS_NUM_ARCHS` to reflect the new total number of enumerated `arch_t` values:
 ```
 #define BLIS_NUM_ARCHS 16
 ```
 
 
-**`frame/base/bli_gks.c`**. We must also update the global kernel structure, or gks, to register the new sub-configuration. Sub-configuration registration occurs in bli_gks_init(). For `knl`, updating this function amounts to inserting the following lines
+**`frame/base/bli_gks.c`**. We must also update the global kernel structure, or gks, to register the new sub-configuration during library initialization. Sub-configuration registration occurs in `bli_gks_init()`. For `knl`, updating this function amounts to inserting the following lines
 ```
 #ifdef BLIS_CONFIG_KNL
         bli_gks_register_cntx( BLIS_ARCH_KNL, bli_cntx_init_knl,
