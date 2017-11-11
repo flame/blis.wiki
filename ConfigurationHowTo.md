@@ -321,6 +321,10 @@ A configuration family contains a subset of the files contained within a sub-con
   * `bli_family_amd64.h`. This header file is `#included` only when the configuration family in question, in this case `amd64`, was the target to `./configure`. The file serves a similar purpose as with sub-configurations--a place to define various parameters, such as those relating to memory allocation and alignment. However, in the context of configuration families, the uniqueness of this file makes a bit more sense. Importantly, the definitions in this file will be affect **all** sub-configurations within the family. Thus, it is useful to think of these as "global" parameters. For example, if custom implementations of `malloc()` and `free()` are specified in the `bli_family_amd64.h` file, these implementations will be used for every sub-configuration member of the `amd64` family. (The configuration registry, described in [the next section](ConfigurationHowTo#configuration-registry), specifies each configuration family's membership.) As with sub-configurations, this file may be empty, in which case reasonable defaults are selected by the framework.
   * `make_defs.mk`. This makefile fragment defines the compiler and compiler flags in a manner identical to that of sub-configurations. However, these configuration flags are used when compiling source code that is not specific to any one particular sub-configuration. (The build system compiles a set of reference kernels and optimized kernels for each sub-configuration, during which it uses flags read from the individual sub-configurations' `make_defs.mk` files. By contrast, the general framework code is compiled once--using the flags read from the family's `make_defs.mk` file--and executed by all sub-configurations.)
 
+For a more detailed walkthrough of these files' expected/allowed contents, please see the descriptions provided in the section on [sub-configurations](ConfigurationHowTo#sub-configurations):
+ * [bli_family_*.h](ConfigurationHowTo#bli_family_h)
+ * [make_defs.h](ConfigurationHowTo#make_defsmk)
+
 With these two files defined and present, the configuration family is properly constituted and ready to be registered within the configuration registry.
 
 
@@ -534,7 +538,7 @@ Adding support for a new umbrella configuration family in BLIS is fairly straigh
 _**Create and populate the family directory.**_ First, we must create a directory in `config` that corresponds to the new family. Suppose we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set. In this case, let's assume we would name the family `intelavx`. Thus, we would name our directory `intelavx`.
 ```
 $ mkdir config/intelavx
-$ ls config/intelavx
+$ ls config
 amd64      cortexa15  excavator  intel64   knl     piledriver   steamroller
 bgq        cortexa57  generic    intelavx  old     power7       template
 bulldozer  cortexa9   haswell    knc       penryn  sandybridge  zen
