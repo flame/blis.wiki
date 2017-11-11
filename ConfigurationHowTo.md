@@ -552,7 +552,7 @@ First, we update the configuration name inside of `make_defs.mk`:
 ```
 THIS_CONFIG    := intelavx
 ```
-and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_intel64.h` header file should be updated, though in our case it does not need any changes; the original file is empty and thus the copied file can remain empty as well.
+and while we're editing the file, we can make any other changes to compiler flags we wish (if any). Similarly, the `bli_family_intelavx.h` header file should be updated, though in our case it does not need any changes; the original file is empty and thus the copied file can remain empty as well.
 
 
 
@@ -564,7 +564,7 @@ _**Add support within the framework source code.**_ Next, we need to update the 
 #include "bli_family_intelavx.h"
 #endif
 ```
-The `BLIS_FAMILY_INTELAVX` is automatically defined by the build system for whatever family was targeted by `configure`. (That is, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.)
+The `BLIS_FAMILY_INTELAVX` will automatically be defined by the build system whenever the family was targeted by `configure` is `intelavx`. (In general, if the user runs `./configure foobar`, the C preprocessor macro `BLIS_FAMILY_FOOBAR` will be defined.)
 
 **`frame/base/bli_arch.c`**. This file must be updated so that `bli_arch_query_id()` returns the correct `arch_t` architecture ID value to the caller. This function is called when the framework is trying to choose which sub-configuration to use at runtime. For x86_64 architectures, this is supported via the `CPUID` instruction, as implemented via `bli_cpuid_query_id()`. Thus, you can simply mimic what is done for the `intel64` family by inserting lines such as:
 ```
