@@ -60,9 +60,9 @@ As explained [above](FAQ#why-did-you-create-blis?), BLIS was initially a layer w
 
 ### Does BLIS automatically detect my hardware?
 
-On certain architectures, yes, but only at configure-time. In order to use auto-detection, you must specify `auto` as your configuration when running `configure` (Please see the [Build System wiki](BuildSystem) for more info.) A runtime detection option is planned for the future.
+On certain architectures, yes. In order to use auto-detection, you must specify `auto` as your configuration when running `configure` (Please see the [BLIS build system wiki](BuildSystem) for more info.) A runtime detection option is also available. (Please see the [BLIS configuration guide](ConfigurationHowTo) for more info.)
 
-If automatic hardware detection is requested at configure-time and the build process does not recognize your architecture, the `reference` configuration is selected.
+If automatic hardware detection is requested at configure-time and the build process does not recognize your architecture, the `generic` configuration is selected.
 
 ### I understand that BLIS is mostly a tool for developers?
 
