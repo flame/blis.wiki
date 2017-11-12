@@ -24,31 +24,29 @@ Cloning a repository allows users and developers alike to quickly and easily pul
 
 Once you download the BLIS distribution, the top-level directory should look something like:
 ```
-  $ ls 
-  CHANGELOG  INSTALL  Makefile  build   configure  kernels  testsuite  windows
-  CREDITS    LICENSE  README    config  frame      test     version
+$ ls
+CHANGELOG  INSTALL  Makefile   build      config     frame    mpi_test  testsuite  windows
+CREDITS    LICENSE  README.md  common.mk  configure  kernels  test      version
 ```
 
 
 ## Step 1: Choose a framework configuration
 
-The first step is to decide whether you will be using an existing framework configuration, or creating your own.
+The first step is to choose how to configure BLIS. Specifically, a user must decide which configuration to use, or whether to allow `configure` to automatically guess the best configuration for your hardware. (Note: This automatic configuration selection only applies to x86_64 systems.)
 
-Generally speaking, a framework configuration (or, "a configuration" for short) consists of:
+Configurations are described in detail in the [BLIS configuration guide](ConfigurationHowTo) wiki.
 
-  * two key header files with important definitions: `bli_config.h` and `bli_kernel.h`
-  * a file containing makefile definitions, such as your choice of compiler and compiler flags: `make_defs.mk`
-  * optimized kernels, usually specified via a symbolic link to a subdirectory of the top-level `kernels` directory, though the kernel source may, if desired, exist in an actual subdirectory within the configuration directory. (Exception: the `reference` configuration does not contain a kernels symlink/directory because it uses kernels built into the framework.)
-
-The configuration files live inside a subdirectory of the top-level `config` directory, whereby the subdirectory is named after the configuration. Here are the current (as of this writing) contents of the `config` directory:
-
+Generally speaking, a consists of several files that reside in a sub-directory of the `config` directory. To see a list of the available configurations, you may inspect this directory, or run `configure` with no arguments. Here are the current (as of this writing) contents of the `config` directory:
 ```
-  $ ls config
-  bgq         loongson3a  piledriver  reference    template
-  dunnington  mic         power7      sandybridge
+$ ls config
+amd64      cortexa15  excavator  intel64  old         power7       template
+bgq        cortexa57  generic    knc      penryn      sandybridge  zen
+bulldozer  cortexa9   haswell    knl      piledriver  steamroller
 ```
+There is one additional configuration available that is not present in the `config` directory, and that is `auto`.
+By targeting the `auto` configuration (i.e., `./configure auto`), the user is requesting that `configure` select a configuration automatically based on the detected features of the processor.
 
-As we illustrate use of the build system, we will show shell (command line) snippets that assume that you are using the `reference` configuration, which uses a set of built-in, portable kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific (ie: instruction-level) optimizations.
+Another special configuration (one that, unlike `auto`, _is_ present in `config` is the `generic` configuration. This configuration, like its name suggests, is architecture-agnostic and may be targeted in virtually any environment that supports the minimum build requirements of BLIS. The `generic` configuration uses a set of built-in, portable reference kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific (ie: instruction-level) optimizations. (Historical note: The `generic` configuration corresponds to the `reference` configuration of previous releases of BLIS.)
 
 If you are a BLIS developer and wish to create your own configuration, either from scratch or using an existing configuration as a starting point, please read the [BLIS configuration guide](ConfigurationHowTo).
 
