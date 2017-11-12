@@ -46,7 +46,7 @@ bulldozer  cortexa9   haswell    knl      piledriver  steamroller
 There is one additional configuration available that is not present in the `config` directory, and that is `auto`.
 By targeting the `auto` configuration (i.e., `./configure auto`), the user is requesting that `configure` select a configuration automatically based on the detected features of the processor.
 
-Another special configuration (one that, unlike `auto`, _is_ present in `config` is the `generic` configuration. This configuration, like its name suggests, is architecture-agnostic and may be targeted in virtually any environment that supports the minimum build requirements of BLIS. The `generic` configuration uses a set of built-in, portable reference kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific (ie: instruction-level) optimizations. (Historical note: The `generic` configuration corresponds to the `reference` configuration of previous releases of BLIS.)
+Another special configuration (one that, unlike `auto`, _is_ present in `config`) is the `generic` configuration. This configuration, like its name suggests, is architecture-agnostic and may be targeted in virtually any environment that supports the minimum build requirements of BLIS. The `generic` configuration uses a set of built-in, portable reference kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific (ie: instruction-level) optimizations. (Historical note: The `generic` configuration corresponds to the `reference` configuration of previous releases of BLIS.)
 
 If you are a BLIS developer and wish to create your own configuration, either from scratch or using an existing configuration as a starting point, please read the [BLIS configuration guide](ConfigurationHowTo).
 
@@ -54,47 +54,77 @@ If you are a BLIS developer and wish to create your own configuration, either fr
 
 This step should be somewhat familiar to many people who use open source software. To configure the build system, simply run:
 ```
-  $ ./configure <configname>
+$ ./configure <configname>
 ```
-where `<configname>` is the configuration sub-directory name you chose in [Step 1](BuildSystem#step-1-choose-a-framework-configuration) above. If `<configname>` is not given, a helpful message is printed reminding you to explicit specify a configuration name.
+where `<configname>` is the configuration sub-directory name you chose in [Step 1](BuildSystem#step-1-choose-a-framework-configuration) above. If `<configname>` is not given, a helpful message is printed reminding you to explicit specify a configuration name along with a list of valid configuration families and their implied sub-configurations. For more information on sub-configurations and families, please see the [BLIS configuration guide](ConfigurationHowTo).
 
 Alternatively, `configure` can automatically select a configuration based on your hardware:
 ```
-  $ ./configure auto
+$ ./configure auto
 ```
-However, as of this writing, only a limited number of architectures are detected. If the `configure` script is not able to detect your architecture, the `reference` configuration will be used. Thus, we recommend explicitly specifying your configuration, if at all possible.
+However, as of this writing, only a limited number of architectures are detected. If the `configure` script is not able to detect your architecture, the `generic` configuration will be used. Thus, we recommend explicitly specifying your configuration, if at all possible.
 
 Upon running configure, you will get output similar to the following. The exact output will depend on whether you cloned BLIS from a `git` repository or whether you obtained BLIS via a downloadable tarball from the [releases](https://github.com/flame/blis/releases) page.
 ```
-  $ ./configure reference
-  configure: checking whether we need to update the version file.
-  configure: checking version file './version'.
-  configure: found '.git' directory; assuming git clone.
-  configure: executing git describe --tags.
-  configure: got back 0.0.9-24-gda77e96.
-  configure: truncating to 0.0.9-24.
-  configure: updating version file './version'.
-  configure: starting configuration of BLIS 0.0.9-24.
-  configure: configuring with 'reference' configuration sub-directory.
-  configure: no install prefix given; defaulting to '/u/field/blis'.
-  configure: creating ./config.mk from build/config.mk.in
-  configure: creating ./obj/reference
-  configure: creating ./obj/reference/config
-  configure: creating ./obj/reference/frame
-  configure: creating ./lib/reference
-  configure: mirroring ./config/reference to ./obj/reference/config
-  configure: mirroring ./frame to ./obj/reference/frame
-  configure: creating makefile fragment in ./config/reference
-  configure: creating makefile fragment in ./frame
-  configure: creating makefile fragment in ./frame/0
-  configure: creating makefile fragment in ./frame/0/absqsc
-  configure: creating makefile fragment in ./frame/0/addsc
-  configure: creating makefile fragment in ./frame/0/copysc
-  configure: creating makefile fragment in ./frame/0/divsc
-  configure: creating makefile fragment in ./frame/0/fnormsc
-  ...
+$ ./configure haswell
+configure: reading configuration registry...done.
+configure: checking whether we need to update the version file.
+configure: checking version file './version'.
+configure: found '.git' directory; assuming git clone.
+configure: executing: git describe --tags.
+configure: got back 0.2.2-73-g673e5184.
+configure: truncating to 0.2.2-73.
+configure: updating version file './version'.
+configure: starting configuration of BLIS 0.2.2-73.
+configure: configuring with official version string.
+configure: manual configuration requested; configuring with 'haswell'.
+configure: checking configuration against contents of 'config_registry'.
+configure: configuration 'haswell' is registered.
+configure: 'haswell' is defined as having the following sub-configurations:
+configure:    haswell
+configure: which collectively require the following kernels:
+configure:    haswell
+configure: checking sub-configurations:
+configure:   'haswell' is registered...and exists.
+configure: checking sub-configurations' requisite kernels:
+configure:   'haswell' kernels...exist.
+configure: no install prefix given; defaulting to '/home/field/blis'.
+configure: debug symbols disabled.
+configure: disabling verbose make output, enable with 'make V=1'.
+configure: building BLIS as a static library.
+configure: threading is disabled.
+configure: the CBLAS compatibility layer is disabled.
+configure: the BLAS compatibility layer is enabled.
+configure: the internal integer size is automatically determined.
+configure: the BLAS/CBLAS interface integer size is 32-bit.
+configure: creating ./config.mk from ./build/config.mk.in
+configure: creating ./bli_config.h from ./build/bli_config.h.in
+configure: creating ./obj/haswell
+configure: creating ./obj/haswell/config
+configure: creating ./obj/haswell/config/haswell
+configure: creating ./obj/haswell/kernels
+configure: creating ./obj/haswell/kernels/haswell
+configure: creating ./obj/haswell/ref_kernels
+configure: creating ./obj/haswell/ref_kernels/haswell
+configure: creating ./obj/haswell/frame
+configure: creating ./obj/haswell/testsuite
+configure: creating ./lib/haswell
+configure: mirroring ./config/haswell to ./obj/haswell/config/haswell
+configure: mirroring ./kernels/haswell to ./obj/haswell/kernels/haswell
+configure: mirroring ./ref_kernels to ./obj/haswell/ref_kernels/haswell
+configure: mirroring ./frame to ./obj/haswell/frame
+configure: creating makefile fragment in ./config/haswell
+configure: creating makefile fragment in ./kernels/haswell
+configure: creating makefile fragment in ./kernels/haswell/3
+configure: creating makefile fragment in ./ref_kernels
+configure: creating makefile fragment in ./ref_kernels/1
+configure: creating makefile fragment in ./ref_kernels/1f
+configure: creating makefile fragment in ./ref_kernels/1m
+configure: creating makefile fragment in ./ref_kernels/3
+configure: creating makefile fragment in ./ref_kernels/ind
+configure: creating makefile fragment in ./frame
+...
 ```
-
 By default, BLIS is configured so that later on, when you run `make install`, the library and header files will be installed in `$(HOME)/blis`. If you want them to be installed somewhere else, use the `-p <PREFIX>` option, where
 `<PREFIX>` is the path to which you want to install:
 ```
@@ -102,7 +132,7 @@ By default, BLIS is configured so that later on, when you run `make install`, th
 ```
 Note that `configure` will create `lib` and `include/blis` directories inside `<PREFIX>` if they do not already exist.
 
-One last note: for a complete list of supported `configure` options and arguments, run `configure` with the `-h` option:
+For a complete list of supported `configure` options and arguments, run `configure` with the `-h` option:
 ```
   $ ./configure -h
 ```
@@ -111,39 +141,30 @@ The output from this invocation of `configure` should give you an up-to-date lis
 
 ## Step 3: Compilation
 
-Once `configure` is finished, you are ready to instantiate (compile) BLIS into a library by running `make`:
+Once `configure` is finished, you are ready to instantiate (compile) BLIS into a library by running `make`. Running `make` will result in output similar to:
 ```
-  $ make
+$ make
+Compiling obj/haswell/config/haswell/bli_cntx_init_haswell.o ('haswell' CFLAGS for config code)
+Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d12x4.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d4x12.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d6x8.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d8x6.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/ref_kernels/haswell/bli_cntx_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_addv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_amaxv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_axpbyv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_axpyv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_copyv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_dotv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/ref_kernels/haswell/1/bli_dotxv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
 ```
-Running `make` will result in output similar to:
+If you want to see the individual command line invocations of the compiler, you can run `make` as follows:
 ```
-  Compiling frame/0/absqsc/bli_absqsc.c
-  Compiling frame/0/absqsc/bli_absqsc_check.c
-  Compiling frame/0/absqsc/bli_absqsc_unb_var1.c
-  Compiling frame/0/addsc/bli_addsc.c
-  Compiling frame/0/addsc/bli_addsc_check.c
-  Compiling frame/0/addsc/bli_addsc_unb_var1.c
-  Compiling frame/0/copysc/bli_copysc.c
-  Compiling frame/0/copysc/bli_copysc_check.c
-  Compiling frame/0/copysc/bli_copysc_unb_var1.c
-  Compiling frame/0/divsc/bli_divsc.c
-  Compiling frame/0/divsc/bli_divsc_check.c
-  Compiling frame/0/divsc/bli_divsc_unb_var1.c
-  Compiling frame/0/fnormsc/bli_fnormsc.c
-  Compiling frame/0/fnormsc/bli_fnormsc_check.c
-  Compiling frame/0/fnormsc/bli_fnormsc_unb_var1.c
-```
-If you want to see the individual command line invocations of the compiler, edit your configuration's `make_defs.mk` to contain:
-```
-  BLIS_ENABLE_VERBOSE_MAKE_OUTPUT=yes
-```
-or, you can temporarily override that value from the command line. Users may also find it convenient to use the following shorthand in the process:
-```
-  $ make V=1
+$ make V=1
 ```
 Also, if you are compiling on a multicore system, you can get parallelism via:
 ```
-  $ make -j<n>
+$ make -j<n>
 ```
 where `<n>` is the number of jobs `make` is allowed to run simultaneously. Generally, you should limit `<n>` to p+1, where p is the number of processor cores on your system.
 
@@ -152,39 +173,41 @@ where `<n>` is the number of jobs `make` is allowed to run simultaneously. Gener
 
 Toward the end of compilation, you should get output similar to:
 ```
-  Compiling frame/util/randv/bli_randv.c
-  Compiling frame/util/randv/bli_randv_unb_var1.c
-  Compiling frame/util/sets/bli_sets.c
-  Compiling frame/base/noopt/bli_dlamch.c (NOTE: optimizations disabled)
-  Compiling frame/base/noopt/bli_lsame.c (NOTE: optimizations disabled)
-  Compiling frame/base/noopt/bli_slamch.c (NOTE: optimizations disabled)
-  Archiving lib/reference/libblis.a
+Compiling obj/haswell/frame/thread/bli_thread.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/thread/bli_thrinfo.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/util/bli_util_check.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/util/bli_util_oapi.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/util/bli_util_oapi_wc.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/util/bli_util_oapi_woc.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/util/bli_util_tapi.o ('haswell' CFLAGS for framework code)
+Compiling obj/haswell/frame/util/bli_util_unb_var1.o ('haswell' CFLAGS for framework code)
+Archiving lib/haswell/libblis.a
 ```
-Now you have a BLIS library sitting in the `lib/<configname>/` directory. To install the library and the header files associated with it, simply execute:
+Now you have a BLIS library residing in the `lib/<configname>/` directory. To install the library and the header files associated with it, simply execute:
 ```
-  $ make install
+$ make install
 ```
 This installs copies of the library and header files, and also creates a symbolic link of the library archive for convenience:
 ```
-  Installing libblis-0.0.9-24-reference.a into /home/field/blis/lib/
-  Installing C header files into /home/field/blis/include/blis/
-  Installing symlink libblis.a into /home/field/blis/lib/
+Installing libblis-0.2.2-73-haswell.a into /home/field/blis/lib/
+Installing C header files into /home/field/blis/include/blis/
+Installing symlink libblis.a into /home/field/blis/lib/
 ```
 This results in your `<PREFIX>` directory looking like:
 ```
-  # Check the contents of '<PREFIX>'.
-  $ ls -l /home/field/blis
-  drwxr-xr-x 2 field dept 32768 Dec  6 14:19 include
-  drwxr-xr-x 2 field dept  4096 Dec  6 14:19 lib
-  # Check the contents of '<PREFIX>/include'.
-  $ ls -l /home/field/blis/include
-  drwxr-xr-x 2 field dept 45056 Dec  6 14:19 blis
-  # Check the contents of '<PREFIX>/lib'.
-  $ ls -l /home/field/blis/lib
-  -rw-r--r-- 1 field dept 3919726 Dec  6 14:19 libblis-0.0.9-24-reference.a
-  lrwxrwxrwx 1 field dept      31 Dec  6 14:19 libblis.a -> libblis-0.0.9-24-reference.a
+# Check the contents of '<PREFIX>'.
+$ ls -l /home/field/blis
+drwxr-xr-x 3 field dept 4096 Nov 12 14:48 include
+drwxr-xr-x 2 field dept 4096 Nov 12 14:48 lib
+# Check the contents of '<PREFIX>/include'.
+$ ls -l /home/field/blis/include
+drwxr-xr-x 2 field dept 32768 Nov 12 14:48 blis
+# Check the contents of '<PREFIX>/lib'.
+$ ls -l /home/field/blis/lib
+-rw-r--r-- 1 field dept 2878070 Nov 12 14:48 libblis-0.2.2-73-haswell.a
+lrwxrwxrwx 1 field dept      26 Nov 12 14:48 libblis.a -> libblis-0.2.2-73-haswell.a
 ```
-If you were to build and install a new configuration or version of BLIS, `make` would update your `libblis.a` symbolic link automatically. This means that you don't need to use unwieldy names such as `libblis-0.0.9-24-reference.a` in your application's makefile. Rather, you can simply link to `libblis.a`. That way, you will always pull in the BLIS library that was most recently installed.
+If you were to build and install a new configuration or version of BLIS, `make` would update your `libblis.a` symbolic link automatically. This means that you don't need to use unwieldy names such as `libblis-0.2.2-73-haswell.a` in your application's makefile. Rather, you can simply link to `libblis.a`. That way, you will always pull in the BLIS library that was most recently installed. (There is an exception to this convenience. If you happen to use multiple computers, some of which use different microarchitectures, and you will be installing BLIS to a storage device that is shared between them, you will need to refer to the library files explicitly by version number and hardware type within your makefiles.)
 
 Note that BLIS header files are _always_ installed to `<PREFIX>/include/blis/` and thus will overwrite header files from a previous installation.
 
@@ -194,55 +217,64 @@ Note that BLIS header files are _always_ installed to `<PREFIX>/include/blis/` a
 
 Once you have instantiated (configured, compiled, and installed) a BLIS library, you can link to it in your application's makefile as you would any other library. The following is an abbreviated makefile for a small hypothetical application that has just two external dependencies: BLIS and the standard C math library.
 ```make
-  BLIS_PREFIX = $(HOME)/blis
-  BLIS_INC    = $(BLIS_PREFIX)/include/blis
-  BLIS_LIB    = $(BLIS_PREFIX)/lib/libblis.a
+BLIS_PREFIX = $(HOME)/blis
+BLIS_INC    = $(BLIS_PREFIX)/include/blis
+BLIS_LIB    = $(BLIS_PREFIX)/lib/libblis.a
 
-  OTHER_LIBS  = -L/usr/lib -lm
+OTHER_LIBS  = -L/usr/lib -lm
 
-  CC          = gcc
-  CFLAGS      = -O2 -g -I$(BLIS_INC)
-  LINKER      = $(CC)
+CC          = gcc
+CFLAGS      = -O2 -g -I$(BLIS_INC)
+LINKER      = $(CC)
 
-  OBJS        = main.o util.o other.o
+OBJS        = main.o util.o other.o
 
-  %.o: %.c
-      $(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c
+    $(CC) $(CFLAGS) -c $< -o $@
 
-  all: $(OBJS) 
-      $(LINKER) $(OBJS) $(BLIS_LIB) $(OTHER_LIBS) -o my_program.x
+all: $(OBJS) 
+    $(LINKER) $(OBJS) $(BLIS_LIB) $(OTHER_LIBS) -o my_program.x
 ```
-The above example assumes you will want to include BLIS definitions and function prototypes into your application via `#include blis.h`. (If you are only using the BLIS via the BLAS compatibility layer, including `blis.h` is not necessary.) Since BLIS headers are installed into a `blis` subdirectory of `<PREFIX>/include`, you must make sure that the compiler knows where to find the `blis.h` header file. This can be accomplished one of two ways:
-  * Insert `#include "blis.h"` into your source code files and compile with `-I<PREFIX>/include/blis`. (This is the method assumed in the makefile example above.)
-  * Insert `#include "blis/blis.h"` into your source code files and compile with `-I<PREFIX>/include`.
+The above example assumes you will want to include BLIS definitions and function prototypes into your application via `#include blis.h`. (If you are only using the BLIS via the BLAS compatibility layer, including `blis.h` is not necessary.) Since BLIS headers are installed into a `blis` subdirectory of `<PREFIX>/include`, you must make sure that the compiler knows where to find the `blis.h` header file. This is typically accomplished by inserting `#include "blis.h"` into your application's source code files and compiling the code with `-I<PREFIX>/include/blis`.
 
-The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please contact us through the [BLIS mailing lists](https://github.com/flame/blis#discussion).
+The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please [open an issue](https://github.com/flame/blis/issues).
 
 
 ### Cleaning out build products
 
 If you want to remove various build products, you can use one of the `make` targets already defined for you in the BLIS Makefile:
 ```
-  $ make clean
-  Removing .o files from ./obj/reference.
-  Removing .a files from ./lib/reference.
+$ make clean
+Removing .o files from ./obj/haswell.
+Removing .a files from ./lib/haswell.
+Removing .so files from ./lib/haswell.
+Removing object files from ./obj/haswell/testsuite.
+Removing test_libblis.x binary.
 ```
-Executing the `clean` target will remove all binary object files and library builds from the `obj` and `lib` directories, respectively. Notice, though, that only object files for the current configuration are removed. Any other configurations' build products are left untouched.
+Executing the `clean` target will remove all binary object files and library builds from the `obj` and `lib` directories, as well as any object or executable files in the testsuite directory. Notice, though, that only object files for the current configuration are removed. Any other configurations' build products are left untouched.
 ```
-  $ make cleanmk
-  Removing makefile fragments from ./config/reference.
-  Removing makefile fragments from ./frame.
+$ make cleanmk
+Removing makefile fragments from ./config.
+Removing makefile fragments from ./frame.
+Removing makefile fragments from ./ref_kernels.
+Removing makefile fragments from ./kernels.
 ```
-The `cleanmk` target results in removal of all makefile fragments from the framework source tree. (Makefile fragments are named `.fragment.mk` and are generated at configure-time.) Makefile fragments are also removed from the configuration sub-directory, since the build system also compiles any source code residing there.
+The `cleanmk` target results in removal of all makefile fragments from the framework source tree. (Makefile fragments are named `.fragment.mk` and are generated at configure-time.)
 ```
-  $ make distclean
-  Removing makefile fragments from ./config/reference.
-  Removing makefile fragments from ./frame.
-  Removing .o files from ./obj/reference.
-  Removing .a files from ./lib/reference.
-  Removing ./config.mk.
-  Removing ./obj.
-  Removing ./lib.
+$ make distclean
+Removing makefile fragments from ./config.
+Removing makefile fragments from ./frame.
+Removing makefile fragments from ./ref_kernels.
+Removing makefile fragments from ./kernels.
+Removing .o files from ./obj/haswell.
+Removing .a files from ./lib/haswell.
+Removing .so files from ./lib/haswell.
+Removing object files from ./obj/haswell/testsuite.
+Removing test_libblis.x binary.
+Removing config.mk.
+Removing output.testsuite.
+Removing obj.
+Removing lib.
 ```
 Running the `distclean` target is like saying, "Remove anything ever created by the build system." In addition to invoking `clean` and `cleanmk`, the `distclean` target removes the `config.mk` file as well as the top-level `obj` and `lib` directories.
 
@@ -252,10 +284,10 @@ Running the `distclean` target is like saying, "Remove anything ever created by 
 Suppose you've been pulling in commits and rebuilding BLIS on a regular basis. You probably have accumulated many old library archives. You can conveniently remove all library archives in `<PREFIX>/lib` that do not match the current (most recent) build by invoking a special make target. Here, we assume 0.1.8-5 is the current installed build on an Intel Haswell system:
 ```
 $ make uninstall-old
-Removing libblis-0.1.8-1-haswell.a from /u/field/blis/lib/.
-Removing libblis-0.1.8-2-haswell.a from /u/field/blis/lib/.
-Removing libblis-0.1.8-3-haswell.a from /u/field/blis/lib/.
-Removing libblis-0.1.8-4-haswell.a from /u/field/blis/lib/.
+Removing libblis-0.1.8-1-haswell.a from /home/field/blis/lib/.
+Removing libblis-0.1.8-2-haswell.a from /home/field/blis/lib/.
+Removing libblis-0.1.8-3-haswell.a from /home/field/blis/lib/.
+Removing libblis-0.1.8-4-haswell.a from /home/field/blis/lib/.
 ```
 Similarly, you may remove *all* builds, even the current (most recent) build, via:
 ```
