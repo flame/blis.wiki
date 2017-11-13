@@ -5,9 +5,10 @@ This wiki explains how to use the test suite included with the BLIS framework.
 The test suite exists in the `testsuite` directory within the top-level source distribution:
 ```
 $ ls
-CHANGELOG  LICENSE    bli_config.h  config           configure  lib       ref_kernels  version
-CREDITS    Makefile   build         config.mk        frame      mpi_test  test         windows
-INSTALL    README.md  common.mk     config_registry  kernels    obj       testsuite
+CHANGELOG  Makefile      common.mk        configure  mpi_test     testsuite
+CREDITS    README.md     config           frame      obj          version
+INSTALL    bli_config.h  config.mk        kernels    ref_kernels  windows
+LICENSE    build         config_registry  lib        test
 ```
 There, you will find a `Makefile`, two input files, and two directories:
 ```
