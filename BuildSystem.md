@@ -4,7 +4,7 @@ This wiki describes how to configure, compile, and install a BLIS library on you
 
 The BLIS build system was designed for use with GNU/Linux (or some other sane UNIX). Other requirements are:
 
-  * GNU `bash` (2.0 or later)
+  * GNU `bash` (3.2 or later)
   * GNU `make`
   * a working C compiler
 
@@ -17,7 +17,7 @@ Before starting, you must obtain a copy of BLIS.
 
 If you are an end-user (i.e., not a developer), you can download a tarball or zip file of the latest tagged version by returning to the main [BLIS homepage](https://github.com/flame/blis) and clicking on the [releases](https://github.com/flame/blis/releases) link. **However**, we highly recommend that you instead clone a copy using the command:
 ```
-  git clone https://github.com/flame/blis.git
+git clone https://github.com/flame/blis.git
 ```
 
 Cloning a repository allows users and developers alike to quickly and easily pull in new commits as they are available, including commits that occur **between** tagged releases.
@@ -25,8 +25,10 @@ Cloning a repository allows users and developers alike to quickly and easily pul
 Once you download the BLIS distribution, the top-level directory should look something like:
 ```
 $ ls
-CHANGELOG  INSTALL  Makefile   build      config     frame    mpi_test  testsuite  windows
-CREDITS    LICENSE  README.md  common.mk  configure  kernels  test      version
+CHANGELOG  Makefile      common.mk        configure  mpi_test     testsuite
+CREDITS    README.md     config           frame      obj          version
+INSTALL    bli_config.h  config.mk        kernels    ref_kernels  windows
+LICENSE    build         config_registry  lib        test
 ```
 
 
