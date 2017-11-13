@@ -526,7 +526,7 @@ _**Add support within the framework source code.**_ We also need to make a minor
 #include "bli_kernels_knl.h"
 #endif
 ```
-The `BLIS_KERNELS_KNL` macro, which guards the `#include` statement, is automatically defined by the build system when the `knl` kernel set is required by _any_ sub-configuration.
+The `BLIS_KERNELS_KNL` macro, which guards the `#include` directive, is automatically defined by the build system when the `knl` kernel set is required by _any_ sub-configuration.
 
 
 ## Adding a new configuration family
@@ -558,7 +558,7 @@ and while we're editing the file, we can make any other changes to compiler flag
 
 _**Add support within the framework source code.**_ Next, we need to update the BLIS framework source code so that the new configuration family is recognized and supported. Configuration families require updates to two files.
 
-**`frame/include/bli_arch_config.h`**. This file must be updated to `#include` the `bli_family_intelavx.h` header file. Notice that the preprocessor statement should be guarded as follows:
+**`frame/include/bli_arch_config.h`**. This file must be updated to `#include` the `bli_family_intelavx.h` header file. Notice that the preprocessor directive should be guarded as follows:
 ```
 #ifdef BLIS_FAMILY_INTELAVX
 #include "bli_family_intelavx.h"
