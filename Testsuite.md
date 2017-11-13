@@ -4,15 +4,16 @@ This wiki explains how to use the test suite included with the BLIS framework.
 
 The test suite exists in the `testsuite` directory within the top-level source distribution:
 ```
-  $ ls
-  CHANGELOG  INSTALL  Makefile  build   configure  kernels  testsuite  windows
-  CREDITS    LICENSE  README    config  frame      test     version
+$ ls
+CHANGELOG  LICENSE    bli_config.h  config           configure  lib       ref_kernels  version
+CREDITS    Makefile   build         config.mk        frame      mpi_test  test         windows
+INSTALL    README.md  common.mk     config_registry  kernels    obj       testsuite
 ```
 There, you will find a `Makefile`, two input files, and two directories:
 ```
-  $ cd testsuite
-  $ ls
-  Makefile  input.general  input.operations  obj  src
+$ cd testsuite
+$ ls
+Makefile  input.general  input.operations  obj  src
 ```
 As you would expect, the test suite's source code lives in `src` and the object files, upon being built, are placed in `obj`. The two `input.*` files control how the test suite runs, while the `Makefile` controls how the test suite executable is compiled and linked.
 
@@ -26,32 +27,32 @@ Once BLIS is installed, you are ready to compile the test suite.
 
 Unless special circumstances apply in your situation (such as the optional overrides mentioned above), the only value you should have to modify in `testsuite/Makefile` (if any) is the linker library flags variable, `LDFLAGS`. You may need to modify it to include the path to your standard C libraries, such as `libm` (oftentimes communicated to the linker via `-lm`):
 ```
-  LDFLAGS   := -L/path/to/system/libs -lm
+LDFLAGS   := -L/path/to/system/libs -lm
 ```
 
-When you are ready to compile, simply run `make`:
+When you are ready to compile, simply run `make`. Running `make` will result in output similar to:
+:
 ```
-  $ make
-```
-Running `make` will result in output similar to:
-```
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_addm.c -o obj/test_addm.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_addv.c -o obj/test_addv.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_axpy2v.c -o obj/test_axpy2v.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_axpyf.c -o obj/test_axpyf.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_axpym.c -o obj/test_axpym.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_axpyv.c -o obj/test_axpyv.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_copym.c -o obj/test_copym.o
-  gcc -O2 -Wall -std=c99 -D_POSIX_C_SOURCE=200112L -I/home/field/blis/include -Isrc -c src/test_copyv.c -o obj/test_copyv.o
+$ make
+Compiling src/test_addm.c
+Compiling src/test_addv.c
+Compiling src/test_amaxv.c
+Compiling src/test_axpbyv.c
+Compiling src/test_axpy2v.c
+Compiling src/test_axpyf.c
+Compiling src/test_axpym.c
+Compiling src/test_axpyv.c
+Compiling src/test_copym.c
+Compiling src/test_copyv.c
 ```
 As with compiling a BLIS library, if you are working in a multicore environment, you may use the `-j<n>` option to compile source code in parallel with `<n>` parallel jobs:
 ```
-  $ make -j4
+$ make -j4
 ```
 After `make` is complete, an executable named `test_libblis.x` is created:
 ```
-  $ ls
-  Makefile  input.general  input.operations  obj  src  test_libblis.x
+$ ls
+Makefile  input.general  input.operations  obj  src  test_libblis.x
 ```
 
 ## Setting test parameters
@@ -159,7 +160,7 @@ Here is a full list of the parameter types used by the various BLIS operations a
 
 Running the test suite is easy. Once `input.general` and `input.operations` have been tailored to your liking, simply run the test suit executable:
 ```
-  $ ./test_libblis.x
+$ ./test_libblis.x
 ```
 For sanity-checking purposes, the test suite begins by echoing the parameters it found in `input.general` to standard output. This is useful when troubleshooting the test suite if/when it exhibits strange behavior (such as seemingly skipped tests).
 
