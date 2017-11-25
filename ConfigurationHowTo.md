@@ -531,11 +531,11 @@ The `BLIS_KERNELS_KNL` macro, which guards the `#include` directive, is automati
 
 ## Adding a new configuration family
 
-Adding support for a new umbrella configuration family in BLIS is fairly straightforward and can be done via the following steps.
+Adding support for a new umbrella configuration family in BLIS is fairly straightforward and can be done via the following steps. The examples used in these steps assume you are trying to create a new configuration family `intelavx` that supports only Intel microarchitectures that support the Intel AVX instruction set. 
 
 
 
-_**Create and populate the family directory.**_ First, we must create a directory in `config` that corresponds to the new family. Suppose we wanted to define a family `intelavx` that included only Intel microarchitectures that support the Intel AVX instruction set. In this case, let's assume we would name the family `intelavx`. Thus, we would name our directory `intelavx`.
+_**Create and populate the family directory.**_ First, we must create a directory in `config` that corresponds to the new family. Since we are adding a new family named `intelavx`, we would name our directory `intelavx`.
 ```
 $ mkdir config/intelavx
 $ ls config
