@@ -130,7 +130,7 @@ As for bindings to other languages, please contact the [blis-devel](http://group
 
 ### Do I need to call initialization/finalization functions before being able to use BLIS from my application?
 
-Originally, BLIS did indeed require the application to explicitly setup (initialize) the library via `bli_init()`. Likewise, calling `bli_finalize()` was recommended to cleanup (finalize) BLIS. However, since commit 9804adf, BLIS has implemented self-initialization. These explicit calls to `bli_init()` and `bli_finalize()` are no longer necessary, though experts may still use them in special cases to control the allocation and freeing of resources. This topic is discussed in the [API Quick reference wiki](BLISAPIQuickReference#initialization-and-cleanup).
+Originally, BLIS did indeed require the application to explicitly setup (initialize) various internal data structures via `bli_init()`. Likewise, calling `bli_finalize()` was recommended to cleanup (finalize) the library. However, since commit 9804adf, BLIS has implemented self-initialization. These explicit calls to `bli_init()` and `bli_finalize()` are no longer necessary, though experts may still use them in special cases to control the allocation and freeing of resources. This topic is discussed in the [API Quick reference wiki](BLISAPIQuickReference#initialization-and-cleanup).
 
 ### Does BLIS support multithreading?
 
