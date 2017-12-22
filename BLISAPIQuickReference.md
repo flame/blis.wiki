@@ -73,20 +73,11 @@ All BLIS definitions and prototypes may be included in your C source file by inc
 
 ## Initialization and Cleanup
 
-BLIS libraries require explicit initialization and finalization at runtime.
+As of 9804adf, BLIS no longer requires explicit initialization and finalization at runtime. In other words, users do not need to call `bli_init()` before the application can make use of the library (and `bli_finalize()` after the application is finished with the library). Instead, all computational operations (and some non-computation functions) in BLIS will initialize the library on behalf of the user if it has not already been initialized. This change was made to simplify the user experience.
 
-```c
-err_t bli_init( void );
-err_t bli_finalize( void );
-```
+Application developers should keep in mind, however, that this new self-initialization regime implies the following: unless the library is *explicitly* finalized via `bli_finalize()`, it will, once initialized, remain initialized for the life of the application. This is likely not a problem for most users. However, a memory-constrained application that performs all of its DLA up-front, for example, may wish to explicitly finalize the library after BLIS is no longer needed in order to free up memory for other purposes.
 
-`bli_init()` must be called by the application code before any other BLIS function. Similarly, after the application is done using BLIS functionality, it should call `bli_finalize()`.
-
-`bli_init()` returns an `err_t` value: `BLIS_SUCCESS` if BLIS was actually initialized and `BLIS_FAILURE` if BLIS was already initialized. Similarly, `bli_finalize()` returns `BLIS_SUCCESS` if BLIS was actually finalized and `BLIS_FAILURE` if BLIS was already uninitialized.
-
-**Note:** There are **two** exceptions to the rule of needing to call `bli_init()` and `bli_finalize()` explicitly:
-  * The first exception is in the case of invoking BLIS via the BLAS compatibility layer. When BLAS interfaces are used to invoke BLIS implementations, initialization happens automatically the first time BLIS functionality is called.
-  * The second exception is in the case of invoking [BLIS info query functions](BLISAPIQuickReference#query-function-reference). BLIS does **not** need to be initialized in order to call any routine beginning with `bli_info_`.
+Similarly, an expert user may call `bli_init()` manually in order to control when the overhead of library initialization is incurred, even though the library would have self-initialized.
 
 
 # Computational function reference
