@@ -20,6 +20,7 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [I am not really interested in all of these newfangled features in BLIS. Can I just use BLIS as a BLAS library?](FAQ#im-not-really-interested-in-all-of-these-newfangled-features-in-blis-can-i-just-use-blis-as-a-blas-library)
   * [What about CBLAS?](FAQ#what-about-cblas)
   * [Can I call the native BLIS API from Fortran-77/90/95/2000/C++/Python?](FAQ#can-i-call-the-native-blis-api-from-fortran-7790952000cpython)
+  * [Do I need to call initialization/finalization functions before being able to use BLIS from my application?](FAQ#do-i-need-to-call-initializationfinalization-functions-before-being-able-to-use-blis-from-my-application)
   * [Does BLIS support multithreading?](FAQ#does-blis-support-multithreading)
   * [Does BLIS support NUMA environments?](FAQ#does-blis-support-numa-environments)
   * [Does BLIS work with GPUs?](FAQ#does-blis-work-with-gpus)
@@ -126,6 +127,10 @@ BLIS also contains an optional CBLAS compatibility layer, which leverages the BL
 In principle, BLIS's [native BLAS-like API](BLISAPIQuickReference) can be called from Fortran. However, you must ensure that the size of the integer in BLIS is equal to the size of integer used by your Fortran program/compiler/environment. The size of BLIS integers is set in `bli_config.h`. Please see the [bli\_config.h](ConfigurationHowTo#bli_configh) section of the [BLIS Configuration guide](ConfigurationHowTo) for more details.
 
 As for bindings to other languages, please contact the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
+
+### Do I need to call initialization/finalization functions before being able to use BLIS from my application?
+
+Originally, BLIS did indeed require the application to explicitly setup (initialize) the library via `bli_init()`. Likewise, calling `bli_finalize()` was recommended to cleanup (finalize) BLIS. However, since commit 9804adf, BLIS has implemented self-initialization. These explicit calls to `bli_init()` and `bli_finalize()` are no longer necessary, though experts may still use them in special cases to control the allocation and freeing of resources. This topic is discussed in the [API Quick reference wiki](BLISAPIQuickReference#initialization-and-cleanup).
 
 ### Does BLIS support multithreading?
 
