@@ -18,7 +18,7 @@
   * [Still have questions?](ConfigurationHowTo#still-have-questions)
 
 
-This wiki describes how to manage, edit, and create BLIS framework configurations. The target audience is primarily BLIS developers who wish to add support for new types of hardware, and developers who write (or tinker with) BLIS kernels.
+This wiki describes how to manage, edit, and create BLIS framework configurations. **The target audience is primarily BLIS developers** who wish to add support for new types of hardware, and developers who write (or tinker with) BLIS kernels.
 
 The [wiki](BuildSystem) for the BLIS build system introduces the concept of a BLIS [configuration](BuildSystem#Step_1:_Choose_a_framework_configuration). There are actually two types of configurations: sub-configuration and configuration families.
 
