@@ -26,7 +26,7 @@ Once BLIS is installed, you are ready to compile the test suite.
 
 **Note:** The `Makefile` includes the same `make_defs.mk` file that was used by the top-level `Makefile` when building BLIS. This is meant to serve as a convenience so you don't have to specify things like the C compiler or compiler flags a second time. If you do wish to tweak these parameters, you may override the values included from `make_defs.mk` by editing the local `Makefile` within the `testsuite` directory. Scroll down to the section labeled "Optional overrides" and uncomment/edit values as needed.
 
-Unless special circumstances apply in your situation (such as the optional overrides mentioned above), the only value you should have to modify in `testsuite/Makefile` (if any) is the linker library flags variable, `LDFLAGS`. You may need to modify it to include the path to your standard C libraries, such as `libm` (oftentimes communicated to the linker via `-lm`):
+Unless special circumstances apply in your situation (such as the optional overrides mentioned above), the only value you may have to modify in `testsuite/Makefile` (if any) is the linker library flags variable, `LDFLAGS`. You may need to modify it to include the path to your standard C libraries, such as `libm` (oftentimes communicated to the linker via `-lm`):
 ```
 LDFLAGS   := -L/path/to/system/libs -lm
 ```
@@ -82,6 +82,11 @@ c       # Vector storage scheme(s) to test:
         #   'c' = colvec / unit stride; 'j' = colvec / non-unit stride;
         #   'r' = rowvec / unit stride; 'i' = rowvec / non-unit stride
 0       # Test all combinations of storage schemes?
+1       # Perform all tests with alignment?
+        #   '0' = do NOT align buffers/ldims; '1' = align buffers/ldims
+0       # Randomize vectors and matrices using:
+        #   '0' = real values on [-1,1];
+        #   '1' = powers of 2 in narrow precision range
 32      # General stride spacing (for cases when testing general stride)
 sdcz    # Datatype(s) to test:
         #   's' = single real; 'c' = single complex;
@@ -91,12 +96,12 @@ sdcz    # Datatype(s) to test:
 100     # Problem size: increment between experiments
         # Complex level-3 implementations to test
 1       #   3mh  ('1' = enable; '0' = disable)
-1       #   3m3  ('1' = enable; '0' = disable)
-1       #   3m2  ('1' = enable; '0' = disable)
 1       #   3m1  ('1' = enable; '0' = disable)
 1       #   4mh  ('1' = enable; '0' = disable)
 1       #   4m1b ('1' = enable; '0' = disable)
 1       #   4m1a ('1' = enable; '0' = disable)
+1       #   1m   ('1' = enable; '0' = disable)
+1       #   native ('1' = enable; '0' = disable)
 1       # Error-checking level:
         #   '0' = disable error checking; '1' = full error checking
 i       # Reaction to test failure:
@@ -113,6 +118,8 @@ _**Matrix storage scheme.**_ This string encodes all of the matrix storage schem
 _**Vector storage scheme.**_ Similar to the matrix storage scheme string, this string determines which vector storage schemes are tested (for operations that contain vector operands). There are four valid values: `'c'` for column vectors with unit stride, `'r'` for row vectors with unit stride, `'j'` for column vectors with non-unit stride, and `'i'` for row vectors with non-unit stride. You may choose any one storage scheme, or combine more than one. The ordering behaves similarly to that of the matrix storage scheme string.
 
 _**Test all combinations of storage schemes?**_ Enabling this option causes all combinations of storage schemes to be tested. For example, if the option is disabled, a matrix storage scheme string of `cr` would cause the `gemm` test module to test execution where all matrix operands are column-stored, and then where all matrix operands are row-stored. Enabling this option with the same matrix storage string (`cr`) would cause the test suite to test `gemm` under all eight scenarios where the three `gemm` matrix operands are either column-stored or row-stored.
+
+_**Perform all tests with alignment?**_ Disabling this option causes the leading dimension (row or column stride) of test matrices to **not** be aligned according to `BLIS_HEAP_STRIDE_ALIGN_SIZE`, which, unless its value was set in `bli_family_<arch>.h` where `<arch>` is the configuration family, defaults to `BLIS_SIMD_SIZE`, which, unless it was set in `bli_family_<arch>.h`, defaults to 64 (bytes). Sometimes it's useful to disable leading dimension alignment in order to test certain aspects of BLIS that need to handle computing with unaligned user data, such as level-1v and level-1f kernels.
 
 _**General stride spacing.**_ This value determines the simulated "inner" stride when testing general stride storage. For simplicity, the test suite always generates and tests general stride storage that is ["column-tilted"](FAQ#What_does_it_mean_when_a_matrix_with_general_stride_is_column-ti). If general stride storage is not being tested, then this value is ignored.
 
