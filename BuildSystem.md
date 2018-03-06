@@ -4,6 +4,7 @@ This wiki describes how to configure, compile, and install a BLIS library on you
 
 The BLIS build system was designed for use with GNU/Linux (or some other sane UNIX). Other requirements are:
 
+  * Python (2.7 or later)
   * GNU `bash` (3.2 or later)
   * GNU `make`
   * a working C compiler
