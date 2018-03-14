@@ -443,8 +443,9 @@ $ ./configure -c amd64
 configure: reading configuration registry...done.
 ...
 configure: configuration list:
-configure:   amd64: zen excavator steamroller piledriver bulldozer
-configure:   arm32: cortexa9 cortexa15
+configure:   amd64: zen excavator steamroller piledriver bulldozer generic
+configure:   arm32: cortexa15 cortexa9 generic
+configure:   arm64: cortexa57 generic
 configure:   bulldozer: bulldozer
 configure:   cortexa15: cortexa15
 configure:   cortexa57: cortexa57
@@ -452,55 +453,59 @@ configure:   cortexa9: cortexa9
 configure:   excavator: excavator
 configure:   generic: generic
 configure:   haswell: haswell
-configure:   intel64: haswell sandybridge penryn
+configure:   intel64: haswell sandybridge penryn generic
 configure:   knl: knl
 configure:   penryn: penryn
 configure:   piledriver: piledriver
 configure:   sandybridge: sandybridge
+configure:   skx: skx
 configure:   steamroller: steamroller
-configure:   zen: zen
+configure:   x86_64: haswell sandybridge penryn zen excavator steamroller piledriver bulldozer generic
 ```
 This simply lists the sub-configurations associated with each defined configuration family (singleton or umbrella). Note that they are sorted alphabetically. 
 
 Next, the kernel list (actually, all kernel lists) is printed:
 ```
 configure: kernel list:
-configure:   amd64: haswell sandybridge piledriver bulldozer 
-configure:   arm32: armv7a 
+configure:   amd64: zen piledriver bulldozer generic
+configure:   arm32: armv7a generic
+configure:   arm64: armv8a generic
 configure:   bulldozer: bulldozer
 configure:   cortexa15: armv7a
 configure:   cortexa57: armv8a
 configure:   cortexa9: armv7a
 configure:   excavator: piledriver
 configure:   generic: generic
-configure:   haswell: haswell
-configure:   intel64: haswell sandybridge penryn
+configure:   haswell: haswell zen
+configure:   intel64: haswell zen sandybridge penryn generic
 configure:   knl: knl
 configure:   penryn: penryn
 configure:   piledriver: piledriver
 configure:   sandybridge: sandybridge
+configure:   skx: skx
 configure:   steamroller: piledriver
-configure:   zen: haswell sandybridge
+configure:   x86_64: haswell sandybridge penryn zen piledriver bulldozer generic
+configure:   zen: zen
 ```
 This shows the kernel sets that are pulled in by each configuration family. For singleton families, this is specified in a straightforward manner via the `/` character described [in the previous section](ConfigurationHowTo#Walkthrough). For umbrella families, this is determined indirectly by looking up the definitions of the singleton families that are members of the umbrella family.
 
 Next, the full kernel-to-configuration map is printed:
 ```
-configure: kernel-to-config map:
+configure: kernel-to-config map for 'amd64':
 configure:   bulldozer: bulldozer
-configure:   haswell: zen
+configure:   generic: generic
 configure:   piledriver: excavator steamroller piledriver
-configure:   sandybridge: zen
+configure:   zen: zen
 ```
 For each of the kernel sets required of the selected configuration family above, the kernel-to-configuration map shows the sub-configurations that required that kernel set. Notice that sometimes a single kernel set may be pulled in by more than one sub-configuration, as with the `piledriver` kernel set.
 
 Lastly, we print a version of the kernel-to-configuration map in which we've used a set of heuristics to select a single sub-configuration for each kernel set in the map:
 ```
-configure: kernel-to-config map (chosen pairs):
+configure: kernel-to-config map for 'amd64' (chosen pairs):
 configure:   bulldozer:bulldozer
-configure:   haswell:zen
+configure:   generic:generic
 configure:   piledriver:piledriver
-configure:   sandybridge:zen
+configure:   zen:zen
 ```
 This variant of the kernel-to-config map is formatted as a series of "sub-configuration:kernel-set" pairs. These pairs are used during the processing of the top-level `Makefile` to determine which sub-configuration's compiler flags should be used when compiling the source code within each kernel set.
 
