@@ -355,10 +355,10 @@ The configuration registry exists as a human-readable file, `config_registry`, l
 
 # Processor families.
 x86_64:      intel64 amd64
-intel64:     haswell sandybridge penryn
-amd64:       zen excavator steamroller piledriver bulldozer
-arm64:       cortexa57
-arm32:       cortexa15 cortexa9
+intel64:     haswell sandybridge penryn generic
+amd64:       zen excavator steamroller piledriver bulldozer generic
+arm64:       cortexa57 generic
+arm32:       cortexa15 cortexa9 generic
 
 # Intel architectures.
 haswell:     haswell
@@ -374,9 +374,10 @@ piledriver:  piledriver
 bulldozer:   bulldozer
 
 # ARM architectures.
-cortexa9:    cortexa9/armv7a
-cortexa15:   cortexa15/armv7a
 cortexa57:   cortexa57/armv8a
+cortexa15:   cortexa15/armv7a
+cortexa9:    cortexa9/armv7a
+
 
 # Generic architectures.
 generic:     generic
@@ -389,9 +390,11 @@ defines a configuration family `haswell` (the left side of the `:`) as containin
 
 The second type of line defines an umbrella configuration family. For example, the line
 ```
-intel64:     haswell sandybridge penryn
+intel64:     haswell sandybridge penryn generic
 ```
-defines the configuration family `intel64` as containing the `haswell`, `sandybridge`, and `penryn` sub-configurations as members (technically speaking, it is more accurate to think of the family as containing singleton families rather than their corresponding sub-configurations). Thus, if the user runs `./configure intel64`, the library will be built to support all sub-configurations within the `intel64` family.
+defines the configuration family `intel64` as containing the `haswell`, `sandybridge`, `penryn`, and `generic` sub-configurations as members (technically speaking, it is more accurate to think of the family as containing singleton families rather than their corresponding sub-configurations). Thus, if the user runs `./configure intel64`, the library will be built to support all sub-configurations defined within the `intel64` family.
+
+**Note:** `generic` is a somewhat special sub-configuration that uses only reference kernels and reference blocksizes. It is included in every umbrella family so that when those families are instantiated into BLIS libraries and linked to an application, the application will be able to run even if none of the other sub-configurations (`haswell`, `sandybridge`, `penryn`) are chosen at runtime by the hardware detection heuristic.
 
 Some sub-configurations, for various reasons, do not rely on their own set of kernels and instead use the kernel set that is native to another sub-configuration. For example, the `excavator` and `steamroller` configurations each correspond to hardware that is very similar to the hardware targeted by the `piledriver` configuration. In fact, the former two configurations rely exclusively on kernels written for the latter configuration. (Presently, there are no `excavator` or `steamroller` kernel sets in BLIS.) We denote this kernel dependency with a `/` character:
 ```
