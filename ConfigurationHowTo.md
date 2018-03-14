@@ -418,7 +418,7 @@ One last thing to point out: take a look at the `x86_64` configuration family:
 ```
 x86_64:      intel64 amd64
 ```
-Unlike most of the other families, which are defined in terms of sub-configurations, `x86_64` is defined in terms of *other* families--specifically, `intel64` and `amd64`:
+Unlike most of the registered families, which are defined in terms of sub-configurations, `x86_64` is defined in terms of *other* families--specifically, `intel64` and `amd64`:
 ```
 intel64:     haswell sandybridge penryn generic
 amd64:       zen excavator steamroller piledriver bulldozer generic
