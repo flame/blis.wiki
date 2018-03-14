@@ -414,6 +414,20 @@ This line (which is hypothetical and does not appear in the `config_registry` ex
 
 Notice that while kernel sets usually correspond to a sub-configuration, they do not always. For example, while the `armv7a` and `armv8a` kernel sets are referenced in the example `config_registry` file, there do not exist any registered sub-configurations by those names. However, the kernel directories exist and the kernel sets appear in the definitions of a few `cortex` singleton families.
 
+One last thing to point out: take a look at the `x86_64` configuration family:
+```
+x86_64:      intel64 amd64
+```
+Unlike most of the other families, which are defined in terms of sub-configurations, `x86_64` is defined in terms of *other* families--specifically, `intel64` and `amd64`:
+```
+intel64:     haswell sandybridge penryn generic
+amd64:       zen excavator steamroller piledriver bulldozer generic
+```
+This multi-level style of specifying sub-configurations became available starting in 290dd4a. The behavior of `configure` in this situation is as you would expect; that is, including `intel64` and `amd64` in the definition of `x86_64` is equivalent to:
+```
+x86_64:      haswell sandybridge penryn zen excavator steamroller piledriver bulldozer generic
+```
+Any duplicates that may result are removed automatically.
 
 
 ### Printing the configuration registry lists
