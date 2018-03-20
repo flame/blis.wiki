@@ -7,8 +7,8 @@
 * **[Step 2: Running `configure`](BuildSystem#step-2-running-configure)**
 * **[Step 3: Compilation](BuildSystem#step-3-compilation)**
 * **[Step 4: Installation](BuildSystem#step-4-installation)**
+* **[Cleaning out build products](BuildSystem#cleaning-out-build-products)**
 * **[Linking against BLIS](BuildSystem#linking-against-blis)**
-  * [Cleaning out build products](BuildSystem#cleaning-out-build-products)
 * **[Uninstalling](BuildSystem#uninstalling)**
 * **[Conclusion](BuildSystem#conclusion)**
 
@@ -229,34 +229,6 @@ If you were to build and install a new configuration or version of BLIS, `make` 
 Note that BLIS header files are _always_ installed to `<PREFIX>/include/blis/` and thus will overwrite header files from a previous installation.
 
 
-
-## Linking against BLIS
-
-Once you have instantiated (configured, compiled, and installed) a BLIS library, you can link to it in your application's makefile as you would any other library. The following is an abbreviated makefile for a small hypothetical application that has just two external dependencies: BLIS and the standard C math library.
-```make
-BLIS_PREFIX = $(HOME)/blis
-BLIS_INC    = $(BLIS_PREFIX)/include/blis
-BLIS_LIB    = $(BLIS_PREFIX)/lib/libblis.a
-
-OTHER_LIBS  = -L/usr/lib -lm
-
-CC          = gcc
-CFLAGS      = -O2 -g -I$(BLIS_INC)
-LINKER      = $(CC)
-
-OBJS        = main.o util.o other.o
-
-%.o: %.c
-    $(CC) $(CFLAGS) -c $< -o $@
-
-all: $(OBJS) 
-    $(LINKER) $(OBJS) $(BLIS_LIB) $(OTHER_LIBS) -o my_program.x
-```
-The above example assumes you will want to include BLIS definitions and function prototypes into your application via `#include blis.h`. (If you are only using the BLIS via the BLAS compatibility layer, including `blis.h` is not necessary.) Since BLIS headers are installed into a `blis` subdirectory of `<PREFIX>/include`, you must make sure that the compiler knows where to find the `blis.h` header file. This is typically accomplished by inserting `#include "blis.h"` into your application's source code files and compiling the code with `-I<PREFIX>/include/blis`.
-
-The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please [open an issue](https://github.com/flame/blis/issues).
-
-
 ### Cleaning out build products
 
 If you want to remove various build products, you can use one of the `make` targets already defined for you in the BLIS Makefile:
@@ -294,6 +266,33 @@ Removing obj.
 Removing lib.
 ```
 Running the `distclean` target is like saying, "Remove anything ever created by the build system." In addition to invoking `clean` and `cleanmk`, the `distclean` target removes the `config.mk` file as well as the top-level `obj` and `lib` directories.
+
+
+## Linking against BLIS
+
+Once you have instantiated (configured, compiled, and installed) a BLIS library, you can link to it in your application's makefile as you would any other library. The following is an abbreviated makefile for a small hypothetical application that has just two external dependencies: BLIS and the standard C math library.
+```make
+BLIS_PREFIX = $(HOME)/blis
+BLIS_INC    = $(BLIS_PREFIX)/include/blis
+BLIS_LIB    = $(BLIS_PREFIX)/lib/libblis.a
+
+OTHER_LIBS  = -L/usr/lib -lm
+
+CC          = gcc
+CFLAGS      = -O2 -g -I$(BLIS_INC)
+LINKER      = $(CC)
+
+OBJS        = main.o util.o other.o
+
+%.o: %.c
+    $(CC) $(CFLAGS) -c $< -o $@
+
+all: $(OBJS) 
+    $(LINKER) $(OBJS) $(BLIS_LIB) $(OTHER_LIBS) -o my_program.x
+```
+The above example assumes you will want to include BLIS definitions and function prototypes into your application via `#include blis.h`. (If you are only using the BLIS via the BLAS compatibility layer, including `blis.h` is not necessary.) Since BLIS headers are installed into a `blis` subdirectory of `<PREFIX>/include`, you must make sure that the compiler knows where to find the `blis.h` header file. This is typically accomplished by inserting `#include "blis.h"` into your application's source code files and compiling the code with `-I<PREFIX>/include/blis`.
+
+The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please [open an issue](https://github.com/flame/blis/issues).
 
 
 ## Uninstalling
