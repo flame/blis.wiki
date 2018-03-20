@@ -6,6 +6,7 @@
 * **[Step 1: Chose a framework configuration](BuildSystem#step-1-choose-a-framework-configuration)**
 * **[Step 2: Running `configure`](BuildSystem#step-2-running-configure)**
 * **[Step 3: Compilation](BuildSystem#step-3-compilation)**
+* **[Step 3b: Testing (optional)](BuildSystem#step-3b-testing-optional)**
 * **[Step 4: Installation](BuildSystem#step-4-installation)**
 * **[Cleaning out build products](BuildSystem#cleaning-out-build-products)**
 * **[Linking against BLIS](BuildSystem#linking-against-blis)**
@@ -184,6 +185,20 @@ Also, if you are compiling on a multicore system, you can get parallelism via:
 $ make -j<n>
 ```
 where `<n>` is the number of jobs `make` is allowed to run simultaneously. Generally, you should limit `<n>` to p+1, where p is the number of processor cores on your system.
+
+
+## Step 3b: Testing (optional) ##
+
+If you would like to run some ready-made tests that exercise BLIS in a number of ways, including through its BLAS compatibility layer, run `make check`:
+```
+$ make check
+```
+Watch the output near the end. You should see the following messages:
+```
+All BLIS tests passed!
+All BLAS tests passed!
+```
+Please see the [BLIS testsuite wiki](Testsuite) for more details on running either the BLIS testsuite or the BLAS test drivers.
 
 
 ## Step 4: Installation
