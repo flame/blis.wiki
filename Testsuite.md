@@ -11,7 +11,7 @@
   * **[Interpreting the results](Testsuite#interpreting-the-results)**
 * **[BLAS test drivers](Testsuite#blas-test-drivers)**
 
-# BLIS testsuite #
+# BLIS testsuite
 
 ## Introduction
 
@@ -250,7 +250,7 @@ blis_sgemm_nn_ccc                            100   100    50   1.447   1.14e-07 
 ```
 These labels are useful as concise reminders of the meaning of each column. They are especially useful in differentiating the various dimensions from each other for operations that contain two or three dimensions.
 
-# BLAS test drivers #
+# BLAS test drivers
 
 In addition to the monolithic testsuite located in the `testsuite` directory, which exercises BLIS functionality in general (and via one of its native/preferred APIs), we also provide a C port of the netlib BLAS test drivers included in netlib LAPACK. These BLAS drivers are located in `blastest`, along with other files needed in order to build the drivers, such as a subset of `libf2c`. After configuring and compiling BLIS, the BLAS test drivers may be run from within `blastest`:
 ```
