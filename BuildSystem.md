@@ -1,4 +1,4 @@
-## Contents ##
+## Contents
 
 * **[Contents](BuildSystem#contents)**
 * **[Introduction](BuildSystem#introduction)**
@@ -187,7 +187,7 @@ $ make -j<n>
 where `<n>` is the number of jobs `make` is allowed to run simultaneously. Generally, you should limit `<n>` to p+1, where p is the number of processor cores on your system.
 
 
-## Step 3b: Testing (optional) ##
+## Step 3b: Testing (optional)
 
 If you would like to run some ready-made tests that exercise BLIS in a number of ways, including through its BLAS compatibility layer, run `make check`:
 ```
@@ -244,7 +244,7 @@ If you were to build and install a new configuration or version of BLIS, `make` 
 Note that BLIS header files are _always_ installed to `<PREFIX>/include/blis/` and thus will overwrite header files from a previous installation.
 
 
-### Cleaning out build products
+## Cleaning out build products
 
 If you want to remove various build products, you can use one of the `make` targets already defined for you in the BLIS Makefile:
 ```
