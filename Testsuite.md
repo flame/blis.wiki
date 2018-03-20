@@ -303,7 +303,7 @@ All BLAS tests passed!
 ```
 This is the message we expect when everything works as expected.
 
-Alternatively, you can perform all of the steps described above (`make ; make run; ../build/check-blastest.sh`) from the top-level directory in one shot. After running `configure` and `make`, simply run `make check`:
+Alternatively, you can perform all of the steps described above (`make ; make run; ../build/check-blastest.sh`) from the top-level directory in one shot. After running `configure` and `make`, simply run `make checkblas`:
 ```
 $ ./configure haswell
 # Lots of configure output...
@@ -311,7 +311,18 @@ $ make -j4
 # Lots of compilation output...
 $ make check
 ```
-This will build all of the necessary BLAS test driver object files, link them, and run the drivers. Output will go to the current directory (either the top-level directory of the source distribution, or the out-of-tree build directory from which you ran `configure`). If any of the tests fail, you'll instead see the message:
+This will build all of the necessary BLAS test driver object files, link them, and run the drivers. Output will go to the current directory (either the top-level directory of the source distribution, or the out-of-tree build directory from which you ran `configure`), with each output file named according to the BLAS driver that generated its contents:
+```
+$ ls
+CHANGELOG  bli_config.h     frame       out.cblat2  out.sblat3        testsuite
+CREDITS    build            include     out.cblat3  out.zblat1        version
+INSTALL    common.mk        kernels     out.dblat1  out.zblat2        windows
+LICENSE    config           lib         out.dblat2  out.zblat3
+Makefile   config.mk        mpi_test    out.dblat3  output.testsuite
+README.md  config_registry  obj         out.sblat1  ref_kernels
+blastest   configure        out.cblat1  out.sblat2  test
+```
+If any of the tests fail, you'll instead see the message:
 ```
 $ make check
 At least one BLAS test failed. Please see out.* files for details.
