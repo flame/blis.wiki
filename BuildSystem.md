@@ -1,3 +1,17 @@
+## Contents ##
+
+* **[Contents](BuildSystem#contents)**
+* **[Introduction](BuildSystem#introduction)**
+* **[Obtaining BLIS](BuildSystem#obtaining-blis)**
+* **[Step 1: Chose a framework configuration](BuildSystem#step-1-choose-a-framework-configuration)**
+* **[Step 2: Running `configure`](BuildSystem#step-2-running-configure)**
+* **[Step 3: Compilation](BuildSystem#step-3-compilation)**
+* **[Step 4: Installation](BuildSystem#step-4-installation)**
+* **[Linking against BLIS](BuildSystem#linking-against-blis)**
+  * [Cleaning out build products](BuildSystem#cleaning-out-build-products)
+* **[Uninstalling](BuildSystem#uninstalling)**
+* **[Conclusion](BuildSystem#conclusion)**
+
 ## Introduction
 
 This wiki describes how to configure, compile, and install a BLIS library on your local system.
@@ -53,7 +67,7 @@ Another special configuration (one that, unlike `auto`, _is_ present in `config`
 
 If you are a BLIS developer and wish to create your own configuration, either from scratch or using an existing configuration as a starting point, please read the [BLIS configuration guide](ConfigurationHowTo).
 
-## Step 2: `make` configuration
+## Step 2: Running `configure`
 
 This step should be somewhat familiar to many people who use open source software. To configure the build system, simply run:
 ```
