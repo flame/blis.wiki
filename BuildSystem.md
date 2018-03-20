@@ -193,12 +193,12 @@ If you would like to run some ready-made tests that exercise BLIS in a number of
 ```
 $ make check
 ```
-Watch the output near the end. You should see the following messages:
+Watch the output near the end. You should see the following messages, though not necessarily in immediate succession:
 ```
 All BLIS tests passed!
 All BLAS tests passed!
 ```
-Please see the [BLIS testsuite wiki](Testsuite) for more details on running either the BLIS testsuite or the BLAS test drivers.
+Please see the [BLIS testsuite wiki](Testsuite) for more details on running either the BLIS testsuite or the BLAS test drivers. If you have any trouble, please contact BLIS developers by opening an [issue](https://github.com/flame/blis/issues/).
 
 
 ## Step 4: Installation
