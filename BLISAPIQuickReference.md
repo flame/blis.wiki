@@ -1,3 +1,30 @@
+# Contents
+
+* **[Contents](BLISAPIQuickReference#contents)**
+* **[Introduction](BLISAPIQuickReference#introduction)**
+  * [BLIS types](BLISAPIQuickReference#blis-types)
+    * [Integer-based types](BLISAPIQuickReference#integer-based-types)
+    * [Floating-point types](BLISAPIQuickReference#floating-point-types)
+    * [Enumerated parameter types](BLISAPIQuickReference#enumerated-parameter-types)
+    * [Context type](BLISAPIQuickReference#context-type)
+  * [BLIS header file](BLISAPIQuickReference#blis-header-file)
+  * [Initialization and cleanup](BLISAPIQuickReference#initialization-and-cleanup)
+* **[Computational function reference](BLISAPIQuickReference#computational-function-reference)**
+  * [Operation index](BLISAPIQuickReference#operation-index)
+  * [Level-1v operations](BLISAPIQuickReference#level-1v-operations)
+  * [Level-1d operations](BLISAPIQuickReference#level-1d-operations)
+  * [Level-1m operations](BLISAPIQuickReference#level-1m-operations)
+  * [Level-1f operations](BLISAPIQuickReference#level-1f-operations)
+  * [Level-2 operations](BLISAPIQuickReference#level-2-operations)
+  * [Level-3 operations](BLISAPIQuickReference#level-3-operations)
+  * [Utility operations](BLISAPIQuickReference#utility-operations)
+  * [Level-3 micro-kernels](BLISAPIQuickReference#level-3-micro-kernels)
+* **[Query function reference](BLISAPIQuickReference#query-function-reference)**
+  * [General library information](BLISAPIQuickReference#general-library-information)
+  * [Specific configuration](BLISAPIQuickReference#specific-configuration)
+  * [General configuration](BLISAPIQuickReference#general-configuration)
+  * [Kernel information](BLISAPIQuickReference#kernel-information)
+
 # Introduction
 
 This wiki summarizes the user-level BLIS APIs, including BLIS-specific type definitions, header files, and function prototypes. This document also includes APIs to key [micro-]kernels which are used to accelerate and optimize various level-2 and level-3 operations.
@@ -1725,6 +1752,19 @@ The following routine returns the address the full BLIS version string:
 char* bli_info_get_version_str( void );
 ```
 
+## Specific configuration
+
+The following routine returns a unique ID of type `arch_t` that identifies the current current active configuration:
+```c
+arch_t bli_arch_query_id( void );
+```
+This is most useful when BLIS is configured with multiple configurations. (When linking to multi-configuration builds of BLIS, you don't know for sure which configuration will be used until runtime since the configuration-specific parameters are not loaded until after calling a hueristic to detect the hardware--usually based the `CPUID` instruction.)
+
+Once the configuration's ID is known, it can be used to query a string that contains the name of the configuration:
+```c
+char* bli_arch_string( arch_t id );
+```
+
 ## General configuration
 
 The following routines return various general-purpose constants that affect the entire framework. All of these settings default to sane values, which can then be overridden by the configuration in [bli\_config.h](ConfigurationHowTo#bli_configh). If they are absent from a particular configuration's `bli_config.h` header file, then the default value is used, as specified in [frame/include/bli_config_macro_defs.h](https://github.com/flame/blis/blob/master/frame/include/bli_config_macro_defs.h).
@@ -1751,7 +1791,7 @@ gint_t bli_info_get_blas2blis_int_type_size( void );
 
 ### Micro-kernel implementation type query
 
-The following routines allow the caller to obtain a string that identifies the implementation type of each micro-kernel. 
+The following routines allow the caller to obtain a string that identifies the implementation type of each micro-kernel that is currently active (ie: part of the current active configuration, as identified bi `bli_arch_query_id()`). 
 
 ```c
 char* bli_info_get_gemm_ukr_impl_string( ind_t method, num_t dt )
