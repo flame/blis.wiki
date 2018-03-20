@@ -1,3 +1,12 @@
+## Contents
+
+* **[Contents](Multithreading#contents)**
+* **[Introduction](Multithreading#introduction)**
+* **[Enabling multithreading](Multithreading#enabling-multithreading)**
+* **[Specifying multithreading](Multithreading#specifying-multithreading)**
+  * [The automatic way](Multithreading#the-automatic-way)
+  * [The manual way](Multithreading#the-manual-way)
+
 ## Introduction
 
 Our paper [Anatomy of High-Performance Many-Threaded Matrix Multiplication](https://github.com/flame/blis#citations), presented at IPDPS'14, identified 5 loops around the micro-kernel as opportunities for parallelization. Within BLIS, we have enabled parallelism for 4 of those loops and have extended it to the rest of the level-3 operations except for `trsm`.
