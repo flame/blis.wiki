@@ -1,3 +1,18 @@
+# Contents
+
+* **[Contents](Testsuite#contents)**
+* **[BLIS testsuite](Testsuite#blis-testsuite)**
+  * **[Introduction](Testsuite#introduction)**
+  * **[Compiling](Testsuite#compiling)**
+  * **[Setting test parameters](Testsuite#setting-test-parameters)**
+    * [`input.general`](Testsuite#inputgeneral)
+    * [`input.operations`](Testsuite#inputoperations)
+  * **[Running tests](Testsuite#running-tests)**
+  * **[Interpreting the results](Testsuite#interpreting-the-results)**
+* **[BLAS test drivers](Testsuite#blas-test-drivers)**
+
+# BLIS testsuite #
+
 ## Introduction
 
 This wiki explains how to use the test suite included with the BLIS framework.
@@ -235,7 +250,7 @@ blis_sgemm_nn_ccc                            100   100    50   1.447   1.14e-07 
 ```
 These labels are useful as concise reminders of the meaning of each column. They are especially useful in differentiating the various dimensions from each other for operations that contain two or three dimensions.
 
-## BLAS test suite ##
+# BLAS test drivers #
 
 In addition to the monolithic testsuite located in the `testsuite` directory, which exercises BLIS functionality in general (and via one of its native/preferred APIs), we also provide a C port of the netlib BLAS test drivers included in netlib LAPACK. These BLAS drivers are located in `blastest`, along with other files needed in order to build the drivers, such as a subset of `libf2c`. After configuring and compiling BLIS, the BLAS test drivers may be run from within `blastest`:
 ```
@@ -286,7 +301,9 @@ The results can quickly be checked via a script in the top-level `build` directo
 $ ../build/check-blastest.sh 
 All BLAS tests passed!
 ```
-Alternatively, you can perform all of these steps (`make ; make run; ../build/check-blastest.sh`) from the top-level directory in one shot:
+This is the message we expect when everything works as expected.
+
+Alternatively, you can perform all of the steps described above (`make ; make run; ../build/check-blastest.sh`) from the top-level directory in one shot. After running `configure` and `make`, simply run `make check`:
 ```
 $ ./configure haswell
 # Lots of configure output...
@@ -294,7 +311,7 @@ $ make -j4
 # Lots of compilation output...
 $ make check
 ```
-If any of the tests fail, you'll instead see the message:
+This will build all of the necessary BLAS test driver object files, link them, and run the drivers. Output will go to the current directory (either the top-level directory of the source distribution, or the out-of-tree build directory from which you ran `configure`). If any of the tests fail, you'll instead see the message:
 ```
 $ make check
 At least one BLAS test failed. Please see out.* files for details.
