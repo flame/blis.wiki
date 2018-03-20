@@ -311,7 +311,7 @@ $ make -j4
 # Lots of compilation output...
 $ make check
 ```
-This will build all of the necessary BLAS test driver object files, link them, and run the drivers. Output will go to the current directory (either the top-level directory of the source distribution, or the out-of-tree build directory from which you ran `configure`), with each output file named according to the BLAS driver that generated its contents:
+This will build all of the necessary BLAS test driver object files, link them, and run the drivers. Output will go to the current directory (either the top-level directory of the source distribution, or the out-of-tree build directory from which you ran `configure`), with each output file (prefixed with `out.`) named according to the BLAS driver that generated its contents:
 ```
 $ ls
 CHANGELOG  bli_config.h     frame       out.cblat2  out.sblat3        testsuite
