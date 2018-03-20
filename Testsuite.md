@@ -234,3 +234,69 @@ Note that the various sections of output, which line up nicely as columns, are l
 blis_sgemm_nn_ccc                            100   100    50   1.447   1.14e-07    PASS
 ```
 These labels are useful as concise reminders of the meaning of each column. They are especially useful in differentiating the various dimensions from each other for operations that contain two or three dimensions.
+
+## BLAS test suite ##
+
+In addition to the monolithic testsuite located in the `testsuite` directory, which exercises BLIS functionality in general (and via one of its native/preferred APIs), we also provide a C port of the netlib BLAS test drivers included in netlib LAPACK. These BLAS drivers are located in `blastest`, along with other files needed in order to build the drivers, such as a subset of `libf2c`. After configuring and compiling BLIS, the BLAS test drivers may be run from within `blastest`:
+```
+$ ./configure haswell
+# Lots of configure output...
+$ make -j4
+# Lots of compilation output...
+$ cd blastest
+$ ls
+Makefile  f2c  input  obj  src
+```
+Simply run `make`:
+```
+$ make
+Compiling obj/abs.o
+Compiling obj/acos.o
+Compiling obj/asin.o
+Compiling obj/atan.o
+...
+Compiling obj/wsfe.o
+Compiling obj/wsle.o
+Archiving libf2c.a
+Compiling obj/cblat1.o
+Linking cblat1.x against 'libf2c.a ../lib/haswell/libblis.a -lm -lpthread -lrt'
+Compiling obj/cblat2.o
+Linking cblat2.x against 'libf2c.a ../lib/haswell/libblis.a -lm -lpthread -lrt'
+Compiling obj/cblat3.o
+Linking cblat3.x against 'libf2c.a ../lib/haswell/libblis.a -lm -lpthread -lrt'
+...
+```
+And then `make run`:
+```
+Running cblat1.x > 'out.cblat1'
+Running cblat2.x < 'input/cblat2.in' (output to 'out.cblat2')
+Running cblat3.x < 'input/cblat3.in' (output to 'out.cblat3')
+Running dblat1.x > 'out.dblat1'
+Running dblat2.x < 'input/dblat2.in' (output to 'out.dblat2')
+Running dblat3.x < 'input/dblat3.in' (output to 'out.dblat3')
+Running sblat1.x > 'out.sblat1'
+Running sblat2.x < 'input/sblat2.in' (output to 'out.sblat2')
+Running sblat3.x < 'input/sblat3.in' (output to 'out.sblat3')
+Running zblat1.x > 'out.zblat1'
+Running zblat2.x < 'input/zblat2.in' (output to 'out.zblat2')
+Running zblat3.x < 'input/zblat3.in' (output to 'out.zblat3')
+```
+The results can quickly be checked via a script in the top-level `build` directory:
+```
+$ ../build/check-blastest.sh 
+All BLAS tests passed!
+```
+Alternatively, you can perform all of these steps (`make ; make run; ../build/check-blastest.sh`) from the top-level directory in one shot:
+```
+$ ./configure haswell
+# Lots of configure output...
+$ make -j4
+# Lots of compilation output...
+$ make check
+```
+If any of the tests fail, you'll instead see the message:
+```
+$ make check
+At least one BLAS test failed. Please see out.* files for details.
+```
+As the message suggests, you should inspect the `out.*` files for more details about what went wrong.
