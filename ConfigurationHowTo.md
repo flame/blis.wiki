@@ -1,5 +1,6 @@
-## Introduction
+## Contents ##
 
+* **[Contents](ConfigurationHowTo#contents)**
 * **[Introduction](ConfigurationHowTo#introduction)**
 * **[Sub-configurations](ConfigurationHowTo#sub-configurations)**
   * [`bli_cntx_init_*.c`](ConfigurationHowTo#bli_cntx_init_c)
@@ -17,6 +18,7 @@
   * [Header dependencies](ConfigurationHowTo#header-dependencies)
   * [Still have questions?](ConfigurationHowTo#still-have-questions)
 
+## Introduction
 
 This wiki describes how to manage, edit, and create BLIS framework configurations. **The target audience is primarily BLIS developers** who wish to add support for new types of hardware, and developers who write (or tinker with) BLIS kernels.
 
