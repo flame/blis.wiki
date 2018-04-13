@@ -29,13 +29,13 @@ This version contains significant improvements from 0.2.2. Major changes include
 - Implemented the 1m method for inducing complex matrix multiplication. (Please see ACM TOMS publication ["Implementing high-performance complex matrix multiplication via the 1m method"](https://github.com/flame/blis#citations) for more details.)
 - Switched to simpler `trsm_r` implementation.
 - Relaxed constraints that `MC % NR = 0` and `NC % MR = 0`, as this was only needed for the more sophisticated `trsm_r` implementation.
-- Automatic loop thread assignment.
-- Updates to `.travis.yml` configuration file.
+- Automatic loop thread assignment. (Devin Matthews) 
+- Updates to `.travis.yml` configuration file. (Devin Matthews) 
 - Updates to non-default haswell micro-kernels.
 - Match storage format of the temporary micro-tiles in macro-kernels to that of the micro-kernel storage preference for edge cases.
-- Added support for Intel's Knight's Landing.
-- Added more flexible options to specify multithreading via the configure script.
-- OS X compatibility fixes.
+- Added support for Intel's Knight's Landing. (Devin Matthews) 
+- Added more flexible options to specify multithreading via the configure script. (Devin Matthews) 
+- OS X compatibility fixes. (Devin Matthews) 
 - Other small changes and fixes. 
 
 Thanks to Devin Matthews, Elmar Peise, Krzysztof Drewniak, and Francisco Igual for their contributions in reporting/fixing certain bugs that were addressed in this version. 
