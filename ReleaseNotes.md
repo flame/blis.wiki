@@ -8,15 +8,24 @@ Note: Individual credits, where appropriate, are shown in parentheses.
 * [Changes in 0.2.2](ReleaseNotes#changes-in-022)
 * [Changes in 0.2.1](ReleaseNotes#changes-in-021)
 * [Changes in 0.2.0](ReleaseNotes#changes-in-020)
+* [Changes in 0.1.8](ReleaseNotes#changes-in-018)
+* [Changes in 0.1.7](ReleaseNotes#changes-in-017)
+* [Changes in 0.1.6](ReleaseNotes#changes-in-016)
+* [Changes in 0.1.5](ReleaseNotes#changes-in-015)
+* [Changes in 0.1.4](ReleaseNotes#changes-in-014)
+* [Changes in 0.1.3](ReleaseNotes#changes-in-013)
+* [Changes in 0.1.2](ReleaseNotes#changes-in-012)
+* [Changes in 0.1.1](ReleaseNotes#changes-in-011)
+* [Changes in 0.1.0](ReleaseNotes#changes-in-010)
 
 ## Changes in 0.3.0
 
 This version contains significant improvements from 0.2.2. Major changes include:
-- Real and complex domain (s,d,c,z) assembly-based gemm microkernels for AMD's Zen microarchitecture.
-- Real domain (s,d) assembly-based `gemmtrsm_l` and `gemmtrsm_u` microkernels for Zen.
-- Real domain (s,d) intrinsics-based `amaxv`, `axpyv`, `dotv`, `dotxv`, `scalv`, `axpyf`, and `dotxf` kernels for Zen.
+- Real and complex domain (s,d,c,z) assembly-based gemm microkernels for AMD's Zen microarchitecture. (AMD, Field Van Zee)
+- Real domain (s,d) assembly-based `gemmtrsm_l` and `gemmtrsm_u` microkernels for Zen. (AMD, Field Van Zee)
+- Real domain (s,d) intrinsics-based `amaxv`, `axpyv`, `dotv`, `dotxv`, `scalv`, `axpyf`, and `dotxf` kernels for Zen. (AMD, Field Van Zee)
 - Generalized the configuration system to allow multi-configuration builds targeting configuration "families". A single sub-configuration is chosen at runtime via some heuristic, such as querying CPUID (e.g. runtime hardware detection). This change was extensive and required a reorganization of the build system, configuration semantics, reference kernels, a new naming scheme for native kernels, and a rewrite of the global kernel structure (gks). Please see the rewritten [Configuration wiki](ConfigurationHowTo) for details.
-- Implemented runtime hardware detection for x86_64 (Intel and AMD).
+- Implemented runtime hardware detection for x86_64 hardware.
 - Reimplemented configure-time hardware detection in terms of new runtime hardware detection code, which queries for CPU features rather than individual models.
 - Implemented library self-initialization by rewriting `bli_init()` in terms of `pthread_once()` and inserting invocations to `bli_init()` in key places throughout BLIS. The expectation is that through normal use of any BLIS API (BLAS, typed BLIS, or object-based BLIS), the user no longer needs to explicitly initialize the library, and that `bli_finalize()` should never be called by the user unless he is absolutely sure he no longer needs BLIS functionality. Related to this: global scalar constants (`BLIS_ONE`, `BLIS_ZERO`, etc.) are now statically initialized and thus ready to use immediately. Collectively, these changes provide improved thread safety at the application level.
 - Compile with and install a single monolithic (flattened) `blis.h` header to (1) speed up compilation and (2) reduce the number of build product files.
@@ -38,7 +47,7 @@ This version contains significant improvements from 0.2.2. Major changes include
 - OS X compatibility fixes. (Devin Matthews) 
 - Other small changes and fixes. 
 
-Thanks to Devin Matthews, Elmar Peise, Krzysztof Drewniak, and Francisco Igual for their contributions in reporting/fixing certain bugs that were addressed in this version. 
+Also, thanks to Elmar Peise, Krzysztof Drewniak, and Francisco Igual for their contributions in reporting/fixing certain bugs that were addressed in this version. 
 
 ## Changes in 0.2.1
 
@@ -59,8 +68,6 @@ Thanks to Devin Matthews, Elmar Peise, Krzysztof Drewniak, and Francisco Igual f
 - Disabled compilation of object-based blocked partitioning code for level-2 operations, as it was already functionally disabled.
 - Fixes and tweaks to POSIX thread support. (Tyler Smith, Jeff Hammond)
 - Other small changes and fixes.
-
-Thanks to Ricardo Magana, Devin Matthews, Tyler Smith, and Jeff Hammond for their contributions to this version, and to AMD's CPU libraries team for their helpful suggestions.
 
 ## Changes in 0.2.0
 
@@ -92,3 +99,62 @@ This version contains other changes that were committed prior to 537a1f4. Credit
 - Many other minor bug fixes.
 
 Special thanks go to Lee Killough for suggesting the use of a "context" data structure in discussions that transpired years ago, during the early planning stages of BLIS, and also for suggesting such a perfectly appropriate name.
+
+## 0.1.8
+
+This release contains only two commits, but they are non-trivial: we now have configuration support for AMD Excavator (Carrizo) and micro-kernels for Intel Haswell/Broadwell.
+
+## 0.1.7
+
+The most significant changes are summarized as follows:
+- Replaced the static memory allocator used to manage internal packing buffers with one that dynamically allocates memory, on-demand, and then recycles the allocated blocks in a software cache, or "pool". This significantly simplifies the memory-related configuration parameter set, and it completely eliminates the need to specify a maximum number of threads.
+- Implemented default values for all macro constants previously found in `bli_config.h`. The default values are now set in `frame/include/bli_config_macro_defs.h`. Any value #defined in `bli_config.h` will override these defaults.
+- Initial support for configure-time detection of hardware. By specifying the "auto" configuration at configure-time, the configure script chooses a configuration for you. If an optimized configuration does not exist, the reference implementation serves as a fallback.
+- Completely reorganized implementations for complex induced methods and added support for new algorithms.
+- Added optimized micro-kernels for AMD Piledriver family of hardware.
+- Several bugfixes to multithreaded execution.
+- Various other minor tweaks, code reorganizations, and bugfixes.
+
+## 0.1.6
+
+The most significant changes are summarized as follows:
+- New complex domain AVX micro-kernels are now available and used by default by the sandybridge configuration.
+- Added new high-level 4m and 3m implementations presently known as "4mh" and "3mh".
+- Cleaned up 4m/3m front-end layering and added routines to enable, disable, and query which implementation will be called for a given level-3 operation. The test suite now prints this information in its pre-test summary. 4m (not 4mh) is still the default when complex micro-kernels are not present.
+- Consolidated control tree code and usage so that all level-3 multiplication operations use the same gemm_t structure, leaving only `trsm` to have a custom tree structure and associated code.
+- Re-implemented micro-panel alignment, which was removed in commit c2b2ab6 earlier this year.
+- Relaxed the long-standing constraint that `KC` be a multiple of `MR and `NR` by allowing the developer to specify target values and then adjusting them up to the next multiple of `MR` or `NR`, as needed by the affected operations (`hemm`, `symm`, `trmm`, trsm`).
+- Added a new "row preference" flag that the developer can use to signal to the framework that a micro-kernel prefers to output micro-tiles of C that are row-stored (rather than column-stored). Column storage preference is still the default.
+- Changed semantics of blocksize extensions to instead be "maximum" blocksizes (and thus emphasizing the "extended" values rather than the difference).
+- Various other minor tweaks, code reorganizations, and bugfixes.
+
+Thanks go to those whose contributions, feedback, and bug reports led to these improvements--in particular, Tony Kelman, Kevin Locke, Devin Matthews, Tyler Smith, and perhaps others whose feedback I've lost track of.
+
+## 0.1.5
+
+
+
+
+## 0.1.4
+
+
+
+
+## 0.1.3
+
+
+
+
+## 0.1.2
+
+
+
+
+
+## 0.1.1
+
+
+
+
+
+## 0.1.0
