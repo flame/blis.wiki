@@ -40,10 +40,10 @@ Thanks to Devin Matthews, Elmar Peise, Krzysztof Drewniak, and Francisco Igual f
 
 ## Changes in 0.2.1
 
-- Implemented distributed `thrinfo_t` structure management. (Ricardo Magana)
-- Redesigned BLIS's level-3 algorithmic control tree structure. (suggested by Tyler Smith)
-- Consolidated gemm, herk, and trmm blocked variants into one set of three bidirectional variants.
-- Integrated a new "memory broker" (membrk_t) abstraction in place of the previous memory allocator, which allows one set of pools per broker (or, in other words, per memory space). (Ricardo Magana)
+- Implemented distributed `thrinfo_t` structure management.
+- Redesigned BLIS's level-3 algorithmic control tree structure.
+- Consolidated `gemm`, `herk`, and `trmm` blocked variants into one set of three bidirectional variants.
+- Integrated a new "memory broker" (membrk_t) abstraction in place of the previous memory allocator, which allows one set of pools per broker (or, in other words, per memory space).
 - Reorganized multithreading APIs, including more consistent namespace prefixes: bli_thrinfo_*(), bli_thrcomm_*(), etc.
 - Added `randnm`, `randnv` operations, which produce random powers of two in a narrow range, and integrated a corresponding option into the testsuite.
 - Reclassified `amaxv` as a level-1v operation and kernel.
