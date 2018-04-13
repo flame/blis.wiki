@@ -183,3 +183,24 @@ The changes mentioned in (I), (II), and (III), along with all other changes sinc
 I know these changes may be a little disruptive to some, but I think that most developers will find the new complex functionality very useful, and the new configuration system much easier to use.
 
 ## Changes in 0.1.0
+
+- Added `sgemm` micro-kernel for dunnington.
+- Added `dgemm` micro-kernels and configurations for sandybridge, bgq, mic, power7, piledriver, loonson3a, which were used to gather performance data in our second ACM TOMS paper. Many thanks to Francisco Igual, Tyler Smith, Mike Kistler, and Xianyi Zhang for developing, testing, and contributing these kernels.
+- Migrated to signed integer for `dim_t`, `inc_t` (to facilitate calling BLIS from Fortran).
+- Added "template" configuration and kernel set for developers to use as a starting point when developing new kernels from scratch.
+- Improvements to test suite, including section overrides and standalone level-1f/level-3 kernel modules.
+- Improvements to Windows build system (though it may still not yet be functional out-of-the-box). Thanks to Martin Schatz for his help here.
+- Removed support for element "duplication" in level-3 macro-kernels.
+- Several bug fixes to BLAS compatibility layer. Thanks to Vladimir Sukharev for his numerous bug reports wrt the LAPACK test suite.
+- Various other minor bugfixes.
+
+## Changes in 0.0.9
+
+
+## Changes in 0.0.9
+
+
+## Changes in 0.0.9
+
+
+## Changes in 0.0.9
