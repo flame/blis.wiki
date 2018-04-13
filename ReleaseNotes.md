@@ -1,5 +1,7 @@
 # Release Notes
 
+Note: Individual credits, where appropriate, are shown in parentheses.
+
 ## Contents
 
 * [Changes in 0.3.0](ReleaseNotes#changes-in-030)
@@ -40,22 +42,22 @@ Thanks to Devin Matthews, Elmar Peise, Krzysztof Drewniak, and Francisco Igual f
 
 ## Changes in 0.2.1
 
-- Implemented distributed `thrinfo_t` structure management.
-- Redesigned BLIS's level-3 algorithmic control tree structure.
+- Implemented distributed `thrinfo_t` structure management. (Ricardo Magana)
+- Redesigned BLIS's level-3 algorithmic control tree structure. (suggested by Tyler Smith)
 - Consolidated `gemm`, `herk`, and `trmm` blocked variants into one set of three bidirectional variants.
-- Integrated a new "memory broker" (`membrk_t`) abstraction in place of the previous memory allocator, which allows one set of pools per broker (or, in other words, per memory space).
+- Integrated a new "memory broker" (`membrk_t`) abstraction in place of the previous memory allocator, which allows one set of pools per broker (or, in other words, per memory space). (Ricardo Magana)
 - Reorganized multithreading APIs, including more consistent namespace prefixes: `bli_thrinfo_*()`, `bli_thrcomm_*()`, etc.
-- Added `randnm`, `randnv` operations, which produce random powers of two in a narrow range, and integrated a corresponding option into the testsuite.
+- Added `randnm`, `randnv` operations, which produce random powers of two in a narrow range, and integrated a corresponding option into the testsuite. (suggested by AMD)
 - Reclassified `amaxv` as a level-1v operation and kernel.
 - Added complex `gemm` micro-kernels for haswell, which have register allocations consistent with the existing 6x16 `sgemm` and 6x8 `dgemm` micro-kernels.
-- Adjusted existing micro-kernels to work properly when BLIS is configured to use 32-bit integers.
-- Relaxed alignment constraints in sandybridge and haswell micro-kernels.
-- Define CBLAS API with `f77_int` instead of `int`, which means the BLAS compatibility integer size is inherited by the CBLAS compatibility layer.
-- Added an alignment switch to the testsuite to globally enable/disable starting address and leading dimension alignment.
-- Various enhancements to configure script.
-- Avoid compiling BLAS/CBLAS compatibility layer when it is disabled via configure.
+- Adjusted existing micro-kernels to work properly when BLIS is configured to use 32-bit integers. (Devin Matthews)
+- Relaxed alignment constraints in sandybridge and haswell micro-kernels. (Devin Matthews)
+- Define CBLAS API with `f77_int` instead of `int`, which means the BLAS compatibility integer size is inherited by the CBLAS compatibility layer. (Devin Matthews)
+- Added an alignment switch to the testsuite to globally enable/disable starting address and leading dimension alignment. (suggested by Devin Matthews)
+- Various enhancements to configure script. (Devin Matthews)
+- Avoid compiling BLAS/CBLAS compatibility layer when it is disabled via configure. (suggested by Devin Matthews)
 - Disabled compilation of object-based blocked partitioning code for level-2 operations, as it was already functionally disabled.
-- Fixes and tweaks to POSIX thread support.
+- Fixes and tweaks to POSIX thread support. (Tyler Smith, Jeff Hammond)
 - Other small changes and fixes.
 
 Thanks to Ricardo Magana, Devin Matthews, Tyler Smith, and Jeff Hammond for their contributions to this version, and to AMD's CPU libraries team for their helpful suggestions.
