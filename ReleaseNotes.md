@@ -89,4 +89,4 @@ This version contains other changes that were committed prior to 537a1f4. Credit
 - New `README.md`, written in github markdown. (Field Van Zee)
 - Many other minor bug fixes.
 
-Thanks go to all those whose contributions, feedback, and bug reports led to these improvements, and please forgive me if I managed to omit credit for one of your contributions. Special thanks go to Lee Killough for suggesting the use of a "context" data structure in discussions that transpired years ago, during the early planning stages of BLIS, and also for suggesting such a perfectly appropriate name.
+Special thanks go to Lee Killough for suggesting the use of a "context" data structure in discussions that transpired years ago, during the early planning stages of BLIS, and also for suggesting such a perfectly appropriate name.
