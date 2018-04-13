@@ -81,7 +81,7 @@ Most of BLIS 0.2.0's changes are contained within a single commit, 537a1f4 (aka 
 - BLIS now consolidates virtually all kernel/hardware information in a new "global kernel structure" (gks) API. This new API will allow the caller to initialize a context in a thread-safe manner according to the currently active kernel configuration. For now, the currently active configuration cannot be changed once the library is built. However, in the future, this API will be expanded to allow run-time management of kernels and related parameters.
 - The most obvious application of this new infrastructure is the run-time detection of hardware (and the implied selection of appropriate kernels). With contexts, kernels may even be "hot swapped" within the gks, and once execution begins on a level-3 operation, the memory allocator will be reinitialized on-the-fly, if necessary, to accommodate the new kernels' blocksizes. If a different application thread is executing with another (previously loaded) kernel, it will finish in a deterministic fashion because its kernel info was loaded into its context before computation began, and also because the blocks it checked out from the memory pools will be unaffected by the newer threads' reinitialization of the allocator.
 
-This version contains other changes that were committed prior to 537a1f4. Credits for these modifications appear in parentheses when.
+This version contains other changes that were committed prior to 537a1f4:
 
 - Inline assembly FMA4 micro-kernels for AMD bulldozer. (Etienne Sauvage)
 - A more feature-rich configure script and build system. Certain long-style options are now accepted, including convenient command-line switches for things like enabling debugging symbols. Important definitions were also consolidated into a new makefile fragment, `common.mk`, which can be included by the BLIS build system as well as quasi-independent build systems, such as the BLIS test suite. (Devin Matthews)
@@ -106,7 +106,6 @@ This release contains only two commits, but they are non-trivial: we now have co
 
 ## 0.1.7
 
-The most significant changes are summarized as follows:
 - Replaced the static memory allocator used to manage internal packing buffers with one that dynamically allocates memory, on-demand, and then recycles the allocated blocks in a software cache, or "pool". This significantly simplifies the memory-related configuration parameter set, and it completely eliminates the need to specify a maximum number of threads.
 - Implemented default values for all macro constants previously found in `bli_config.h`. The default values are now set in `frame/include/bli_config_macro_defs.h`. Any value #defined in `bli_config.h` will override these defaults.
 - Initial support for configure-time detection of hardware. By specifying the "auto" configuration at configure-time, the configure script chooses a configuration for you. If an optimized configuration does not exist, the reference implementation serves as a fallback.
@@ -117,7 +116,6 @@ The most significant changes are summarized as follows:
 
 ## 0.1.6
 
-The most significant changes are summarized as follows:
 - New complex domain AVX micro-kernels are now available and used by default by the sandybridge configuration.
 - Added new high-level 4m and 3m implementations presently known as "4mh" and "3mh".
 - Cleaned up 4m/3m front-end layering and added routines to enable, disable, and query which implementation will be called for a given level-3 operation. The test suite now prints this information in its pre-test summary. 4m (not 4mh) is still the default when complex micro-kernels are not present.
@@ -132,29 +130,56 @@ Thanks go to those whose contributions, feedback, and bug reports led to these i
 
 ## 0.1.5
 
-
-
+- Added a CBLAS compatibility layer, which can be enabled at configure-time via `BLIS_ENABLE_CBLAS` in `bli_config.h`. Enabling the CBLAS layer implicitly forces the BLAS compatibility layer to also be enabled. Once enabled, the application may access CBLAS prototypes via `blis.h` or `cblas.h`.
+- Fixed a packing bug for cases when `MR` or `NR` (or both) are 1.
+- Redefined bit field macros in `bli_type_defs.h` with bitshift operator to ease future rearranging, expanding, or adding of info bits.
 
 ## 0.1.4
 
-
-
+- Added shared library support to build system.
+- Preliminary parallelization of `trsm` (Tyler Smith).
+- Added generic `_void()` micro-kernel wrappers so that users (or developers) can call the micro-kernel without knowing the implementation/developer-specific function names, which are specified at configure-time.
+- Added `bli_info_*()` API for querying general information about BLIS, including blocksizes.
+- Reimplemented initialization/finalization for thread safety.
+- Fixed a possible `Inf`/`NaN` issue in several level-3 operations when beta is zero.
+- Minor fixes to BLAS compatibility layer.
+- Added initial support for Emscripten (Marat Dukhan).
 
 ## 0.1.3
 
-
-
+This is a relatively minor release. The changes can be summarized as:
+- Added experimental support for PNaCL (Marat Dukhan).
+- Fixed aligned memory allocation on Windows (Tony Kelman).
+- Fixed missing version string in build products when downloading tarballs/zip files (Field Van Zee). Thanks to Victor Eijkhout for pointing out this bug.
 
 ## 0.1.2
 
-
-
-
+Tyler has been hard at work developing and refining extensions to BLIS that provide multithreading support (currently via OpenMP, though POSIX threads may be supported in the future). These extensions enable multithreading within all level-3 operations except for trsm. We are pleased to announce that these code changes are now part of BLIS.
 
 ## 0.1.1
 
+1a. I am excited to announce that BLIS now provides high-performance complex domain support to ALL level-3 operations when ONLY the same-precision real domain equivalent gemm micro-kernel is present and optimized. In other words, BLIS's productivity lever just got twice as strong: optimize the `dgemm` micro-kernel, and you will get double-precision complex versions of all level-3 operations, for free. Same for `sgemm` micro-kernel and single-precision complex.
 
+1b. We also now offer complex domain support based on the 3m method, but this support is ONLY accessible via separate interfaces. This separation is a safety feature, since the 3m method's numerical properties are inherently less robust. Furthermore, we think the 3m method, as implemented, is somewhat performance-limited on systems with L1 caches that have less than 8-way associativity.
 
+We plan on writing a paper on (1a) and (1b), so if you are curious how exactly we accomplish this, please be patient and wait for the paper. :)
 
+2. The second, user-oriented change facilitates a much more developer-friendly configuration system. This "change" actually represents a family of smaller changes. What follows is a list of those changes taken from the git log:
+- We now have standard names for reference kernels (levels-1v, -1f and 3) in the form of macro constants. Examples:
+      `BLIS_SAXPYV_KERNEL_REF`
+      `BLIS_DDOTXF_KERNEL_REF`
+      `BLIS_ZGEMM_UKERNEL_REF`
+- Developers no longer have to name all datatype instances of a kernel with a common base name; [sdcz] datatype flavors of each kernel or micro-kernel (level-1v, -1f, or 3) may now be named independently. This means you can now, if you wish, encode the datatype-specific register blocksizes in the name of the micro-kernel functions.
+- Any datatype instances of any kernel (1v, 1f, or 3) that is left undefined in bli_kernel.h will default to the corresponding reference implementation. For example, if `BLIS_DGEMM_UKERNEL` is left undefined, it will be defined to be `BLIS_DGEMM_UKERNEL_REF`.
+- Developers no longer need to name level-1v/-1f kernels with multiple datatype chars to match the number of types the kernel WOULD take in a mixed type environment, as in `bli_dddaxpyv_opt()`. Now, one char is sufficient, as in `bli_daxpyv_opt()`.
+- There is no longer a need to define an obj_t wrapper to go along with your level-1v/-1f kernels. The framework now provides a _kernel() function, as in `bli_axpyv_kernel()`, which serves as the `obj_t` wrapper for whatever kernels are specified (or defaulted to) via `bli_kernel.h`.
+- Developers no longer need to prototype their kernels, and thus no longer need to include any prototyping headers from within `bli_kernel.h`. The framework now generates kernel prototypes, with the proper type signature, based on the kernel names defined (or defaulted to) via `bli_kernel.h`.
+- If the complex datatype x (of [cz]) implementation of the gemm micro-kernel is left undefined by `bli_kernel.h`, but its same-precision real domain equivalent IS defined, BLIS will enable the automatic complex domain feature described above in (1a) for the datatype x implementations of all level-3 operations, using only the corresponding real domain gemm micro-kernel. If the complex gemm micro-kernel for x IS defined, then all complex level-3 operations will be defined in terms of that micro-kernel.
+
+The net effect of (2) is that your `bli_kernel.h` files can be MUCH simpler and less cluttered. (Extreme example: the reference configuration's `bli_kernel.h` is now completely empty!) I have updated all configurations and kernels that are currently part of BLIS by stripping out unnecessary/outdated definitions and migrating existing definitions to their new names. (If you ever need to reference the complete list of options and macros, please refer to the `bli_kernel.h` inside the template configuration.) Please set aside some time to test and, if necessary, tweak the configurations which you originally developed and submitted. I may have broken some of them. If so, please accept my apologies and contact me for assistance. I will work with you to get them functional again.
+
+The changes mentioned in (1a), (1b), and (2), along with all other changes since 0.1.0, are included BLIS 0.1.1 (fde5f1fd).
+
+I know these changes may be a little disruptive to some, but I think that most developers will find the new complex functionality very useful, and the new configuration system much easier to use.
 
 ## 0.1.0
