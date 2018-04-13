@@ -196,11 +196,23 @@ I know these changes may be a little disruptive to some, but I think that most d
 
 ## Changes in 0.0.9
 
+- A few algorithmic optimizations and bug fixes to `trmm` and `trsm`.
+- Parameter checking in the compatibility layer that mimics netlib BLAS.
+- Default use of `stdint.h` types (`int64_t`, `uint64_t` by default).
+- Optional (and very much untested) C99 built-in complex type/arithmetic support.
 
-## Changes in 0.0.9
+Note that `bli_config.h` has changed since 0.0.8. Added configuration macros are:
+```
+  #define BLIS_ENABLE_C99_COMPLEX
+  #define BLIS_ENABLE_BLAS2BLIS_INT64
+  #define PASTEF770(name) // ...
+```
+The first macro enables C99 built-in complex types. The second causes a Fortran integer to be defined as an int64_t (rather than `int32_t`). The third is a macro to name-mangle a full routine name for Fortran (ie: add an underscore) and should be obtained from `config/reference/bli_config.h`.
+
+## Changes in 0.0.8
 
 
-## Changes in 0.0.9
+## Changes in 0.0.7
 
 
-## Changes in 0.0.9
+## Changes in 0.0.6
