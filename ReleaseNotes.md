@@ -17,6 +17,14 @@ Note: Individual credits, where appropriate, are shown in parentheses.
 * [Changes in 0.1.2](ReleaseNotes#changes-in-012)
 * [Changes in 0.1.1](ReleaseNotes#changes-in-011)
 * [Changes in 0.1.0](ReleaseNotes#changes-in-010)
+* [Changes in 0.0.9](ReleaseNotes#changes-in-009)
+* [Changes in 0.0.8](ReleaseNotes#changes-in-008)
+* [Changes in 0.0.7](ReleaseNotes#changes-in-007)
+* [Changes in 0.0.6](ReleaseNotes#changes-in-006)
+* [Changes in 0.0.5](ReleaseNotes#changes-in-005)
+* [Changes in 0.0.4](ReleaseNotes#changes-in-004)
+* [Changes in 0.0.3](ReleaseNotes#changes-in-003)
+* [Changes in 0.0.2](ReleaseNotes#changes-in-002)
 
 ## Changes in 0.3.0
 
@@ -211,8 +219,56 @@ The first macro enables C99 built-in complex types. The second causes a Fortran 
 
 ## Changes in 0.0.8
 
+BLIS 0.0.8 is now available.
+
+This version includes several kernel optimizations and bug fixes.
+
+While neither `bli_config.h` nor `bli_kernel.h` has changed formats since 0.0.7, `make_defs.mk` **has** changed, so please update your copy of this file when you git-pull. Specifically, we now define a new `CFLAGS_KERNELS` variable that allows one to use different compiler flags when compiling kernels. It works like this: At compile time, make will use `CFLAGS_KERNELS` to compile any source code that resides in any directory that begins with the name `kernels`. My recommendation is to simply apply this naming convention to the symbolic link to your kernels directory that resides in your configuration directory. Thanks to Tyler for suggesting this change.
 
 ## Changes in 0.0.7
 
+This version incorporates many small fixes and feature enhancements made during our SC13 collaboration. 
 
 ## Changes in 0.0.6
+
+Several changes regarding memory alignment were made since 0.0.5, including modifications to `bli_config.h`. Also, this update fixes a few bugs.
+
+## Changes in 0.0.5
+
+The most obvious change in this version is the migration to the `bli` function (and source code filename) prefix, from the old `bl2` prefix, as well as a rename of the main BLIS header (`blis2.h` -> `blis.h`). The test suite seems to indicate that the change was successful.
+
+A few other much more minor changes were made, one pertaining to a renamed constant in the `_config.h` file.
+
+## Changes in 0.0.4
+
+The changes included in 0.0.4 mostly relate to the contiguous (static) memory allocator. The previous implementation was intended as a temporary solution that would work for benchmarking purposes, until enough other priorities had been tended to that I could go back and do it right.
+
+I began with the assumption that the benefit of packing matrices into contiguous memory is non-negligible and worth the effort. Furthermore, we assume that:
+- the only portable way to acquire contiguous memory is to reserve a region of static memory and manage it ourselves;
+- the cache blocksizes used for one level-3 operation will be the same as those used for another level-3 operation, since all of them boil down to some form of matrix-matrix multiplication;
+- only three types of contiguous memory will ever be needed (for level-3 operations): a block of matrix A, a panel of matrix B, or a panel of matrix C--and the last case is not commonly used;
+- when a block or panel is to be acquired from the allocator, the caller knows which of the three types of memory is needed.
+
+Given these assumptions, I was able to come up with an implementation that is simple, easy to understand, and thread-safe (provided you add OpenMP directives to protect the critical sections, which are clearly marked with comments). It can also both allocate and release in O(1) time. And of course, page-alignment is taken care of behind the scenes. So while it is not a generalized solution by any means, I think it will work very well for our purposes.
+
+Also, note that based on the level of the overall matrix multiplication algorithm at which you parallelize, the minimum number of blocks/panels of each type of contiguous memory will vary. For example, if you want all of your threads to work on different iterations of a single rank-k update (via block-panel multiply), the threads share the packed panel of B, but each one needs memory to hold its own packed block of A. Thus, the memory allocator needs to be initialized so that it contains enough memory for at least one panel of B and at least t blocks of A, where t is the number of threads. All of this can be adjusted at configure-time in `bl2_config.h`.
+
+## Changes in 0.0.3
+
+The biggest change in this version is that the BLAS-to-BLIS compatibility layer is now available. Virtually every BLAS interface is included, even those corresponding to functionality that BLIS does not implement (such as banded and packed level-2 operations). If the application code attempts to call one of these unimplemented routines, the code aborts with a generic not-yet-implemented error message.
+
+The compatibility layer is enabled via a configuration option in `bl2_config.h`. For now, it is enabled by default (provided you have an up-to-date copy of `bl2_config.h`).
+
+## Changes in 0.0.2
+
+Most notably, this version contains the new test suite I've been working on for the last month. 
+
+What is the test suite? It is a highly configurable test driver that allows one to test an arbitrary set of BLIS operations, with an arbitrary set of parameter combinations, and matrix/vector storage formats, as well as whichever datatypes you are interested in. (For now, only homogeneous datatyping is supported, which is what most people want.) You can also specify an arbitrary problem size range with arbitrary increments, and arbitrary ratios between dimensions (or anchor a dimension to a single value), and you can output directly to files which store the output in matlab syntax, which makes it easy to generate performance graphs.
+
+BLIS developers: note that 0.0.2 makes small changes to the configuration files. This new version also contains many bug fixes. (Most of these fixes address bugs which were found using the test suite.)
+
+
+
+
+
+
