@@ -25,8 +25,10 @@ Note: Individual credits, where appropriate, are shown in parentheses.
 * [Changes in 0.0.4](ReleaseNotes#changes-in-004)
 * [Changes in 0.0.3](ReleaseNotes#changes-in-003)
 * [Changes in 0.0.2](ReleaseNotes#changes-in-002)
+* [Changes in 0.0.1](ReleaseNotes#changes-in-001)
 
 ## Changes in 0.3.0
+February 23, 2018
 
 This version contains significant improvements from 0.2.2. Major changes include:
 - Real and complex domain (s,d,c,z) assembly-based gemm microkernels for AMD's Zen microarchitecture. (AMD, Field Van Zee)
@@ -42,6 +44,7 @@ This version contains significant improvements from 0.2.2. Major changes include
 - Other small changes and fixes.
 
 ## Changes in 0.2.2
+May 2, 2017
 
 - Implemented the 1m method for inducing complex matrix multiplication. (Please see ACM TOMS publication ["Implementing high-performance complex matrix multiplication via the 1m method"](https://github.com/flame/blis#citations) for more details.)
 - Switched to simpler `trsm_r` implementation.
@@ -58,6 +61,7 @@ This version contains significant improvements from 0.2.2. Major changes include
 Also, thanks to Elmar Peise, Krzysztof Drewniak, and Francisco Igual for their contributions in reporting/fixing certain bugs that were addressed in this version. 
 
 ## Changes in 0.2.1
+October 5, 2016
 
 - Implemented distributed `thrinfo_t` structure management. (Ricardo Magana)
 - Redesigned BLIS's level-3 algorithmic control tree structure. (suggested by Tyler Smith)
@@ -78,6 +82,7 @@ Also, thanks to Elmar Peise, Krzysztof Drewniak, and Francisco Igual for their c
 - Other small changes and fixes.
 
 ## Changes in 0.2.0
+April 11, 2016
 
 Most of BLIS 0.2.0's changes are contained within a single commit, 537a1f4 (aka "the big commit"). An executive summary of the most consequential of these changes follows:
 
@@ -109,20 +114,23 @@ This version contains other changes that were committed prior to 537a1f4:
 Special thanks go to Lee Killough for suggesting the use of a "context" data structure in discussions that transpired years ago, during the early planning stages of BLIS, and also for suggesting such a perfectly appropriate name.
 
 ## Changes in 0.1.8
+July 29, 2015
 
 This release contains only two commits, but they are non-trivial: we now have configuration support for AMD Excavator (Carrizo) and micro-kernels for Intel Haswell/Broadwell.
 
 ## Changes in 0.1.7
+June 19, 2015
 
 - Replaced the static memory allocator used to manage internal packing buffers with one that dynamically allocates memory, on-demand, and then recycles the allocated blocks in a software cache, or "pool". This significantly simplifies the memory-related configuration parameter set, and it completely eliminates the need to specify a maximum number of threads.
 - Implemented default values for all macro constants previously found in `bli_config.h`. The default values are now set in `frame/include/bli_config_macro_defs.h`. Any value #defined in `bli_config.h` will override these defaults.
-- Initial support for configure-time detection of hardware. By specifying the "auto" configuration at configure-time, the configure script chooses a configuration for you. If an optimized configuration does not exist, the reference implementation serves as a fallback.
+- Initial support for configure-time detection of hardware. By specifying the `auto` configuration at configure-time, the configure script chooses a configuration for you. If an optimized configuration does not exist, the reference implementation serves as a fallback.
 - Completely reorganized implementations for complex induced methods and added support for new algorithms.
 - Added optimized micro-kernels for AMD Piledriver family of hardware.
 - Several bugfixes to multithreaded execution.
 - Various other minor tweaks, code reorganizations, and bugfixes.
 
 ## Changes in 0.1.6
+October 23, 2014
 
 - New complex domain AVX micro-kernels are now available and used by default by the sandybridge configuration.
 - Added new high-level 4m and 3m implementations presently known as "4mh" and "3mh".
@@ -137,12 +145,14 @@ This release contains only two commits, but they are non-trivial: we now have co
 Thanks go to those whose contributions, feedback, and bug reports led to these improvements--in particular, Tony Kelman, Kevin Locke, Devin Matthews, Tyler Smith, and perhaps others whose feedback I've lost track of.
 
 ## Changes in 0.1.5
+August 4, 2014
 
 - Added a CBLAS compatibility layer, which can be enabled at configure-time via `BLIS_ENABLE_CBLAS` in `bli_config.h`. Enabling the CBLAS layer implicitly forces the BLAS compatibility layer to also be enabled. Once enabled, the application may access CBLAS prototypes via `blis.h` or `cblas.h`.
 - Fixed a packing bug for cases when `MR` or `NR` (or both) are 1.
 - Redefined bit field macros in `bli_type_defs.h` with bitshift operator to ease future rearranging, expanding, or adding of info bits.
 
 ## Changes in 0.1.4
+July 27, 2014
 
 - Added shared library support to build system.
 - Preliminary parallelization of `trsm` (Tyler Smith).
@@ -154,6 +164,7 @@ Thanks go to those whose contributions, feedback, and bug reports led to these i
 - Added initial support for Emscripten (Marat Dukhan).
 
 ## Changes in 0.1.3
+June 23, 2014
 
 This is a relatively minor release. The changes can be summarized as:
 - Added experimental support for PNaCL (Marat Dukhan).
@@ -161,10 +172,12 @@ This is a relatively minor release. The changes can be summarized as:
 - Fixed missing version string in build products when downloading tarballs/zip files (Field Van Zee). Thanks to Victor Eijkhout for pointing out this bug.
 
 ## Changes in 0.1.2
+June 2, 2014
 
-Tyler has been hard at work developing and refining extensions to BLIS that provide multithreading support (currently via OpenMP, though POSIX threads may be supported in the future). These extensions enable multithreading within all level-3 operations except for trsm. We are pleased to announce that these code changes are now part of BLIS.
+Tyler has been hard at work developing and refining extensions to BLIS that provide multithreading support (currently via OpenMP, though POSIX threads may be supported in the future). These extensions enable multithreading within all level-3 operations except for `trsm`. We are pleased to announce that these code changes are now part of BLIS.
 
 ## Changes in 0.1.1
+February 25, 2014
 
 I. I am excited to announce that BLIS now provides high-performance complex domain support to ALL level-3 operations when ONLY the same-precision real domain equivalent gemm micro-kernel is present and optimized. In other words, BLIS's productivity lever just got twice as strong: optimize the `dgemm` micro-kernel, and you will get double-precision complex versions of all level-3 operations, for free. Same for `sgemm` micro-kernel and single-precision complex.
 
@@ -180,7 +193,7 @@ III. The second, user-oriented change facilitates a much more developer-friendly
 - Developers no longer have to name all datatype instances of a kernel with a common base name; [sdcz] datatype flavors of each kernel or micro-kernel (level-1v, -1f, or 3) may now be named independently. This means you can now, if you wish, encode the datatype-specific register blocksizes in the name of the micro-kernel functions.
 - Any datatype instances of any kernel (1v, 1f, or 3) that is left undefined in `bli_kernel.h` will default to the corresponding reference implementation. For example, if `BLIS_DGEMM_UKERNEL` is left undefined, it will be defined to be `BLIS_DGEMM_UKERNEL_REF`.
 - Developers no longer need to name level-1v/-1f kernels with multiple datatype chars to match the number of types the kernel WOULD take in a mixed type environment, as in `bli_dddaxpyv_opt()`. Now, one char is sufficient, as in `bli_daxpyv_opt()`.
-- There is no longer a need to define an obj_t wrapper to go along with your level-1v/-1f kernels. The framework now provides a _kernel() function, as in `bli_axpyv_kernel()`, which serves as the `obj_t` wrapper for whatever kernels are specified (or defaulted to) via `bli_kernel.h`.
+- There is no longer a need to define an obj_t wrapper to go along with your level-1v/-1f kernels. The framework now provides a `_kernel()` function, as in `bli_axpyv_kernel()`, which serves as the `obj_t` wrapper for whatever kernels are specified (or defaulted to) via `bli_kernel.h`.
 - Developers no longer need to prototype their kernels, and thus no longer need to include any prototyping headers from within `bli_kernel.h`. The framework now generates kernel prototypes, with the proper type signature, based on the kernel names defined (or defaulted to) via `bli_kernel.h`.
 - If the complex datatype x (of [cz]) implementation of the gemm micro-kernel is left undefined by `bli_kernel.h`, but its same-precision real domain equivalent IS defined, BLIS will enable the automatic complex domain feature described above in (1a) for the datatype x implementations of all level-3 operations, using only the corresponding real domain gemm micro-kernel. If the complex gemm micro-kernel for x IS defined, then all complex level-3 operations will be defined in terms of that micro-kernel.
 
@@ -191,6 +204,7 @@ The changes mentioned in (I), (II), and (III), along with all other changes sinc
 I know these changes may be a little disruptive to some, but I think that most developers will find the new complex functionality very useful, and the new configuration system much easier to use.
 
 ## Changes in 0.1.0
+November 9, 2013
 
 - Added `sgemm` micro-kernel for dunnington.
 - Added `dgemm` micro-kernels and configurations for sandybridge, bgq, mic, power7, piledriver, loonson3a, which were used to gather performance data in our second ACM TOMS paper. Many thanks to Francisco Igual, Tyler Smith, Mike Kistler, and Xianyi Zhang for developing, testing, and contributing these kernels.
@@ -203,6 +217,7 @@ I know these changes may be a little disruptive to some, but I think that most d
 - Various other minor bugfixes.
 
 ## Changes in 0.0.9
+July 18, 2013
 
 - A few algorithmic optimizations and bug fixes to `trmm` and `trsm`.
 - Parameter checking in the compatibility layer that mimics netlib BLAS.
@@ -218,28 +233,31 @@ Note that `bli_config.h` has changed since 0.0.8. Added configuration macros are
 The first macro enables C99 built-in complex types. The second causes a Fortran integer to be defined as an int64_t (rather than `int32_t`). The third is a macro to name-mangle a full routine name for Fortran (ie: add an underscore) and should be obtained from `config/reference/bli_config.h`.
 
 ## Changes in 0.0.8
-
-BLIS 0.0.8 is now available.
+June 12, 2013
 
 This version includes several kernel optimizations and bug fixes.
 
 While neither `bli_config.h` nor `bli_kernel.h` has changed formats since 0.0.7, `make_defs.mk` **has** changed, so please update your copy of this file when you git-pull. Specifically, we now define a new `CFLAGS_KERNELS` variable that allows one to use different compiler flags when compiling kernels. It works like this: At compile time, make will use `CFLAGS_KERNELS` to compile any source code that resides in any directory that begins with the name `kernels`. My recommendation is to simply apply this naming convention to the symbolic link to your kernels directory that resides in your configuration directory. Thanks to Tyler for suggesting this change.
 
 ## Changes in 0.0.7
+April 30, 2013
 
 This version incorporates many small fixes and feature enhancements made during our SC13 collaboration. 
 
 ## Changes in 0.0.6
+April 13, 2013
 
 Several changes regarding memory alignment were made since 0.0.5, including modifications to `bli_config.h`. Also, this update fixes a few bugs.
 
 ## Changes in 0.0.5
+March 24, 2013
 
 The most obvious change in this version is the migration to the `bli` function (and source code filename) prefix, from the old `bl2` prefix, as well as a rename of the main BLIS header (`blis2.h` -> `blis.h`). The test suite seems to indicate that the change was successful.
 
 A few other much more minor changes were made, one pertaining to a renamed constant in the `_config.h` file.
 
 ## Changes in 0.0.4
+March 15, 2013
 
 The changes included in 0.0.4 mostly relate to the contiguous (static) memory allocator. The previous implementation was intended as a temporary solution that would work for benchmarking purposes, until enough other priorities had been tended to that I could go back and do it right.
 
@@ -254,12 +272,14 @@ Given these assumptions, I was able to come up with an implementation that is si
 Also, note that based on the level of the overall matrix multiplication algorithm at which you parallelize, the minimum number of blocks/panels of each type of contiguous memory will vary. For example, if you want all of your threads to work on different iterations of a single rank-k update (via block-panel multiply), the threads share the packed panel of B, but each one needs memory to hold its own packed block of A. Thus, the memory allocator needs to be initialized so that it contains enough memory for at least one panel of B and at least t blocks of A, where t is the number of threads. All of this can be adjusted at configure-time in `bl2_config.h`.
 
 ## Changes in 0.0.3
+February 22, 2013
 
 The biggest change in this version is that the BLAS-to-BLIS compatibility layer is now available. Virtually every BLAS interface is included, even those corresponding to functionality that BLIS does not implement (such as banded and packed level-2 operations). If the application code attempts to call one of these unimplemented routines, the code aborts with a generic not-yet-implemented error message.
 
 The compatibility layer is enabled via a configuration option in `bl2_config.h`. For now, it is enabled by default (provided you have an up-to-date copy of `bl2_config.h`).
 
 ## Changes in 0.0.2
+February 11, 2013
 
 Most notably, this version contains the new test suite I've been working on for the last month. 
 
@@ -267,8 +287,12 @@ What is the test suite? It is a highly configurable test driver that allows one 
 
 BLIS developers: note that 0.0.2 makes small changes to the configuration files. This new version also contains many bug fixes. (Most of these fixes address bugs which were found using the test suite.)
 
+## Changes in 0.0.1
+December 10, 2012
 
-
-
-
+- Added auto-detection of string version (via `git`).
+- Wrote basic INSTALL, CHANGELOG, AUTHORS, and CREDITS files.
+- Updates to standalone `test` directory `Makefile`.
+- Added initial build system
+- Various code reorganizations.
 
