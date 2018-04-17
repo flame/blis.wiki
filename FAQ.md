@@ -24,7 +24,6 @@ project, as well as those we think a new user or developer might ask. If you do 
   * [Does BLIS support multithreading?](FAQ#does-blis-support-multithreading)
   * [Does BLIS support NUMA environments?](FAQ#does-blis-support-numa-environments)
   * [Does BLIS work with GPUs?](FAQ#does-blis-work-with-gpus)
-  * [Have you tested BLIS on modern architectures?](FAQ#have-you-tested-blis-on-modern-architectures)
   * [Does BLIS work on (some architecture)?](FAQ#does-blis-work-on-some-architecture)
   * [What about distributed-memory parallelism?](FAQ#what-about-distributed-memory-parallelism)
   * [Can I build BLIS on Windows / Mac OS X?](FAQ#can-i-build-blis-on-windows--mac-os-x)
@@ -69,7 +68,7 @@ If automatic hardware detection is requested at configure-time and the build pro
 
 Yes. In order to achieve high performance, BLIS requires that hand-coded kernels and micro-kernels be written and referenced in a valid [BLIS configuration](ConfigurationHowTo). These components are usually written by developers and then included within BLIS for use by others.
 
-If high performance is not important, then you can always build the reference implementation on any hardware platform. The reference implementation does not contain any machine-specific code and thus should be very portable.
+The good news, however, is that end-users can use BLIS too. Once the aforementioned kernels are integrated into BLIS, they can be used without any developer-level knowledge. Usually, `./configure auto; make; make install` is sufficient for the typical users with typical hardware.
 
 ### How do I link against BLIS?
 
@@ -146,10 +145,6 @@ No. We have integrated some early foundational support for NUMA *development*, b
 
 BLIS does not currently support graphical processing units (GPUs).
 
-### Have you tested BLIS on modern architectures?
-
-Yes. For example, a high performance BLIS implementation of `dgemm()` has been developed for both the Intel Xeon Phi and IBM Blue Gene/Q, and experimental multicore implementations on both architectures exhibit impressive scalability (utilizing 240 hardware threads across 60 cores of the Xeon Phi, and 64 threads across 16 cores of the Blue Gene/Q). Please see the latest draft of our second ACM TOMS journal paper, ["The BLIS Framework: Experiments in Portability"](https://github.com/flame/blis#citations), for a study on how BLIS ported to numerous conventional, low-power, and many-core architectures.
-
 ### Does BLIS work on _(some architecture)_?
 
 Please see the [BLIS Hardware Support](HardwareSupport) wiki for a full list of supported architectures. If your favorite hardware is not listed and you have the expertise, please consider developing your own kernels and sharing them with the project! We will, of course, gratefully credit your contribution.
@@ -162,15 +157,15 @@ No. BLIS is a framework for sequential and shared-memory/multicore implementatio
 
 BLIS was designed for use in a GNU/Linux environment, however, it should work on other UNIX-like systems as well, such as OS X. System software requirements for UNIX-like systems are discussed in the [BLIS build system guide](BuildSystem).
 
-Support for building in Windows is also a long-term goal of ours. The Windows build system exists as a separate entity within the top-level `windows` directory. However, this feature is still experimental and should not (yet) be expected to work reliably. Please contact the developers on the [blis-devel](http://groups.google.com/group/blis-devel) mailing list for the latest on the Windows build system.
+Support for building in Windows is not directly supported. However, Windows 10 now provides a Linux-like environment. We suspect this is the best route for those trying to build BLIS in Windows. If you have success and would like to share your experiences, please join the [blis-devel](http://groups.google.com/group/blis-devel) mailing list and send us a message!
 
 ### Can I build BLIS as a shared library?
 
-Yes. By default, most configurations output only a static library archive (e.g. `.a` file). However, you can also request a shared object (e.g. `.so` file), sometimes also called a "dynamically-linked" library. For information on enabling shared library output, please see the [BLIS Configuration guide](ConfigurationHowTo#make_defsh).
+Yes. By default, most configurations output only a static library archive (e.g. `.a` file). However, you can also request a shared object (e.g. `.so` file), sometimes also called a "dynamically-linked" library. For information on enabling shared library output, simply run `./configure --help`.
 
 ### Can I use the mixed domain / mixed precision support in BLIS?
 
-BLIS was originally written to allow optional mixed-domain/mixed-precision operations for all computational operations. Over time, I realized that this functionality was more-or-less not needed, not in demand, and not being used. During my development work leading up to 0.2.0, I removed all explicit support for mixed-domain/mixed-precision from nearly all corners of BLIS, except for the level-0 scalar macros. (It may still be possible to implement it for level-2 and level-3 operations in clean and unobtrusive manner in the future.) If this feature is important to you, please contact us via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list and tell us about your application and why you need/want support for BLAS-like operations with mixed-domain/mixed-precision operands.
+Enabling mixed domain / mixed precision support in BLIS is a long-term goal of ours. In the meantime, if this feature is important to you, please contact us via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list and tell us about your application and why you need/want support for BLAS-like operations with mixed-domain/mixed-precision operands. We are interested to hear from you!
 
 ### Who is involved in the project?
 
@@ -187,11 +182,11 @@ Reminder: _Any opinions, findings and conclusions or recommendations expressed i
 
 ### I found a bug. How do I report it?
 
-We request that bug reports be posted to the [blis-devel](http://groups.google.com/group/blis-devel) mailing list. If you have a bug to report, please join this group and then post your report there.
+If you think you've found a bug, we request that you [open an issue](http://github.com/flame/blis/issues). Don't be shy! Really, it's the best and most convenient way for us to track your issues/bugs/concerns. Other discussion that are primarily bug-reports should take place via the [blis-devel](http://groups.google.com/group/blis-devel) mailing list. 
 
 ### How do I request a new feature?
 
-Feature requests may also be submitted to the [blis-devel](http://groups.google.com/group/blis-devel) mailing list.
+Feature requests should also be submitted by [opening a new issue](http://github.com/flame/blis/issues).
 
 ### Where did you get the photo for the BLIS logo / mascot?
 
