@@ -172,19 +172,14 @@ The output from this invocation of `configure` should give you an up-to-date lis
 Once `configure` is finished, you are ready to instantiate (compile) BLIS into a library by running `make`. Running `make` will result in output similar to:
 ```
 $ make
+Generating monolithic blis.h.......................................................................................................................................................................................................................................................................................................................................................................................................................................................
+Generated include/haswell/blis.h
 Compiling obj/haswell/config/haswell/bli_cntx_init_haswell.o ('haswell' CFLAGS for config code)
-Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d12x4.o ('haswell' CFLAGS for kernels)
-Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d4x12.o ('haswell' CFLAGS for kernels)
-Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d6x8.o ('haswell' CFLAGS for kernels)
-Compiling obj/haswell/kernels/haswell/3/bli_gemm_haswell_asm_d8x6.o ('haswell' CFLAGS for kernels)
-Compiling obj/haswell/ref_kernels/haswell/bli_cntx_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_addv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_amaxv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_axpbyv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_axpyv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_copyv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_dotv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
-Compiling obj/haswell/ref_kernels/haswell/1/bli_dotxv_haswell_ref.o ('haswell' CFLAGS for ref. kernels)
+Compiling obj/haswell/kernels/zen/1/bli_amaxv_zen_int.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/zen/1/bli_axpyv_zen_int.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/zen/1/bli_axpyv_zen_int10.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/zen/1/bli_dotv_zen_int.o ('haswell' CFLAGS for kernels)
+Compiling obj/haswell/kernels/zen/1/bli_dotv_zen_int10.o ('haswell' CFLAGS for kernels)
 ```
 If you want to see the individual command line invocations of the compiler, you can run `make` as follows:
 ```
