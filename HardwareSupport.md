@@ -19,8 +19,9 @@ A few remarks / reminders:
 |:-------------------------------------|:-----------------------|:-------|:-----------|
 | AMD Bulldozer (AVX/FMA4)             | `bulldozer`            | `sdcz` |            |
 | AMD Piledriver (AVX/FMA3)            | `piledriver`           | `sdcz` |            |
+| AMD Steamroller (AVX/FMA3)           | `steamroller`          | `sdcz` |            |
 | AMD Excavator (AVX/FMA3)             | `excavator`            | `sdcz` |            |
-| AMD Zen (AVX/FMA3)                   | `excavator`            | `sdcz` |  `sd`      |
+| AMD Zen (AVX/FMA3)                   | `zen`                  | `sdcz` |  `sd`      |
 | Intel Core2 (SSE3)                   | `penryn`               | `sd`   |  `d`       |
 | Intel Sandy/Ivy Bridge (AVX/FMA3)    | `sandybridge`          | `sdcz` |            |
 | Intel Haswell, Broadwell (AVX/FMA3)  | `haswell`              | `sdcz` |  `sd`      |
