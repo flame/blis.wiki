@@ -54,7 +54,7 @@ The first step is to choose how to configure BLIS. Specifically, a user must dec
 
 Configurations are described in detail in the [BLIS configuration guide](ConfigurationHowTo) wiki.
 
-Generally speaking, a consists of several files that reside in a sub-directory of the `config` directory. To see a list of the available configurations, you may inspect this directory, or run `configure` with no arguments. Here are the current (as of this writing) contents of the `config` directory:
+Generally speaking, a configuration consists of several files that reside in a sub-directory of the `config` directory. To see a list of the available configurations, you may inspect this directory, or run `configure` with no arguments. Here are the current (as of this writing) contents of the `config` directory:
 ```
 $ ls config
 amd64      cortexa15  excavator  intel64  old         power7       template
@@ -64,7 +64,7 @@ bulldozer  cortexa9   haswell    knl      piledriver  steamroller
 There is one additional configuration available that is not present in the `config` directory, and that is `auto`.
 By targeting the `auto` configuration (i.e., `./configure auto`), the user is requesting that `configure` select a configuration automatically based on the detected features of the processor.
 
-Another special configuration (one that, unlike `auto`, _is_ present in `config`) is the `generic` configuration. This configuration, like its name suggests, is architecture-agnostic and may be targeted in virtually any environment that supports the minimum build requirements of BLIS. The `generic` configuration uses a set of built-in, portable reference kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific (ie: instruction-level) optimizations. (Historical note: The `generic` configuration corresponds to the `reference` configuration of previous releases of BLIS.)
+Another special configuration (one that, unlike `auto`, _is_ present in `config`) is the `generic` configuration. This configuration, like its name suggests, is architecture-agnostic and may be targeted in virtually any environment that supports the minimum build requirements of BLIS. The `generic` configuration uses a set of built-in, portable reference kernels (written in C99) that should work without modification on most, if not all, architectures. These reference kernels, however, should be expected to yield relatively low performance since they do not employ any architecture-specific optimizations beyond those the compiler provides automatically. (Historical note: The `generic` configuration corresponds to the `reference` configuration of previous releases of BLIS.)
 
 If you are a BLIS developer and wish to create your own configuration, either from scratch or using an existing configuration as a starting point, please read the [BLIS configuration guide](ConfigurationHowTo).
 
@@ -80,20 +80,28 @@ Alternatively, `configure` can automatically select a configuration based on you
 ```
 $ ./configure auto
 ```
-However, as of this writing, only a limited number of architectures are detected. If the `configure` script is not able to detect your architecture, the `generic` configuration will be used. Thus, we recommend explicitly specifying your configuration, if at all possible.
+However, as of this writing, only a limited number of architectures are detected. If the `configure` script is not able to detect your architecture, the `generic` configuration will be used. 
 
 Upon running configure, you will get output similar to the following. The exact output will depend on whether you cloned BLIS from a `git` repository or whether you obtained BLIS via a downloadable tarball from the [releases](https://github.com/flame/blis/releases) page.
 ```
 $ ./configure haswell
+configure: using 'gcc' compiler.
+configure: found gcc version 5.4.0 (maj: 5, min: 4, rev: 0).
+configure: checking for blacklisted configurations due to gcc 5.4.0.
+configure: warning: gcc 5.4.0 does not support 'skx'; adding to blacklist.
+configure: found assembler ('as') version 2.26.1 (maj: 2, min: 26, rev: 1).
+configure: checking for blacklisted configurations due to as 2.26.1.
+configure: configuration blacklist:
+configure:   skx
 configure: reading configuration registry...done.
 configure: checking whether we need to update the version file.
 configure: checking version file './version'.
 configure: found '.git' directory; assuming git clone.
 configure: executing: git describe --tags.
-configure: got back 0.2.2-73-g673e5184.
-configure: truncating to 0.2.2-73.
+configure: got back 0.3.1-19-g03ecad37.
+configure: truncating to 0.3.1-19.
 configure: updating version file './version'.
-configure: starting configuration of BLIS 0.2.2-73.
+configure: starting configuration of BLIS 0.3.1-19.
 configure: configuring with official version string.
 configure: manual configuration requested; configuring with 'haswell'.
 configure: checking configuration against contents of 'config_registry'.
@@ -101,18 +109,21 @@ configure: configuration 'haswell' is registered.
 configure: 'haswell' is defined as having the following sub-configurations:
 configure:    haswell
 configure: which collectively require the following kernels:
-configure:    haswell
+configure:    haswell zen
 configure: checking sub-configurations:
 configure:   'haswell' is registered...and exists.
 configure: checking sub-configurations' requisite kernels:
 configure:   'haswell' kernels...exist.
-configure: no install prefix given; defaulting to '/home/field/blis'.
+configure:   'zen' kernels...exist.
+configure: no install prefix given; defaulting to '/u/field/blis'.
 configure: debug symbols disabled.
-configure: disabling verbose make output, enable with 'make V=1'.
+configure: disabling verbose make output. (enable with 'make V=1'.)
 configure: building BLIS as a static library.
 configure: threading is disabled.
-configure: the CBLAS compatibility layer is disabled.
+configure: internal memory pools for packing buffers are enabled.
+configure: libmemkind not found; disabling.
 configure: the BLAS compatibility layer is enabled.
+configure: the CBLAS compatibility layer is disabled.
 configure: the internal integer size is automatically determined.
 configure: the BLAS/CBLAS interface integer size is 32-bit.
 configure: creating ./config.mk from ./build/config.mk.in
@@ -122,26 +133,25 @@ configure: creating ./obj/haswell/config
 configure: creating ./obj/haswell/config/haswell
 configure: creating ./obj/haswell/kernels
 configure: creating ./obj/haswell/kernels/haswell
+configure: creating ./obj/haswell/kernels/zen
 configure: creating ./obj/haswell/ref_kernels
 configure: creating ./obj/haswell/ref_kernels/haswell
 configure: creating ./obj/haswell/frame
+configure: creating ./obj/haswell/blastest
 configure: creating ./obj/haswell/testsuite
 configure: creating ./lib/haswell
+configure: creating ./include/haswell
 configure: mirroring ./config/haswell to ./obj/haswell/config/haswell
 configure: mirroring ./kernels/haswell to ./obj/haswell/kernels/haswell
+configure: mirroring ./kernels/zen to ./obj/haswell/kernels/zen
 configure: mirroring ./ref_kernels to ./obj/haswell/ref_kernels/haswell
 configure: mirroring ./frame to ./obj/haswell/frame
-configure: creating makefile fragment in ./config/haswell
-configure: creating makefile fragment in ./kernels/haswell
-configure: creating makefile fragment in ./kernels/haswell/3
-configure: creating makefile fragment in ./ref_kernels
-configure: creating makefile fragment in ./ref_kernels/1
-configure: creating makefile fragment in ./ref_kernels/1f
-configure: creating makefile fragment in ./ref_kernels/1m
-configure: creating makefile fragment in ./ref_kernels/3
-configure: creating makefile fragment in ./ref_kernels/ind
-configure: creating makefile fragment in ./frame
-...
+configure: creating makefile fragments in ./config/haswell
+configure: creating makefile fragments in ./kernels/haswell
+configure: creating makefile fragments in ./kernels/zen
+configure: creating makefile fragments in ./ref_kernels
+configure: creating makefile fragments in ./frame
+configure: configured to build within top-level directory of source distribution.
 ```
 By default, BLIS is configured so that later on, when you run `make install`, the library and header files will be installed in `$(HOME)/blis`. If you want them to be installed somewhere else, use the `-p <PREFIX>` option, where
 `<PREFIX>` is the path to which you want to install:
