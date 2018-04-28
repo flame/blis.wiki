@@ -29,7 +29,7 @@ Note: Individual credits, where appropriate, are shown in parentheses.
 * [Changes in 0.0.2](ReleaseNotes#changes-in-002)
 * [Changes in 0.0.1](ReleaseNotes#changes-in-001)
 
-## Changes in 0.3.1
+## Changes in 0.3.2
 April 28, 2018
 
 - Added `setijm`, `getijm` operations for updating and querying individual matrix elements via the object API.
