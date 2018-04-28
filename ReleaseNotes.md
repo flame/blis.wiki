@@ -4,6 +4,8 @@ Note: Individual credits, where appropriate, are shown in parentheses.
 
 ## Contents
 
+* [Changes in 0.3.2](ReleaseNotes#changes-in-032)
+* [Changes in 0.3.1](ReleaseNotes#changes-in-031)
 * [Changes in 0.3.0](ReleaseNotes#changes-in-030)
 * [Changes in 0.2.2](ReleaseNotes#changes-in-022)
 * [Changes in 0.2.1](ReleaseNotes#changes-in-021)
@@ -26,6 +28,32 @@ Note: Individual credits, where appropriate, are shown in parentheses.
 * [Changes in 0.0.3](ReleaseNotes#changes-in-003)
 * [Changes in 0.0.2](ReleaseNotes#changes-in-002)
 * [Changes in 0.0.1](ReleaseNotes#changes-in-001)
+
+## Changes in 0.3.1
+April 28, 2018
+
+- Added `setijm`, `getijm` operations for updating and querying individual matrix elements via the object API.
+- Added `examples/oapi` directory containing a code-based tutorial on using the object-based API in BLIS.
+- Track separate reference kernel `CFLAGS` for each sub-configuration.
+- Added support for blacklisting sub-configurations based on the assembler/binutils.
+- Added 64-bit support to BLAS test drivers.
+- Various bugfixes.
+
+## Changes in 0.3.1
+April 4, 2018
+
+- Enable use of new zen kernels in haswell sub-configuration.
+- Added row-storage optimizations to zen `dotxf` kernels (now also used by haswell).
+- Integrated an `f2c`ed version of the BLAS test drivers from netlib LAPACK into BLIS build system (e.g. `make testblas`, `make checkblas`). See the [Testsuite](https://github.com/flame/blis/wiki/Testsuite) wiki for more info. Also scheduled these BLAS drivers to execute regularly via Travis CI.
+- Added a new `make check` target that executes a fast version of the BLIS testsuite as well as the BLAS test drivers (primarily targeting package maintainers).
+- Allow individual operation overriding in the BLIS testsuite. (This makes it easy to quickly test one or two operations of interest.)
+- Added build system support for libmemkind. If present, `hbw_malloc()` is used as the default value for `BLIS_MALLOC_POOL` instead of `malloc()`. It can be disabled via `--disable-memkind`.
+- Tweaks and fixes to BLAS compatibility layer, courtesy of the new BLAS test drivers.
+- Output the active sub-configuration in testsuite output header.
+- Allow arbitrary nesting of "umbrella" configuration families in `config_registry`, allowing us to define x86_64 in terms of amd64 and intel64.
+- Added skx and knl to intel64 (and by proxy, x86_64) configuration families.
+- Implemented basic support for ARM hardware detection (via `/proc/cpuinfo`).
+- Various bugfixes.
 
 ## Changes in 0.3.0
 February 23, 2018
