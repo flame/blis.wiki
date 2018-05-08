@@ -1783,8 +1783,8 @@ gint_t bli_info_get_heap_addr_align_size( void );
 gint_t bli_info_get_heap_stride_align_size( void );
 gint_t bli_info_get_pool_addr_align_size( void );
 gint_t bli_info_get_enable_stay_auto_init( void );
-gint_t bli_info_get_enable_blas2blis( void );
-gint_t bli_info_get_blas2blis_int_type_size( void );
+gint_t bli_info_get_enable_blas( void );
+gint_t bli_info_get_blas_int_type_size( void );
 ```
 
 ## Kernel information
@@ -1803,12 +1803,11 @@ char* bli_info_get_trsm_u_ukr_impl_string( ind_t method, num_t dt )
 
 Possible implementation (ie: the `ind_t method` argument) types are:
  * `BLIS_3MH`: Implementation based on the 3m method applied at the highest level, outside the 5th loop around the micro-kernel.
- * `BLIS_3M3`: Implementation based on the 3m method applied within the 3rd loop around the micro-kernel.
- * `BLIS_3M2`: Implementation based on the 3m method applied within the 2nd loop around the micro-kernel.
  * `BLIS_3M1`: Implementation based on the 3m method applied within the 1st loop around the micro-kernel.
  * `BLIS_4MH`: Implementation based on the 4m method applied at the highest level, outside the 5th loop around the micro-kernel.
  * `BLIS_4M1B`: Implementation based on the 4m method applied within the 1st loop around the micro-kernel. Computation is ordered such that the 1st loop is fissured into two loops, the first of which multiplies the real part of the current micro-panel of packed matrix B (against all real and imaginary parts of packed matrix A), and the second of which multiplies the imaginary part of the current micro-panel of packed matrix B.
  * `BLIS_4M1A`: Implementation based on the 4m method applied within the 1st loop around the micro-kernel. Computation is ordered such that real and imaginary components of the current micro-panels are completely used before proceeding to the next virtual micro-kernel invocation.
+ * `BLIS_1M`: Implementation based on the 1m method. (This is the default induced method when real domain kernels are present but complex kernels are missing.)
  * `BLIS_NAT`: Implementation based on "native" execution (ie: NOT an induced method).
 
 **NOTE**: `BLIS_3M3` and `BLIS_3M2` have been deprecated from the `typedef enum` of `ind_t`, and `BLIS_4M1B` is also effectively no longer available, though the `typedef enum` value still exists. 
