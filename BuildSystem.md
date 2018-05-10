@@ -94,15 +94,16 @@ configure: checking for blacklisted configurations due to as 2.26.1.
 configure: configuration blacklist:
 configure:   skx
 configure: reading configuration registry...done.
-configure: checking whether we need to update the version file.
-configure: checking version file './version'.
+configure: determining default version string.
 configure: found '.git' directory; assuming git clone.
 configure: executing: git describe --tags.
-configure: got back 0.3.1-19-g03ecad37.
-configure: truncating to 0.3.1-19.
-configure: updating version file './version'.
-configure: starting configuration of BLIS 0.3.1-19.
+configure: got back 0.3.2-16-gb699bb1f.
+configure: truncating to 0.3.2-16.
+configure: starting configuration of BLIS 0.3.2-16.
 configure: configuring with official version string.
+configure: found shared library .so version '0.0.0'.
+configure:   .so major version: 0
+configure:   .so minor.build version: 0.0
 configure: manual configuration requested; configuring with 'haswell'.
 configure: checking configuration against contents of 'config_registry'.
 configure: configuration 'haswell' is registered.
@@ -115,7 +116,12 @@ configure:   'haswell' is registered...and exists.
 configure: checking sub-configurations' requisite kernels:
 configure:   'haswell' kernels...exist.
 configure:   'zen' kernels...exist.
-configure: no install prefix given; defaulting to '/u/field/blis'.
+configure: no install prefix option given; defaulting to '/u/field/blis'.
+configure: no install libdir option given; defaulting to PREFIX/lib.
+configure: no install includedir option given; defaulting to PREFIX/include.
+configure: final installation directories:
+configure:   libdir:     /u/field/blis/lib
+configure:   includedir: /u/field/blis/include
 configure: debug symbols disabled.
 configure: disabling verbose make output. (enable with 'make V=1'.)
 configure: building BLIS as a static library.
@@ -153,12 +159,21 @@ configure: creating makefile fragments in ./ref_kernels
 configure: creating makefile fragments in ./frame
 configure: configured to build within top-level directory of source distribution.
 ```
-By default, BLIS is configured so that later on, when you run `make install`, the library and header files will be installed in `$(HOME)/blis`. If you want them to be installed somewhere else, use the `-p <PREFIX>` option, where
-`<PREFIX>` is the path to which you want to install:
+The installation prefix can be specified via the `--prefix=PREFIX` option:
 ```
-  $ ./configure -p /some/other/path <configname>
+  $ ./configure --prefix=/usr <configname>
 ```
-Note that `configure` will create `lib` and `include/blis` directories inside `<PREFIX>` if they do not already exist.
+This will cause libraries to eventually be installed (via `make install`) to `PREFIX/lib` and development headers to be installed to `PREFIX/include`. (The default value of `PREFIX` is `$(HOME)/blis`.) You can also specify the library install directory separately from the development header install directory with the `--libdir=LIBDIR` and `--includedir=INCDIR` options, respectively:
+```
+  $ ./configure --libdir=/usr/lib --includedir=/usr/include <configname>
+```
+The `--libdir=LIBDIR` and `--includedir=INCDIR` options will override any `PREFIX` path, whether it was specified explicitly via `--prefix` or implicitly (via the default). That is, `LIBDIR` defaults to `PREFIX/lib` and `INCDIR` defaults to `PREFIX/include`, but each will be overriden by their respective `--libdir`/`--includedir` options. So,
+```
+  $ ./configure --libdir=/usr/lib <configname>
+
+```
+will configure BLIS to install libraries to `/usr/lib` and header files to the default location (`$HOME/blis/include`).
+Also, note that `configure` will create any installation directories that do not already exist.
 
 For a complete list of supported `configure` options and arguments, run `configure` with the `-h` option:
 ```
@@ -229,43 +244,43 @@ Now you have a BLIS library residing in the `lib/<configname>/` directory. To in
 ```
 $ make install
 ```
-This installs copies of the library and header files, and also creates a symbolic link of the library archive for convenience:
+This installs copies of the library and header files, and also creates conventional symbolic links of shared libraries:
 ```
-Installing libblis-0.2.2-73-haswell.a into /home/field/blis/lib/
-Installing C header files into /home/field/blis/include/blis/
-Installing symlink libblis.a into /home/field/blis/lib/
+Installing libblis.a into /u/field/blis/lib/
+Installing libblis.so.0.0.0 into /u/field/blis/lib/
+Installing symlink libblis.so into /u/field/blis/lib/
+Installing symlink libblis.so.0 into /u/field/blis/lib/
+Installing blis.h into /u/field/blis/include/blis/
 ```
-This results in your `<PREFIX>` directory looking like:
+This results in your `PREFIX` directory looking like:
 ```
-# Check the contents of '<PREFIX>'.
-$ ls -l /home/field/blis
-drwxr-xr-x 3 field dept 4096 Nov 12 14:48 include
-drwxr-xr-x 2 field dept 4096 Nov 12 14:48 lib
-# Check the contents of '<PREFIX>/include'.
-$ ls -l /home/field/blis/include
-drwxr-xr-x 2 field dept 32768 Nov 12 14:48 blis
-# Check the contents of '<PREFIX>/lib'.
-$ ls -l /home/field/blis/lib
--rw-r--r-- 1 field dept 2878070 Nov 12 14:48 libblis-0.2.2-73-haswell.a
-lrwxrwxrwx 1 field dept      26 Nov 12 14:48 libblis.a -> libblis-0.2.2-73-haswell.a
+# Check the contents of 'PREFIX'.
+$ ls -l $HOME/blis
+drwxr-xr-x 3 field dept 4096 May 10 17:36 include
+drwxr-xr-x 2 field dept 4096 May 10 17:42 lib
+# Check the contents of 'PREFIX/include'.
+$ ls -l $HOME/blis/include
+drwxr-xr-x 2 field dept 4096 May 10 17:42 blis
+$ ls -l $HOME/blis/include/blis
+-rw-r--r-- 1 field dept 915324 May 10 17:42 blis.h
+# Check the contents of 'PREFIX/lib'.
+$ ls -l $HOME/blis/lib
+-rw-r--r-- 1 field dept 2979052 May 10 17:42 libblis.a
+lrwxrwxrwx 1 field dept      16 May 10 17:42 libblis.so -> libblis.so.0.0.0
+lrwxrwxrwx 1 field dept      16 May 10 17:42 libblis.so.0 -> libblis.so.0.0.0
+-rw-r--r-- 1 field dept 2185976 May 10 17:42 libblis.so.0.0.0
 ```
-If you were to build and install a new configuration or version of BLIS, `make` would update your `libblis.a` symbolic link automatically. This means that you don't need to use unwieldy names such as `libblis-0.2.2-73-haswell.a` in your application's makefile. Rather, you can simply link to `libblis.a`. That way, you will always pull in the BLIS library that was most recently installed. (There is an exception to this convenience. If you happen to use multiple computers, some of which use different microarchitectures, and you will be installing BLIS to a storage device that is shared between them, you will need to refer to the library files explicitly by version number and hardware type within your makefiles.)
-
-Note that BLIS header files are _always_ installed to `<PREFIX>/include/blis/` and thus will overwrite header files from a previous installation.
-
 
 ## Cleaning out build products
 
 If you want to remove various build products, you can use one of the `make` targets already defined for you in the BLIS Makefile:
 ```
 $ make clean
-Removing .o files from ./obj/haswell.
-Removing .a files from ./lib/haswell.
-Removing .so files from ./lib/haswell.
-Removing object files from ./obj/haswell/testsuite.
-Removing test_libblis.x binary.
+Removing flattened header files from ./include/haswell.
+Removing object files from ./obj/haswell.
+Removing libraries from ./lib/haswell.
 ```
-Executing the `clean` target will remove all binary object files and library builds from the `obj` and `lib` directories, as well as any object or executable files in the testsuite directory. Notice, though, that only object files for the current configuration are removed. Any other configurations' build products are left untouched.
+Executing the `clean` target will remove all binary object files and library builds from the `obj` and `lib` directories, as well as any flattened header files. Any other configurations' build products are left untouched.
 ```
 $ make cleanmk
 Removing makefile fragments from ./config.
@@ -280,17 +295,29 @@ Removing makefile fragments from ./config.
 Removing makefile fragments from ./frame.
 Removing makefile fragments from ./ref_kernels.
 Removing makefile fragments from ./kernels.
-Removing .o files from ./obj/haswell.
-Removing .a files from ./lib/haswell.
-Removing .so files from ./lib/haswell.
+Removing flattened header files from ./include/haswell.
+Removing object files from ./obj/haswell.
+Removing libraries from ./lib/haswell.
+Removing object files from ./obj/haswell/blastest.
+Removing libf2c.a from ./obj/haswell/blastest.
+Removing binaries from ./obj/haswell/blastest.
+Removing driver output files 'out.*'.
+Removing object files from ./blastest/obj.
+Removing libf2c.a from ./blastest.
+Removing binaries from ./blastest.
+Removing driver output files 'out.*' from ./blastest.
 Removing object files from ./obj/haswell/testsuite.
-Removing test_libblis.x binary.
-Removing config.mk.
+Removing binary test_libblis.x.
 Removing output.testsuite.
+Removing object files from testsuite/obj.
+Removing binary testsuite/test_libblis.x.
+Removing ./bli_config.h.
+Removing config.mk.
 Removing obj.
 Removing lib.
+Removing include.
 ```
-Running the `distclean` target is like saying, "Remove anything ever created by the build system." In addition to invoking `clean` and `cleanmk`, the `distclean` target removes the `config.mk` file as well as the top-level `obj` and `lib` directories.
+Running the `distclean` target is like saying, "Remove anything ever created by the build system."
 
 
 ## Linking against BLIS
@@ -315,30 +342,22 @@ OBJS        = main.o util.o other.o
 all: $(OBJS) 
     $(LINKER) $(OBJS) $(BLIS_LIB) $(OTHER_LIBS) -o my_program.x
 ```
-The above example assumes you will want to include BLIS definitions and function prototypes into your application via `#include blis.h`. (If you are only using the BLIS via the BLAS compatibility layer, including `blis.h` is not necessary.) Since BLIS headers are installed into a `blis` subdirectory of `<PREFIX>/include`, you must make sure that the compiler knows where to find the `blis.h` header file. This is typically accomplished by inserting `#include "blis.h"` into your application's source code files and compiling the code with `-I<PREFIX>/include/blis`.
+The above example assumes you will want to include BLIS definitions and function prototypes into your application via `#include blis.h`. (If you are only using the BLIS via the BLAS compatibility layer, including `blis.h` is not necessary.) Since BLIS headers are installed into a `blis` subdirectory of `PREFIX/include`, you must make sure that the compiler knows where to find the `blis.h` header file. This is typically accomplished by inserting `#include "blis.h"` into your application's source code files and compiling the code with `-I PREFIX/include/blis`.
 
 The makefile shown above a very simple example. If you need help linking your application to your BLIS library, please [open an issue](https://github.com/flame/blis/issues).
 
 
 ## Uninstalling
 
-Suppose you've been pulling in commits and rebuilding BLIS on a regular basis. You probably have accumulated many old library archives. You can conveniently remove all library archives in `<PREFIX>/lib` that do not match the current (most recent) build by invoking a special make target. Here, we assume 0.1.8-5 is the current installed build on an Intel Haswell system:
+If you decide that you want to uninstall BLIS, simply run `make uninstall`
 ```
-$ make uninstall-old
-Removing libblis-0.1.8-1-haswell.a from /home/field/blis/lib/.
-Removing libblis-0.1.8-2-haswell.a from /home/field/blis/lib/.
-Removing libblis-0.1.8-3-haswell.a from /home/field/blis/lib/.
-Removing libblis-0.1.8-4-haswell.a from /home/field/blis/lib/.
+$ make uninstall
+Uninstalling libraries libblis.a libblis.so.0.0.0 from /u/field/blis/lib/.
+Uninstalling symlinks libblis.so libblis.so.0 from /u/field/blis/lib/.
+Uninstalling directory 'blis' from /u/field/blis/include/.
 ```
-Similarly, you may remove *all* builds, even the current (most recent) build, via:
-```
-$ make uninstall-libs
-```
-As well as BLIS library symlinks and header files:
-```
-$ make uninstall-lib-symlinks
-$ make uninstall-headers
-```
+This removes the libraries, symlinks, and header directory that was installed by `make install`. Before running `make uninstall`, however, make sure that BLIS is configured the with the same `LIBDIR` and `INCDIR` paths used during installation.
+
 
 
 ## Conclusion
