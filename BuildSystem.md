@@ -239,12 +239,13 @@ Compiling obj/haswell/frame/util/bli_util_oapi_woc.o ('haswell' CFLAGS for frame
 Compiling obj/haswell/frame/util/bli_util_tapi.o ('haswell' CFLAGS for framework code)
 Compiling obj/haswell/frame/util/bli_util_unb_var1.o ('haswell' CFLAGS for framework code)
 Archiving lib/haswell/libblis.a
+Dynamically linking lib/haswell/libblis.so
 ```
-Now you have a BLIS library residing in the `lib/<configname>/` directory. To install the library and the header files associated with it, simply execute:
+Now you have a BLIS library (in static and shared forms) residing in the `lib/<configname>/` directory. To install the libraries and the header files associated with it, simply execute:
 ```
 $ make install
 ```
-This installs copies of the library and header files, and also creates conventional symbolic links of shared libraries:
+This installs copies of the libraries and header files, and also creates conventional symbolic links of shared libraries:
 ```
 Installing libblis.a into /u/field/blis/lib/
 Installing libblis.so.0.0.0 into /u/field/blis/lib/
