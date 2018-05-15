@@ -155,6 +155,7 @@ Please insert whitespace into conditional expressions.
 ```
 if ( m == 10 && n > 0 ) return;
 ```
+Unlike with the parentheses that surround the argument list of a function call, there should be exactly one space after conditional keywords and the open parentheses for its associated conditional statement: `if (...)`, `else if (...)`, and `while (...)`.
 
 
 ### Blank lines
