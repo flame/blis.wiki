@@ -1,4 +1,4 @@
-## Contents ##
+## Contents
 
 * **[Contents](ConfigurationHowTo#contents)**
 * **[Introduction](ConfigurationHowTo#introduction)**
