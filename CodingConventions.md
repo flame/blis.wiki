@@ -3,6 +3,8 @@
 * **[Contents](CodingConventions#contents)**
 * **[Introduction](CodingConventions#introduction)**
 
+**NOTE: This wiki is currently being written. Please pardon its incomplete state. Thanks -FGVZ**
+
 ## Introduction
 
 This wiki describes the coding conventions used in BLIS. Please try to adhere to these conventions when submitting pull requests and/or (if you have permission) committing directly to the repository.
