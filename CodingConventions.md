@@ -132,7 +132,9 @@ For multi-line function calls, please use the following template
     );
 }
 ```
-Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope". Instead, you should use exactly two spaces. You see something similar with function definitions with many arguments:
+Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope". Instead, you should use exactly two spaces.
+
+When defining a function with many arguments, especially those that would not comfortably fit in a single 80-character line, you can split the type signature into multiple lines:
 ```
 void bli_gemm
      (
@@ -147,7 +149,21 @@ void bli_gemm
     // Body of function
 }
 ```
-Notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned.
+If you are going to use this style of function definition, please indent the parentheses exactly five spaces (don't use tabs here). Then, indent the arguments with an additional two spaces. Thus, parentheses should be in column 5 (counting from 1) and argument types should begin in column 7. Also notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned. If you insert qualifiers such as `restrict`, please right-justify them:
+```
+void bli_gemm
+     (
+       obj_t*  restrict alpha,
+       obj_t*  restrict a,
+       obj_t*  restrict b,
+       obj_t*  restrict beta,
+       obj_t*  restrict c,
+       cntx_t* restrict cntx
+     )
+{
+    // Body of function
+}
+```
 
 ### Whitespace in expressions
 
