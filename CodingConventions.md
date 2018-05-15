@@ -134,6 +134,17 @@ For multi-line function calls, please use the following template
 ```
 Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope". Instead, you should use exactly two spaces.
 
+### Whitespace in function definitions
+
+When defining a function with few arguments, insert a single space after commas and types, and after the first parentheses and before the last parentheses:
+```
+void bli_obj_set_length( dim_t m, obj_t* a )
+{
+    // Body of function
+}
+```
+As with single-line function calls, please do not place a space between the last character of the function name and the open parentheses to the argument list!
+
 When defining a function with many arguments, especially those that would not comfortably fit in a single 80-character line, you can split the type signature into multiple lines:
 ```
 void bli_gemm
