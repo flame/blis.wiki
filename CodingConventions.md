@@ -44,7 +44,7 @@ Please either use braces to denote the indentation limits of scope, or to enclos
 
 ### Indentation
 
-If at all possible, **please use tabs** to denote changing levels of scope! If you can't use tabs or doing so would be very inconvenient given your editor and setup, please set your indentation to use four spaces.
+If at all possible, **please use tabs to denote changing levels of scope!** If you can't use tabs or doing so would be very inconvenient given your editor and setup, please set your indentation to use four spaces.
 ```
 bool_t bli_obj_is_real( obj_t* x )
 {
