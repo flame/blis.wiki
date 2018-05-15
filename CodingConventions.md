@@ -56,7 +56,7 @@ bool_t bli_obj_is_real( obj_t* x )
         r_val = FALSE;
 }
 ```
-Ideally, tabs should be used to indicate changes in levels of scope, but then spaces should be used for multi-line statements within the same scope. I've marked an example of using spaces in such a situation with `.` below (with tabs used for the first level of indentation):
+Ideally, tabs should be used to indicate changes in levels of scope, but then spaces should be used for multi-line statements within the same scope. In the example below, I've marked the characters that should be spaces with `.` (with tabs used for the first level of indentation):
 
 ```
 bool_t bli_obj_is_complex( obj_t* x )
