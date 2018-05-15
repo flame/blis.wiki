@@ -2,6 +2,15 @@
 
 * **[Contents](CodingConventions#contents)**
 * **[Introduction](CodingConventions#introduction)**
+* **[C99](CodingConventions#c99)**
+  * [Indentation](CodingConventions#indentation)
+  * [Comments](CodingConventions#comments)
+  * [Blank lines](CodingConventions#blank-lines)
+  * [Condensing short code to single lines](CodingConventions#condensing-short-code-to-single-lines)
+  * [Whitespace in function calls](CodingConventions#whitespace-in-function-calls)
+  * [Whitespace in function definitions](CodingConventions#whitespace-in-function-definitions)
+  * [Whitespace in expressions](CodingConventions#whitespace-in-expressions)
+  * [Trailing whitespace](CodingConventions#trailing-whitespace)
 
 **NOTE: This wiki is currently being written. Please pardon its incomplete state. Thanks -FGVZ**
 
@@ -63,7 +72,7 @@ If you are inserting comments in a macro definition, in which case you must use 
        aligned with the first comment marker. */
 ```
 
-### Use of blank lines
+### Blank lines
 
 Please use blank lines to separate lines of code from the next line of code. However, if adjacent lines of code are meaningfully related, please skip the blank line.
 ```
@@ -208,10 +217,6 @@ Sometimes, extra spaces for alignment are desired:
 }
 ```
 
-### Blank lines
-
-Blank lines should not have any whitespace.
-
 ### Trailing whitespace
 
-Please try to avoid inserting any trailing whitespace.
+Please try to avoid inserting any trailing whitespace. This also means that "blank" lines should not contain any tabs or spaces.
