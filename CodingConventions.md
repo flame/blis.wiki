@@ -1,0 +1,116 @@
+## Contents
+
+* **[Contents](CodingConventions#contents)**
+* **[Introduction](CodingConventions#introduction)**
+
+## Introduction
+
+This wiki describes the coding conventions used in BLIS. Please try to adhere to these conventions when submitting pull requests and/or (if you have permission) committing directly to the repository.
+
+## C99
+
+Most of the code in BLIS is written in C, and specifically in ISO C99. This section describes the C coding standards used within BLIS.
+
+### Indentation
+
+If at all possible, please use tabs to denote changing levels of scope! If you can't use tabs or doing so would be very inconvenient given your editor and setup, please set your indentation to use four spaces.
+```
+bool_t bli_obj_is_real( obj_t* x )
+{
+    bool_t r_val;
+
+    if ( bli_obj_is_real( x ) )
+        r_val = TRUE;
+    else
+        r_val = FALSE;
+}
+```
+Ideally, tabs should be used to indicate changes in levels of scope, but then spaces should be used for multi-line statements within the same scope. I've marked an example of using spaces in such a situation with `.` below (with tabs used for the first level of indentation):
+
+```
+bool_t bli_obj_is_complex( obj_t* x )
+{
+    bool_t r_val;
+
+    if ( bli_obj_is_scomplex( x ) ||
+    .....bli_obj_is_dcomplex( x ) ) r_val = TRUE;
+    else                            r_val = FALSE;
+
+    return r_val;
+}
+```
+
+### Comments
+
+Please use C++-style comments. Please break your comments somewhere between character (column) 72 and 80.
+```
+{
+    // This is a comment. This comment can span multiple lines, but it should 
+    // not extend beyond column 80. (For these purposes, you can count a tab 
+    // as anywhere from one to four spaces.)
+}
+```
+If you are inserting comments in a macro definition, in which case you must use C-style comments:
+```
+#define bli_some_macro( x ) \
+\
+    /* This is a comment in a macro definition. It, too, should not spill
+       beyond column 80. Please place the ending comment marker on the last
+       line containing words, unless the comment marker would cause you to
+       go beyond column 80, in which case you can place it on the next line
+       aligned with the first comment marker. */
+```
+
+### Use of blank lines
+
+Please use blank lines to separate lines of code from the next line of code. However, if adjacent lines of code are meaningfully related, please skip the blank line.
+```
+{
+    // Set the matrix datatype.
+    bli_obj_set_dt( BLIS_DOUBLE, x );
+
+    // Set the matrix dimensions.
+    bli_obj_set_length( 10, x );
+    bli_obj_set_width( 5, x );
+}
+```
+
+### Condensing conditionals
+
+Sometimes, to more efficiently display code on the screen, it's helpful to skip certain newlines, such as those in conditional statements. This is fine, just try to line things up in a way that is visually appealing.
+```
+bool_t bli_obj_is_something( obj_t* x )
+{
+    bool_t r_val;
+
+    if ( bli_obj_is_real( x ) ) r_val = TRUE;
+    else                        r_val = FALSE;
+
+    return r_val;
+}
+```
+
+### Whitespace in function calls
+
+Please avoid a space between the last character in a function/macro name and the open parentheses. Also, please do not insert any spaces after commas that separate arguments to a function/macro invocation.
+```
+obj_t x;
+bli_obj_create( BLIS_DOUBLE, 3, 4, 0, 0, &x );
+bli_obj_set_length( 10, x );
+```
+
+### Whitespace in expressions
+
+Please insert whitespace into conditional expressions.
+```
+if ( m == 10 && n > 0 ) return;
+```
+
+
+### Blank lines
+
+Blank lines should not have any whitespace.
+
+### Trailing whitespace
+
+Please try to avoid inserting any trailing whitespace.
