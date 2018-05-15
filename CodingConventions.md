@@ -131,6 +131,7 @@ For multi-line function calls, please use the following template
       c, rs_c, cs_c
     );
 }
+```
 Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope". Instead, you should use exactly two spaces. You see something similar with function definitions with many arguments:
 ```
 void bli_gemm
