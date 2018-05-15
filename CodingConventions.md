@@ -20,6 +20,27 @@ This wiki describes the coding conventions used in BLIS. Please try to adhere to
 
 Most of the code in BLIS is written in C, and specifically in ISO C99. This section describes the C coding standards used within BLIS.
 
+### Placement of braces
+
+Please either use braces to denote the indentation limits of scope, or to enclose multiple statements on a single line. But do not place the open brace on the same line as a conditional if the conditional will be more than one line.
+```
+{
+    // This is fine.
+    if ( bli_obj_is_real( x ) )
+    {
+        foo = 1;
+    }
+
+    // This is also fine.
+    if ( bli_obj_is_real( x ) ) { foo = 1; return; }
+
+    // This is bad. Please use one of the two forms above.
+    if ( bli_obj_is_real( x ) ) {
+        foo = 1;
+    }
+}
+```
+
 ### Indentation
 
 If at all possible, **please use tabs** to denote changing levels of scope! If you can't use tabs or doing so would be very inconvenient given your editor and setup, please set your indentation to use four spaces.
