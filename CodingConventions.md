@@ -146,8 +146,8 @@ void bli_gemm
 {
     // Body of function
 }
-Notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned.
 ```
+Notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned.
 
 ### Whitespace in expressions
 
