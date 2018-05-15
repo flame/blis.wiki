@@ -154,7 +154,14 @@ Notice that the number of spaces after each argument's type specifier varies so 
 Please insert whitespace into conditional expressions.
 ```
 {
+   // Good.
    if ( m == 10 && n > 0 ) return;
+
+   // Bad.
+   if ( m==10 && n>0 ) return;
+
+   // Worse!
+   if (m==10&&n>0) return;
 }
 ```
 Unlike with the parentheses that surround the argument list of a function call, there should be exactly one space after conditional keywords and the open parentheses for its associated conditional statement: `if (...)`, `else if (...)`, and `while (...)`.
@@ -173,7 +180,6 @@ Sometimes, extra spaces for alignment are desired:
     else if ( n == 0 ) return 1;
 }
 ```
-
 
 ### Blank lines
 
