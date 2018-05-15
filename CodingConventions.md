@@ -119,7 +119,7 @@ Sometimes, to more efficiently display code on the screen, it's helpful to skip 
     else                        r_val = FALSE;
 
     // This is okay. (Notice the spaces after '{' and before '}'.)
-    // However, the next example is preferred to this style.
+    // However, the next example is preferred over this style.
     if ( bli_obj_is_real( x ) ) { r_val = TRUE; foo = 1; }
     else                        { r_val = FALSE; foo = 0; }
 
@@ -132,7 +132,7 @@ Sometimes, to more efficiently display code on the screen, it's helpful to skip 
 
 ### Whitespace in function calls
 
-For single-line function calls, please **avoid** a space between the last character in a function/macro name and the open parentheses. Also, please do not insert any spaces after commas that separate arguments to a function/macro invocation.
+For single-line function calls, please **avoid** a space between the last character in the function/macro name and the open parentheses. Also, please do not insert any spaces before commas that separate arguments to a function/macro invocation.
 ```
 {
     obj_t x;
@@ -141,8 +141,11 @@ For single-line function calls, please **avoid** a space between the last charac
     bli_obj_create( BLIS_DOUBLE, 3, 4, 0, 0, &x );
     bli_obj_set_length( 10, x );
 
-    // BAD! Please avoid.
+    // Bad. Please avoid.
     bli_obj_set_dt ( BLIS_FLOAT, x );
+
+    // Bad. Please avoid.
+    bli_obj_set_dt( BLIS_FLOAT , x );
 }
 ```
 For multi-line function calls, please use the following template
