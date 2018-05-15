@@ -77,18 +77,24 @@ Please use blank lines to separate lines of code from the next line of code. How
 }
 ```
 
-### Condensing conditionals
+### Condensing short code to single lines
 
 Sometimes, to more efficiently display code on the screen, it's helpful to skip certain newlines, such as those in conditional statements. This is fine, just try to line things up in a way that is visually appealing.
 ```
-bool_t bli_obj_is_something( obj_t* x )
 {
-    bool_t r_val;
-
+    // This is fine.
     if ( bli_obj_is_real( x ) ) r_val = TRUE;
     else                        r_val = FALSE;
 
-    return r_val;
+    // This is okay. (Notice the spaces after '{' and before '}'.)
+    // However, the next example is preferred to this style.
+    if ( bli_obj_is_real( x ) ) { r_val = TRUE; foo = 1; }
+    else                        { r_val = FALSE; foo = 0; }
+
+    // Similar to above, but with some extra alignment. This is better
+    // than above.
+    if ( bli_obj_is_real( x ) ) { r_val = TRUE;  foo = 1; }
+    else                        { r_val = FALSE; foo = 0; }
 }
 ```
 
