@@ -3,6 +3,7 @@
 * **[Contents](CodingConventions#contents)**
 * **[Introduction](CodingConventions#introduction)**
 * **[C99](CodingConventions#c99)**
+  * [Placement of braces](CodingConventions#placement-of-braces)
   * [Indentation](CodingConventions#indentation)
   * [Comments](CodingConventions#comments)
   * [Blank lines](CodingConventions#blank-lines)
