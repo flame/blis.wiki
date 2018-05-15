@@ -15,7 +15,7 @@ Most of the code in BLIS is written in C, and specifically in ISO C99. This sect
 
 ### Indentation
 
-If at all possible, please use tabs to denote changing levels of scope! If you can't use tabs or doing so would be very inconvenient given your editor and setup, please set your indentation to use four spaces.
+If at all possible, **please use tabs** to denote changing levels of scope! If you can't use tabs or doing so would be very inconvenient given your editor and setup, please set your indentation to use four spaces.
 ```
 bool_t bli_obj_is_real( obj_t* x )
 {
@@ -36,7 +36,7 @@ bool_t bli_obj_is_complex( obj_t* x )
 
     if ( bli_obj_is_scomplex( x ) ||
     .....bli_obj_is_dcomplex( x ) ) r_val = TRUE;
-    else                            r_val = FALSE;
+    else............................r_val = FALSE;
 
     return r_val;
 }
@@ -44,7 +44,7 @@ bool_t bli_obj_is_complex( obj_t* x )
 
 ### Comments
 
-Please use C++-style comments. Please break your comments somewhere between character (column) 72 and 80.
+Please use C++-style comments, and line-break your comments somewhere between character (column) 72 and 80.
 ```
 {
     // This is a comment. This comment can span multiple lines, but it should 
@@ -82,6 +82,9 @@ Please use blank lines to separate lines of code from the next line of code. How
 Sometimes, to more efficiently display code on the screen, it's helpful to skip certain newlines, such as those in conditional statements. This is fine, just try to line things up in a way that is visually appealing.
 ```
 {
+    bool_t r_val;
+    dim_t  foo;
+
     // This is fine.
     if ( bli_obj_is_real( x ) ) r_val = TRUE;
     else                        r_val = FALSE;
@@ -100,11 +103,49 @@ Sometimes, to more efficiently display code on the screen, it's helpful to skip 
 
 ### Whitespace in function calls
 
-Please avoid a space between the last character in a function/macro name and the open parentheses. Also, please do not insert any spaces after commas that separate arguments to a function/macro invocation.
+For single-line function calls, please **avoid** a space between the last character in a function/macro name and the open parentheses. Also, please do not insert any spaces after commas that separate arguments to a function/macro invocation.
 ```
-obj_t x;
-bli_obj_create( BLIS_DOUBLE, 3, 4, 0, 0, &x );
-bli_obj_set_length( 10, x );
+{
+    obj_t x;
+
+    // Good.
+    bli_obj_create( BLIS_DOUBLE, 3, 4, 0, 0, &x );
+    bli_obj_set_length( 10, x );
+
+    // BAD! Please avoid.
+    bli_obj_set_dt ( BLIS_FLOAT, x );
+}
+```
+For multi-line function calls, please use the following template
+```
+{
+    bli_dgemm
+    (
+      BLIS_NO_TRANSPOSE,
+      BLIS_TRANSPOSE,
+      m, n, k,
+      &BLIS_ONE
+      a, rs_a, cs_a,
+      b, rs_b, cs_b,
+      &BLIS_ZERO,
+      c, rs_c, cs_c
+    );
+}
+Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope". Instead, you should use exactly two spaces. You see something similar with function definitions with many arguments:
+```
+void bli_gemm
+     (
+       obj_t*  alpha,
+       obj_t*  a,
+       obj_t*  b,
+       obj_t*  beta,
+       obj_t*  c,
+       cntx_t* cntx
+     )
+{
+    // Body of function
+}
+Notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned.
 ```
 
 ### Whitespace in expressions
