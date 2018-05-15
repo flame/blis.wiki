@@ -148,7 +148,7 @@ For single-line function calls, please **avoid** a space between the last charac
     bli_obj_set_dt( BLIS_FLOAT , x );
 }
 ```
-For multi-line function calls, please use the following template
+For multi-line function calls, please use the following template:
 ```
 {
     bli_dgemm
@@ -164,7 +164,7 @@ For multi-line function calls, please use the following template
     );
 }
 ```
-Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope". Instead, you should use exactly two spaces.
+Notice that here, the parentheses are formatted similar to braces. However, notice that the arguments do not constitute a new level of "scope." Instead, you should use exactly two additional spaces. before each line of arguments.
 
 ### Whitespace in function definitions
 
@@ -192,7 +192,7 @@ void bli_gemm
     // Body of function
 }
 ```
-If you are going to use this style of function definition, please indent the parentheses exactly five spaces (don't use tabs here). Then, indent the arguments with an additional two spaces. Thus, parentheses should be in column 5 (counting from 1) and argument types should begin in column 7. Also notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned. If you insert qualifiers such as `restrict`, please right-justify them:
+If you are going to use this style of function definition, please indent the parentheses exactly five spaces (don't use tabs here). Then, indent the arguments with an additional two spaces. Thus, parentheses should be in column 6 (counting from 1) and argument types should begin in column 8. Also notice that the number of spaces after each argument's type specifier varies so that the argument names are aligned. If you insert qualifiers such as `restrict`, please right-justify them:
 ```
 void bli_gemm
      (
