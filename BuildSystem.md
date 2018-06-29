@@ -33,7 +33,7 @@ Before starting, you must obtain a copy of BLIS.
 
 If you are an end-user (i.e., not a developer), you can download a tarball or zip file of the latest tagged version by returning to the main [BLIS homepage](https://github.com/flame/blis) and clicking on the [releases](https://github.com/flame/blis/releases) link. **However**, we highly recommend that you instead clone a copy using the command:
 ```
-git clone https://github.com/flame/blis.git
+$ git clone https://github.com/flame/blis.git
 ```
 
 Cloning a repository allows users and developers alike to quickly and easily pull in new commits as they are available, including commits that occur **between** tagged releases.
