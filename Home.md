@@ -13,8 +13,8 @@ The following documents are present within the `docs` directory of the BLIS sour
 - **[Coding Conventions](https://github.com/flame/blis/blob/master/docs/CodingConventions.md).** Interested in contributing to BLIS? Please read this document before getting started so that you can format your code in accordance with BLIS's standards. (We won't turn away code contributions that are not 100% in compliance with these standards, but following these guidelines as much as possible will be sincerely appreciated by the project maintainers.)
 
 **Documents for developers:**
-- **[Configuration Guide](https://github.com/flame/blis/blob/master/docs/ConfigurationHowTo.md)** If you would like to learn how to add new sub-configurations or configuration families, or are simply interested in learning how BLIS organizes its configurations and kernel sets, please read this thorough walkthrough of the configuration system. (NOTE: "configuration" in this context is not the same as the options given to the `configure` script, though the configuration is indeed specified/selected at the time that `configure` is run.
-
+- **[Configuration Guide](https://github.com/flame/blis/blob/master/docs/ConfigurationHowTo.md).** If you would like to learn how to add new sub-configurations or configuration families, or are simply interested in learning how BLIS organizes its configurations and kernel sets, please read this thorough walkthrough of the configuration system. (NOTE: "configuration" in this context is not the same as the options given to the `configure` script, though the configuration is indeed specified/selected at the time that `configure` is run.
+- **[Hardware Support](https://github.com/flame/blis/blob/master/docs/HardwareSupport.md).** This document maintains a table of supported microarchitectures, which includes the corresponding sub-configurations as well as the specific kernels supported for each type of hardware.
 
 
 
