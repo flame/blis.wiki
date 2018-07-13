@@ -1,5 +1,3 @@
-Welcome to the blis wiki!
-
 The following documents are present within the `docs` directory of the BLIS source distribution. We link to them here for your markdown-rendering convenience.
 
 **Documents for everyone:**
