@@ -1,4 +1,4 @@
-The following documents are present within the `docs` directory of the BLIS source distribution. We link to them here for your markdown-rendering convenience.
+All of the following documents are present within the BLIS source distribution, usually in the `docs` directory. We link to them here for your markdown-rendering convenience.
 
 **Documents for everyone:**
 - **[Build System](https://github.com/flame/blis/blob/master/docs/BuildSystem.md).** This document covers the basics of configuring and building BLIS libraries. Other topics such as installing and linking against BLIS, running basic checks/tests, and uninstalling are also covered.
